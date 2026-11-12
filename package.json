@@ -1,18 +1,22 @@
 {
-  "name": "insight",
+  "name": "insight-staff-tracker",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Insight for Innovation – Staff Task Management and Work Tracking System",
+  "main": "server/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server/index.js",
+    "dev": "DEV_LOGIN=true node --watch server/index.js",
+    "seed": "node server/db/seed.js",
+    "init": "node server/db/init.js",
+    "test": "node --test --test-concurrency=1 test/",
+    "backup": "node scripts/backup.js",
+    "vapid": "node scripts/vapid.js"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AJ-72/insight.git"
   },
-  "keywords": [],
   "author": "",
-  "license": "ISC",
   "bugs": {
     "url": "https://github.com/AJ-72/insight/issues"
   },
@@ -32,5 +36,9 @@
     "pg": "^8.23.1",
     "web-push": "^4.0.0",
     "zod": "^4.6.7"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
   }
 }
