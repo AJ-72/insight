@@ -8,9 +8,10 @@
     "dev": "DEV_LOGIN=true node --watch server/index.js",
     "seed": "node server/db/seed.js",
     "init": "node server/db/init.js",
-    "test": "node --test --test-concurrency=1 test/",
+    "test": "node --test --test-concurrency=1 --test-reporter=spec \"test/*.test.js\"",
     "backup": "node scripts/backup.js",
-    "vapid": "node scripts/vapid.js"
+    "vapid": "node scripts/vapid.js",
+    "e2e": "node e2e/e2e.mjs"
   },
   "repository": {
     "type": "git",
@@ -39,6 +40,12 @@
   },
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.0"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
   }
 }

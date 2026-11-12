@@ -62,6 +62,22 @@ Links that keep project and employee tracking joined:
 Meetings, stories, weekend work and daily-report task links also carry `project_id`
 (directly or through the task).
 
+### Code map
+```
+server/
+  app.js            wiring, security headers, CSRF header check, query-filter checks, error handler
+  config.js         environment variables; refuses unsafe production settings
+  db/               schema.sql, index.js (PostgreSQL or embedded), init.js (baseline + first CEO), seed.js (demo), restore.js
+  lib/              auth + scope (who sees whom), access (task/meeting visibility), dates, settings (working week, holidays), validate, audit
+  services/         tasks (rules, recurring), leaveRules, approvals (decide/cancel), notify + channels (email, WhatsApp, push),
+                    reminders (scheduler tick), reports (12 reports + dashboards), export (Excel, PDF)
+  routes/           session, people, tasks, daily, leave (leave, WFH, weekend, approvals), meetings (+stories), files, admin (reports, settings, cron, backup)
+public/             index.html, css/app.css, js/ (main, api, ui, alerts, views/*), sw.js, manifest, icons   — no build step
+scripts/            backup.js, restore.js, vapid.js
+test/               101 tests (node:test) · e2e/  browser checks (Playwright + axe-core)
+```
+Run the same tests on a real PostgreSQL server with `TEST_DATABASE_URL=postgresql://user@host/db npm test`.
+
 ## 4. Key rules (all covered by tests)
 - Leave days = working days only (excludes weekly-off days and holidays); half-day = 0.5.
 - No overlap between pending/approved leave; no WFH on leave days; no overlapping WFH.

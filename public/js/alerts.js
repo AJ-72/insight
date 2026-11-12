@@ -15,7 +15,8 @@ function beep(freq, start, dur, vol = 0.35) {
 }
 /** Phone-style double ring, repeated. */
 export function ring(times = 3) {
-  try { navigator.vibrate?.([300, 150, 300, 150, 300]); } catch { /* ignore */ }
+  try { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([300, 150, 300, 150, 300]); } catch { /* ignore */ }
+  document.body.dataset.lastRing = String(Date.now()); // lets tests and support staff confirm that a critical alert fired
   unlockAudio(); if (!ac || ac.state !== 'running') return false;
   for (let i = 0; i < times; i++) { const t = i * 1.4; beep(880, t, 0.28); beep(660, t + 0.32, 0.28); beep(880, t + 0.64, 0.28); beep(660, t + 0.96, 0.28); }
   return true;

@@ -61,7 +61,7 @@ export default function leaveRoutes(ctx) {
       await assertBalance(t, u.id, type, days, Number(b.start_date.slice(0, 4)));
       const l = await t.one('INSERT INTO leave_requests(employee_id, leave_type_id, start_date, end_date, half_day, days, reason) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING *', [u.id, type.id, b.start_date, b.end_date, b.half_day, days, b.reason]);
       const range = b.start_date === b.end_date ? pretty(b.start_date) : `${pretty(b.start_date)} to ${pretty(b.end_date)}`;
-      const a = await createApproval(ctx, t, { type: 'leave', refId: l.id, requesterId: u.id, title: `${type.name} leave: ${u.name}`, summary: `${range} (${days} day${days === 1 ? '' : 's'}${b.half_day !== 'none' ? ', ' + b.half_day + ' half' : ''}). Reason: ${b.reason}`, payload: { leave_id: l.id } });
+      const a = await createApproval(ctx, t, { type: 'leave', refId: l.id, requesterId: u.id, title: `${type.name}: ${u.name}`, summary: `${range} (${days} day${days === 1 ? '' : 's'}${b.half_day !== 'none' ? ', ' + b.half_day + ' half' : ''}). Reason: ${b.reason}`, payload: { leave_id: l.id } });
       return { leave: l, approval: a };
     });
     await announceApproval(ctx, out.approval);

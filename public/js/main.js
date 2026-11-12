@@ -18,6 +18,8 @@ const NAV = [
 ];
 const VIEWS = { '': 'dashboard', tasks: 'tasks', daily: 'daily', leave: 'leave', wfh: 'wfh', approvals: 'approvals', meetings: 'meetings', stories: 'stories', projects: 'projects', people: 'people', reports: 'reports', settings: 'settings', profile: 'profile' };
 const root = document.getElementById('app');
+// Scrollable tables must be reachable by keyboard (accessibility).
+new MutationObserver(() => $$('.table-wrap:not([tabindex])').forEach((t) => { t.tabIndex = 0; t.setAttribute('role', 'region'); t.setAttribute('aria-label', 'Table. Scroll sideways to see more columns.'); })).observe(document.body, { childList: true, subtree: true });
 let poller = null, current = null;
 
 const safeStore = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage may be blocked */ } } };

@@ -72,7 +72,7 @@ function applyForm(ctx) {
       const box = $('#calc', ov);
       if (h !== 'none') { form.end_date.value = s; }
       if (!s || !form.end_date.value) return;
-      const r = await api.get('/leave/calc' + qs({ start: s, end: form.end_date.value, half: h }));
+      const r = await api.get('/leave/calc' + qs({ start: s, end: form.end_date.value, half: h })).catch((e) => ({ days: 0, error: e.message }));
       box.className = 'banner ' + (r.error ? 'bad' : 'ok'); box.textContent = r.error ? r.error : `${r.days} leave day${r.days === 1 ? '' : 's'} (Sundays and holidays are not counted).`;
     };
     const bal = async () => { const t = form.leave_type_id.value; if (!t) return; const b = (await api.get('/leave/balances')).find((x) => x.leave_type_id === Number(t)); if (b) $('#bal', ov).textContent = b.check_balance ? `Available: ${b.available} day(s) of ${b.allotted}.` : 'This leave type has no balance limit.'; };

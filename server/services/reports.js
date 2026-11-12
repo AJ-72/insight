@@ -77,11 +77,12 @@ export const REPORTS = {
       const rows = await ctx.db.query(`SELECT COALESCE(pr.name, '—') AS programme, p.name AS project, p.location, l.name AS lead, p.status AS project_status, p.end_date,
           COUNT(t.id) AS tasks, COUNT(t.id) FILTER (WHERE t.status='completed') AS completed, COUNT(t.id) FILTER (WHERE t.status='in_progress') AS in_progress,
           COUNT(t.id) FILTER (WHERE t.status IN ('blocked','on_hold')) AS stuck, COUNT(t.id) FILTER (WHERE t.status<>'completed' AND t.deadline < '${today}') AS overdue,
-          COALESCE(ROUND(AVG(t.progress)),0) AS progress, COUNT(DISTINCT ta.employee_id) AS people,
+          COALESCE(ROUND(AVG(t.progress)),0) AS progress,
+          (SELECT COUNT(DISTINCT ta.employee_id) FROM task_assignees ta JOIN tasks t2 ON t2.id = ta.task_id WHERE t2.project_id = p.id AND NOT t2.is_template AND ${taskVisible(u, 't2')}) AS people,
           (SELECT COALESCE(SUM(COALESCE(w2.actual_hours, w2.planned_hours)),0) FROM weekend_work w2 WHERE w2.project_id = p.id AND w2.status='approved') AS weekend_hours
         FROM projects p LEFT JOIN programmes pr ON pr.id = p.programme_id LEFT JOIN employees l ON l.id = p.lead_id
-        LEFT JOIN tasks t ON t.project_id = p.id AND ${w.join(' AND ')} LEFT JOIN task_assignees ta ON ta.task_id = t.id
-        WHERE TRUE ${pw} ${isManagerial(u) ? '' : 'AND t.id IS NOT NULL'} GROUP BY p.id, pr.name, l.name ORDER BY pr.name NULLS LAST, p.name`, params);
+        LEFT JOIN tasks t ON t.project_id = p.id AND ${w.join(' AND ')}
+        WHERE TRUE ${pw} GROUP BY p.id, pr.name, l.name ${isManagerial(u) ? '' : 'HAVING COUNT(t.id) > 0'} ORDER BY pr.name NULLS LAST, p.name`, params);
       return { columns: [c('programme', 'Programme'), c('project', 'Project'), c('location', 'Location'), c('lead', 'Lead'), c('project_status', 'Status'), n('tasks', 'Tasks'), n('completed', 'Completed'), n('in_progress', 'In progress'), n('stuck', 'Blocked / hold'), n('overdue', 'Overdue'), p_('progress', 'Progress %'), n('people', 'People'), n('weekend_hours', 'Weekend hrs')], rows,
         summary: [['Projects', rows.length], ['Tasks', sum(rows, 'tasks')], ['Overdue', sum(rows, 'overdue')]] };
     },

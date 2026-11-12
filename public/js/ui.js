@@ -76,13 +76,16 @@ export function field(f, value) {
   const help = f.help ? html`<div class="help">${f.help}</div>` : '';
   let input;
   switch (f.type) {
-    case 'textarea': input = html`<textarea id="${id}" name="${f.name}" rows="${f.rows || 3}" placeholder="${f.placeholder || ''}" ${f.required ? 'required' : ''} maxlength="${f.max || 3000}">${v}</textarea>`; break;
-    case 'select': input = html`<select id="${id}" name="${f.name}" ${f.required ? 'required' : ''}>${f.required && v === '' ? html`<option value="" disabled selected>${f.placeholder || 'Choose…'}</option>` : html`<option value="">${f.placeholder || (f.required ? 'Choose…' : '—')}</option>`}${optList(f.options).map((o) => html`<option value="${o.v}" ${String(o.v) === String(v) ? 'selected' : ''}>${o.l}</option>`)}</select>`; break;
+    case 'textarea': input = html`<textarea id="${id}" name="${f.name}" rows="${f.rows || 3}" placeholder="${f.placeholder || ''}" ${raw(f.required ? 'required' : '')} maxlength="${f.max || 3000}">${v}</textarea>`; break;
+    case 'select': input = html`<select id="${id}" name="${f.name}" ${raw(f.required ? 'required' : '')}>${f.required && v === '' ? html`<option value="" disabled selected>${f.placeholder || 'Choose…'}</option>` : html`<option value="">${f.placeholder || (f.required ? 'Choose…' : '—')}</option>`}${optList(f.options).map((o) => html`<option value="${o.v}" ${String(o.v) === String(v) ? 'selected' : ''}>${o.l}</option>`)}</select>`; break;
     case 'checks': { const sel = new Set((Array.isArray(v) ? v : []).map(String)); input = html`<div class="checks" role="group" aria-label="${f.label}">${optList(f.options).map((o) => html`<label class="check"><input type="checkbox" name="${f.name}" value="${o.v}" ${sel.has(String(o.v)) ? 'checked' : ''}> ${o.l}</label>`)}</div>`; break; }
     case 'check': return html`<div class="field"><label class="check single"><input type="checkbox" name="${f.name}" data-single="1" ${v === true || v === 'true' ? 'checked' : ''}> ${f.label}</label>${help}</div>`;
-    default: input = html`<input id="${id}" type="${f.type || 'text'}" name="${f.name}" value="${v}" placeholder="${f.placeholder || ''}" ${f.required ? 'required' : ''} ${f.min !== undefined ? `min="${esc(f.min)}"` : ''} ${f.max !== undefined && f.type === 'number' ? `max="${esc(f.max)}"` : ''} ${f.step ? `step="${f.step}"` : ''} ${f.type === 'text' ? 'maxlength="200"' : ''} ${f.autofocus ? 'autofocus' : ''}>`;
+    default: {
+      const attrs = [f.required ? 'required' : '', f.min !== undefined ? `min="${esc(f.min)}"` : '', f.max !== undefined && f.type === 'number' ? `max="${esc(f.max)}"` : '', f.step ? `step="${esc(f.step)}"` : '', (f.type || 'text') === 'text' ? 'maxlength="200"' : '', f.autofocus ? 'autofocus' : ''].filter(Boolean).join(' ');
+      input = html`<input id="${id}" type="${f.type || 'text'}" name="${f.name}" value="${v}" placeholder="${f.placeholder || ''}" ${raw(attrs)}>`;
+    }
   }
-  return html`<div class="field ${f.full ? 'full' : ''}"><label ${f.type === 'checks' ? '' : `for="${id}"`}>${f.label}${req}</label>${input}${help}</div>`;
+  return html`<div class="field ${f.full ? 'full' : ''}"><label ${raw(f.type === 'checks' ? '' : `for="${esc(id)}"`)}>${f.label}${req}</label>${input}${help}</div>`;
 }
 export const formHtml = (fields, values = {}, cols = 1) => html`<div class="form-grid ${cols === 2 ? 'two' : ''}">${fields.map((f) => field(f, values[f.name]))}</div>`;
 export function readForm(form) {

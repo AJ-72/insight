@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { authMiddleware, requireAuth } from './lib/auth.js';
 import { HttpError } from './lib/errors.js';
-import { todayIn } from './lib/dates.js';
+import { todayIn, isDate } from './lib/dates.js';
 import { createChannels } from './services/channels.js';
 import { createNotifier } from './services/notify.js';
 import sessionRoutes from './routes/session.js';
@@ -46,6 +46,16 @@ export function createApp({ db, cfg, now = () => new Date(), log = console }) {
     if (req.get('x-requested-with') !== 'insight') return next(new HttpError(403, 'Request blocked (missing security header).'));
     next();
   });
+  // Filters in the URL must be whole numbers / real dates, otherwise a clear 400 (never a database error).
+  const ID_KEYS = ['employee', 'assignee', 'project', 'programme', 'year', 'limit'];
+  const DATE_KEYS = ['from', 'to', 'date', 'start', 'end'];
+  app.use('/api', (req, _res, next) => {
+    for (const [k, v] of Object.entries(req.query)) {
+      if (ID_KEYS.includes(k) && !(typeof v === 'string' && /^\d{1,9}$/.test(v)) && v !== '') return next(new HttpError(400, `The filter "${k}" must be a number.`));
+      if (DATE_KEYS.includes(k) && v !== '' && !(typeof v === 'string' && isDate(v))) return next(new HttpError(400, `The filter "${k}" must be a date (YYYY-MM-DD).`));
+    }
+    next();
+  });
   app.use('/api', (req, res, next) => { res.set('Cache-Control', 'no-store'); return PUBLIC.test(req.path) ? next() : requireAuth(req, res, next); });
 
   for (const make of [sessionRoutes, peopleRoutes, taskRoutes, dailyRoutes, leaveRoutes, meetingRoutes, fileRoutes, adminRoutes]) app.use('/api', make(ctx));
@@ -60,6 +70,7 @@ export function createApp({ db, cfg, now = () => new Date(), log = console }) {
     if (err?.code === '23505') return res.status(409).json({ error: 'This record already exists.' });
     if (err?.code === '23503') return res.status(409).json({ error: 'This record is linked to other records and cannot be changed this way.' });
     if (err?.code === '23514') return res.status(400).json({ error: 'One of the values is not allowed.' });
+    if (err?.type === 'entity.too.large') return res.status(413).json({ error: 'The request is too large.' });
     if (err?.type === 'entity.parse.failed') return res.status(400).json({ error: 'The request could not be read.' });
     if (err?.name === 'MulterError') return res.status(400).json({ error: err.message });
     log.error(`[error] ${req.method} ${req.originalUrl}`, err);

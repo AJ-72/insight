@@ -6,7 +6,14 @@ import { seedDemo } from '../server/db/seed.js';
 /** Start the real app on a random port with an in-memory database and a fixed clock. */
 export async function startApp({ seed = true, at = '2026-11-12T04:00:00Z', overrides = {} } = {}) {
   const cfg = loadConfig({ test: true, devLogin: true, production: false, dataDir: ':memory:', databaseUrl: '', cronSecret: 'test-cron-secret-123456', ...overrides });
-  const db = await createDb({ dataDir: ':memory:' });
+  // Set TEST_DATABASE_URL to run the same tests on a real PostgreSQL server (each app gets its own schema).
+  let db;
+  if (process.env.TEST_DATABASE_URL) {
+    const pg = (await import('pg')).default; const schema = `t${Date.now()}_${Math.floor(Math.random() * 1e6)}`;
+    const c = new pg.Client({ connectionString: process.env.TEST_DATABASE_URL }); await c.connect(); await c.query(`CREATE SCHEMA ${schema}`); await c.end();
+    const u = new URL(process.env.TEST_DATABASE_URL); u.searchParams.set('options', `-c search_path=${schema}`);
+    db = await createDb({ url: u.toString() }); db.schemaName = schema;
+  } else db = await createDb({ dataDir: ':memory:' });
   const clock = { now: new Date(at) };
   const { app, ctx } = createApp({ db, cfg, now: () => clock.now, log: { error() {}, log() {}, warn() {} } });
   if (seed) await seedDemo(db, ctx.today());

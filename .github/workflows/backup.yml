@@ -1,0 +1,35 @@
+# Nightly backup (02:30 IST). Supabase's free plan has no automatic backups, so this is your safety net.
+# The backup holds personal data: it is ENCRYPTED before it is stored. Keep this repository PRIVATE.
+# Secrets needed: APP_URL, CRON_SECRET, BACKUP_PASSPHRASE (a long passphrase; store it somewhere safe, without it the backup cannot be opened)
+name: Nightly backup
+on:
+  schedule:
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Download the backup from the app
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: node scripts/backup.js
+      - name: Encrypt it
+        env:
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          test -n "$PASS" || { echo "BACKUP_PASSPHRASE is not set"; exit 1; }
+          for f in backups/*.json; do gpg --batch --yes --pinentry-mode loopback --passphrase "$PASS" --symmetric --cipher-algo AES256 -o "$f.gpg" "$f"; done
+          shred -u backups/*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: insight-backup
+          path: backups/*.gpg
+          retention-days: 30
+          if-no-files-found: error
+# To open a backup:  gpg --decrypt insight-backup-YYYY-MM-DD.json.gpg > backup.json   then   node scripts/restore.js backup.json
