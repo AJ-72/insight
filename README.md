@@ -16,17 +16,40 @@ Documents: [Architecture & database](docs/ARCHITECTURE.md) · [Requirement check
 
 ## 1. Try it on your computer (2 minutes, no accounts needed)
 
-Needs Node.js 22 or newer.
+Needs Node.js 22 or newer and Git.
 
+```bash
+git clone https://github.com/AJ-72/insight.git
+```
+```bash
+cd insight
+```
 ```bash
 npm install
 ```
 ```bash
 npm run seed
 ```
+
+Start the app. On Mac or Linux:
+
 ```bash
 DEV_LOGIN=true npm start
 ```
+
+On Windows PowerShell:
+
+```powershell
+$env:DEV_LOGIN="true"; npm start
+```
+
+On Windows Command Prompt (cmd):
+
+```bat
+set DEV_LOGIN=true && npm start
+```
+
+To run the tests: `npm test`.
 
 Open http://localhost:3000. Choose a sample person on the sign-in page (CEO, designated manager, manager, employees).
 The sample data is fictional and dated relative to today. Data is stored in `./data` (an embedded PostgreSQL).
