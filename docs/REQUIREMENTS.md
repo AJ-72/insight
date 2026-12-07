@@ -9,7 +9,7 @@ Items marked ⚠ need a live account to prove fully (see README section 8).
 | 8–15 users | Free tier is enough; no scaling machinery added |
 | Reminders by **WhatsApp**, **ringtone when critical** | Meta WhatsApp Cloud API sender (`server/services/channels.js`); critical alerts ring in the app (`public/js/alerts.js`) and push with vibration when closed. Email + WhatsApp + in-app are all switchable per reminder. ⚠ live delivery. Proof: reminders.test (payload and failure recording with mocked Meta API), e2e “critical alerts ring once” |
 | CEO and designated managers approve | `employees.role = 'ceo'` or `org_wide`; `decide()` in `server/services/approvals.js`. Proof: access.test, leave-approvals.test |
-| Free-tier cloud, Google sign-in, Mon–Sat 9:30–17:30, leave types, full story record, Programme > Project > Task | `render.yaml` + Supabase; `/api/auth/google`; settings defaults; `server/db/init.js`; stories table; programmes → projects → tasks. Proof: system.test (defaults), e2e |
+| Free-tier cloud, Google sign-in, Mon–Sat 9:30–17:30, leave types, full story record, Programme > Project > Task | `Dockerfile` + `cloudflare/` (Cloudflare Container) + Supabase; `/api/auth/google`; settings defaults; `server/db/init.js`; stories table; programmes → projects → tasks. Proof: system.test (defaults), e2e |
 | **Your suggestion: project and employee tracking interconnected** | One set of records: `tasks.project_id` + `task_assignees`. Project page shows overall progress and each person’s share; profile shows a person’s work by project; report “Project × employee”. Proof: reports.test “project and employee views agree with each other” |
 
 ## Module 1 – Employee management

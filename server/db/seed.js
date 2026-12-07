@@ -10,6 +10,9 @@ export async function seedDemo(db, today = todayIn('Asia/Kolkata')) {
   if (await db.val('SELECT COUNT(*) FROM employees')) throw new Error('The database already has employees. Seed an empty database only.');
   await ensureBaseline(db);
   const d = (n) => addDays(today, n);
+  // Timestamps follow "today" too (not the real clock), so tests with a fixed clock get the same ages every run.
+  const at = (n, time = '09:00') => `${d(n)}T${time}:00+05:30`;
+  const stamp = at(-1, '17:00'); // decisions and submissions: yesterday evening (never in the future of a test clock)
   const holidaySet = new Set(HOLIDAYS.map((h) => h[0]));
   const isWork = (s) => dow(s) !== 0 && !holidaySet.has(s);
   const workdaysBack = (n) => { const out = []; let x = today; while (out.length < n) { x = addDays(x, -1); if (isWork(x)) out.push(x); } return out; };
@@ -55,9 +58,9 @@ export async function seedDemo(db, today = todayIn('Asia/Kolkata')) {
   const task = async (key, title, project, who, priority, startOff, deadOff, status, progress, by, extra = {}) => {
     const done = status === 'completed';
     const row = await db.one(`INSERT INTO tasks(title, description, project_id, priority, start_date, deadline, original_deadline, status, progress, completion_date, delay_reason, verification_status, verified_by, verified_at, created_by, created_at)
-      VALUES ($1,$2,$3,$4,$5,$6,$6,$7,$8,$9,$10,$11,$12,$13,$14, now() - interval '20 days') RETURNING id`,
+      VALUES ($1,$2,$3,$4,$5,$6,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) RETURNING id`,
       [title, extra.description || null, P[project], priority, startOff === null ? null : d(startOff), deadOff === null ? null : d(deadOff), status, progress, done ? d(extra.doneOff ?? deadOff ?? -1) : null, extra.delay || null,
-        done ? (extra.verified === false ? 'pending' : 'verified') : 'not_required', done && extra.verified !== false ? E[by] : null, done && extra.verified !== false ? new Date().toISOString() : null, E[by]]);
+        done ? (extra.verified === false ? 'pending' : 'verified') : 'not_required', done && extra.verified !== false ? E[by] : null, done && extra.verified !== false ? stamp : null, E[by], at(-20)]);
     T[key] = row.id;
     for (const w of who) await db.query('INSERT INTO task_assignees(task_id, employee_id) VALUES ($1,$2)', [row.id, E[w]]);
   };
@@ -105,7 +108,7 @@ export async function seedDemo(db, today = todayIn('Asia/Kolkata')) {
       VALUES ('Weekly centre visit report', 'Visit centres and file the weekly report.', $1, 'medium', $2, $3, $3, $4, $5, $6, $7, $8, $9) RETURNING id`, [P.koz, d(off), d(off + 2), st, pr, st === 'completed' ? d(off + 1) : null, tpl.id, E.anitha, st === 'completed' ? 'verified' : 'not_required']);
     await db.query('INSERT INTO task_assignees(task_id, employee_id) VALUES ($1,$2)', [row.id, E.suresh]);
   }
-  await db.query("INSERT INTO task_comments(task_id, author_id, body, created_at) VALUES ($1,$2,'Two hamlets still cut off. I asked the Range Officer for a vehicle pass.', now() - interval '2 days'), ($1,$3,'Please send me the officer’s number. I will follow up from my side.', now() - interval '1 day')", [T.way1, E.fathima, E.vivek]);
+  await db.query("INSERT INTO task_comments(task_id, author_id, body, created_at) VALUES ($1,$2,'Two hamlets still cut off. I asked the Range Officer for a vehicle pass.', $4), ($1,$3,'Please send me the officer’s number. I will follow up from my side.', $5)", [T.way1, E.fathima, E.vivek, at(-2), at(-1)]);
   await db.query("INSERT INTO task_comments(task_id, author_id, body) VALUES ($1,$2,'Quotation from the second supplier received. Comparing prices.')", [T.koz2, E.lakshmi]);
 
   // ---------- daily plans & reports for the last 12 working days ----------
@@ -139,14 +142,14 @@ export async function seedDemo(db, today = todayIn('Asia/Kolkata')) {
   // ---------- leave, WFH, weekend work, approvals ----------
   const lt = Object.fromEntries((await db.query('SELECT id, name FROM leave_types')).map((t) => [t.name.split(' ')[0], t.id]));
   const approval = async (type, ref, who, title, summary, status, by, comment, daysAgo) => {
-    const a = await db.one('INSERT INTO approvals(type, ref_id, requester_id, title, summary, status, decided_by, decided_at, decision_comment, created_at, payload) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9, now() - ($10 || \' days\')::interval, $11) RETURNING id',
-      [type, ref, E[who], title, summary, status, by ? E[by] : null, by ? new Date().toISOString() : null, comment || null, String(daysAgo), JSON.stringify(type === 'extension' ? { task_id: ref, new_deadline: d(5), reason: summary } : {})]);
+    const a = await db.one('INSERT INTO approvals(type, ref_id, requester_id, title, summary, status, decided_by, decided_at, decision_comment, created_at, payload) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9, $10, $11) RETURNING id',
+      [type, ref, E[who], title, summary, status, by ? E[by] : null, by ? stamp : null, comment || null, at(-daysAgo), JSON.stringify(type === 'extension' ? { task_id: ref, new_deadline: d(5), reason: summary } : {})]);
     await db.query("INSERT INTO approval_history(approval_id, actor_id, action, comment) VALUES ($1,$2,'submitted',$3)", [a.id, E[who], summary]);
     if (by) await db.query('INSERT INTO approval_history(approval_id, actor_id, action, comment) VALUES ($1,$2,$3,$4)', [a.id, E[by], status, comment || null]);
     return a;
   };
   const leave = async (who, type, s, e, half, days, reason, status, by, comment, ago) => {
-    const l = await db.one('INSERT INTO leave_requests(employee_id, leave_type_id, start_date, end_date, half_day, days, reason, status, decided_by, decided_at, decision_comment) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id', [E[who], lt[type], s, e, half, days, reason, status, by ? E[by] : null, by ? new Date().toISOString() : null, comment || null]);
+    const l = await db.one('INSERT INTO leave_requests(employee_id, leave_type_id, start_date, end_date, half_day, days, reason, status, decided_by, decided_at, decision_comment) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id', [E[who], lt[type], s, e, half, days, reason, status, by ? E[by] : null, by ? stamp : null, comment || null]);
     await approval('leave', l.id, who, `${type} leave: ${people.find((p) => p[0] === who)[1]}`, `${pretty(s)}${s === e ? '' : ' to ' + pretty(e)} (${days} day${days === 1 ? '' : 's'}). Reason: ${reason}`, status, by, comment, ago);
   };
   await leave('suresh', 'Sick', d(-8), d(-8), 'none', 1, 'Fever', 'approved', 'anitha', null, 9);
@@ -157,7 +160,7 @@ export async function seedDemo(db, today = todayIn('Asia/Kolkata')) {
   await leave('nikhil', 'Casual', d(-20), d(-19), 'none', 2, 'Personal', 'approved', 'rahul', null, 25);
 
   const wfh = async (who, s, e, days, reason, plan, status, by, actual, ago) => {
-    const w = await db.one('INSERT INTO wfh_requests(employee_id, start_date, end_date, days, reason, planned_activities, status, decided_by, decided_at, actual_work, actual_submitted_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id', [E[who], s, e, days, reason, plan, status, by ? E[by] : null, by ? new Date().toISOString() : null, actual, actual ? new Date().toISOString() : null]);
+    const w = await db.one('INSERT INTO wfh_requests(employee_id, start_date, end_date, days, reason, planned_activities, status, decided_by, decided_at, actual_work, actual_submitted_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id', [E[who], s, e, days, reason, plan, status, by ? E[by] : null, by ? stamp : null, actual, actual ? stamp : null]);
     await approval('wfh', w.id, who, `Work from home: ${people.find((p) => p[0] === who)[1]}`, `${pretty(s)}${s === e ? '' : ' to ' + pretty(e)}. Reason: ${reason}. Plan: ${plan}`, status, by, null, ago);
   };
   const lastTue = workdaysBack(6).find((x) => dow(x) === 2) || d(-3);
@@ -168,7 +171,7 @@ export async function seedDemo(db, today = todayIn('Asia/Kolkata')) {
   const nextSun = (() => { let x = d(1); while (dow(x) !== 0) x = addDays(x, 1); return x; })();
   const prevSun = (() => { let x = d(-1); while (dow(x) !== 0) x = addDays(x, -1); return x; })();
   const weekend = async (who, date, proj, hrs, plan, status, by, actualHrs, deliv, ago) => {
-    const w = await db.one('INSERT INTO weekend_work(employee_id, work_date, project_id, planned_hours, planned_work, status, decided_by, decided_at, actual_hours, deliverables, completed_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id', [E[who], date, P[proj], hrs, plan, status, by ? E[by] : null, by ? new Date().toISOString() : null, actualHrs, deliv, actualHrs ? new Date().toISOString() : null]);
+    const w = await db.one('INSERT INTO weekend_work(employee_id, work_date, project_id, planned_hours, planned_work, status, decided_by, decided_at, actual_hours, deliverables, completed_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id', [E[who], date, P[proj], hrs, plan, status, by ? E[by] : null, by ? stamp : null, actualHrs, deliv, actualHrs ? stamp : null]);
     await approval('weekend', w.id, who, `Weekend work: ${people.find((p) => p[0] === who)[1]}`, `${pretty(date)}, ${hrs} h. Plan: ${plan}`, status, by, null, ago);
   };
   await weekend('suresh', prevSun, 'koz', 6, 'Enrolment drive at Beypore', 'approved', 'anitha', 7, 'Enrolled 9 children; 3 parent meetings held', 8);
