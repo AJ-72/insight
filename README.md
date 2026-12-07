@@ -4,7 +4,7 @@ A working web application (phone and computer) for the CEO, managers and staff o
 tasks, daily plans and reports, leave, work-from-home, weekend work, approvals, meetings, field stories,
 automatic reminders (email, WhatsApp, in-app with a ringtone for critical items), reports with Excel and PDF export.
 
-* Built for 8–15 users. Hosted on Cloudflare (Workers Paid plan) with a free Supabase database.
+* Built for 8–15 users. Free-tier hosting is enough.
 * Every number on every screen and report is calculated from saved records. Nothing is hard-coded.
 * **Project tracking and employee tracking use the same records.** A task belongs to a project and to one or more
   people, so for “Kozhikode Learning Centres” you see the project’s overall progress *and* each person’s share of it —
@@ -57,47 +57,52 @@ The sample data is fictional and dated relative to today. Data is stored in `./d
 To try reminders: sign in as the CEO → Settings → Delivery log → **Run scheduler now** (or **Force all reminders now**).
 Email and WhatsApp are only *recorded* there until you connect them (section 3).
 
-## 2. Go live on Cloudflare — about 60 minutes
-
-The app runs as one Node.js server in a **Cloudflare Container**. A small **Cloudflare Worker** sends every request to it
-and calls the reminder scheduler every 15 minutes (a Cron Trigger). The database stays outside Cloudflare (Supabase).
-Files: `Dockerfile` (the container image) and the `cloudflare/` folder (Worker and `wrangler.jsonc`).
-
-You need: a Cloudflare account on the **Workers Paid** plan (Containers need it; check Cloudflare's current prices),
-Docker running on the computer that deploys (wrangler builds the image with it), and Node.js 22.
+## 2. Go live (free tier) — about 45 minutes
 
 | # | Do this | Result |
 |---|---|---|
-| 1 | Create a **private** GitHub repository with this code | Code + free nightly backups |
+| 1 | Create a **private** GitHub repository with this code | Code + free scheduler + free backups |
 | 2 | Create a **Supabase** project (region: Mumbai/Singapore). Settings → Database → *Connection string* → **Transaction pooler**. Copy it | `DATABASE_URL` |
 | 3 | Create a **Google Cloud** OAuth client (section 3.2). Copy the client ID | `GOOGLE_CLIENT_ID` |
-| 4 | `cd cloudflare`, `npm ci`, `npx wrangler login` | wrangler is connected to your account |
-| 5 | Set the secrets, one command each (table below). Make `SESSION_SECRET` and `CRON_SECRET` with `openssl rand -hex 32` | Secrets are stored in Cloudflare |
-| 6 | `npx wrangler deploy` (the first deploy builds and uploads the image; it takes a few minutes) | The app is live at `https://insight-tracker.<your-subdomain>.workers.dev` |
-| 7 | Put that address (or your own domain, see below) in `APP_URL` in `cloudflare/wrangler.jsonc`, then deploy again. Add the same address to the Google *Authorised JavaScript origins* | Email links and Google sign-in work |
-| 8 | Add `APP_URL`, `CRON_SECRET` (the same value as in step 5) and `BACKUP_PASSPHRASE` as **GitHub → Settings → Secrets → Actions** | Nightly backup starts |
-| 9 | Open the app, sign in as the CEO, add people under **People**, holidays under **Settings** | Ready for the team |
-| 10 | Connect email, WhatsApp and phone alerts (section 3.3–3.5), then do the *first live test* (section 8) | Real reminders |
+| 4 | On **Render**: New → Blueprint → choose the repo (`render.yaml`). Fill the variables marked “sync: false” (see `.env.example`). Set `CEO_EMAIL` to the CEO’s Google email | The app is live at `https://…onrender.com` |
+| 5 | Put that address in `APP_URL` on Render, and add `APP_URL`, `CRON_SECRET` (copy the value Render generated), `BACKUP_PASSPHRASE` as **GitHub → Settings → Secrets → Actions** | Scheduler + nightly backup start |
+| 6 | Open the app, sign in as the CEO, add people under **People**, holidays under **Settings** | Ready for the team |
+| 7 | Connect email, WhatsApp and phone alerts (section 3.3–3.5) | Real reminders |
 
-Secrets (`npx wrangler secret put NAME`, run in the `cloudflare` folder):
+### 2b. Optional: Cloudflare Containers (paid) instead of Render
 
-| Required | Optional (only for the service you connect) |
-|---|---|
-| `DATABASE_URL`, `SESSION_SECRET`, `CRON_SECRET`, `GOOGLE_CLIENT_ID`, `CEO_EMAIL` | `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` |
+Use this only if you want Cloudflare hosting and accept the cost: Cloudflare Containers need the **Workers Paid** plan
+(at least 5 USD per month plus usage; check Cloudflare's current prices). The free path is Render (above).
+The same server runs in a **Cloudflare Container**; a small **Cloudflare Worker** sends every request to it and calls
+the reminder scheduler every 15 minutes (a Cron Trigger). The database stays on Supabase.
+Files: `Dockerfile` (the container image) and the `cloudflare/` folder (Worker and `wrangler.jsonc`).
 
-Settings that are not secret (`APP_URL`, `APP_TZ`, `SMTP_HOST`, `SMTP_PORT`, WhatsApp template and language) are under `"vars"` in
-`cloudflare/wrangler.jsonc`. The Worker copies the secrets and these settings into the container when it starts
-(the list is in `cloudflare/src/worker.js`). After you change a secret, run `npx wrangler deploy` again so the container restarts with it.
+You need Docker running on the computer that deploys (wrangler builds the image with it), and Node.js 22.
 
-**Your own domain** (optional): Cloudflare dashboard → Workers → `insight-tracker` → Settings → *Domains & Routes* → add a custom domain.
-The domain must be on Cloudflare. Then use it in `APP_URL` and in the Google origins.
+1. Do steps 1–3 of the table above (GitHub, Supabase, Google).
+2. `cd cloudflare`, then `npm ci`, then `npx wrangler login`.
+3. Set the secrets, one command each: `npx wrangler secret put NAME`.
+   Required: `DATABASE_URL`, `SESSION_SECRET`, `CRON_SECRET`, `GOOGLE_CLIENT_ID`, `CEO_EMAIL`
+   (make the two secrets with `openssl rand -hex 32`).
+   Optional, for the services you connect: `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`,
+   `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`.
+4. `npx wrangler deploy`. The first deploy builds and uploads the image (a few minutes).
+   The app is then at `https://insight-tracker.<your-subdomain>.workers.dev`.
+5. Put that address (or your own domain) in `APP_URL` under `"vars"` in `cloudflare/wrangler.jsonc`, deploy again,
+   and add the address to the Google *Authorised JavaScript origins*.
+6. In GitHub, set the `APP_URL`, `CRON_SECRET` (same value as in step 3) and `BACKUP_PASSPHRASE` secrets for the nightly backup.
+   **Disable the GitHub “Reminders” workflow** (Actions → Reminders → ⋯ → Disable workflow): the Cron Trigger replaces it.
+   (If both run, nothing is sent twice, but it is wasted work.)
 
-**Good to know**
-* One container only (`max_instances: 1`). After 10 minutes without requests it stops; the next request starts it again in a few seconds.
-  Change `sleepAfter` in `cloudflare/src/worker.js` to keep it running longer.
+Good to know:
+* Settings that are not secret (`APP_URL`, `APP_TZ`, `SMTP_HOST`, `SMTP_PORT`, WhatsApp template and language) are under `"vars"`.
+  The Worker copies them and the secrets into the container when it starts (the list is in `cloudflare/src/worker.js`).
+  After you change a secret, run `npx wrangler deploy` again so the container restarts with it.
+* One container only (`max_instances: 1`). After 10 minutes without requests it stops; the next request starts it again in a few seconds
+  (`sleepAfter` in `cloudflare/src/worker.js`).
 * The container has no permanent disk. That is fine: all records and attached files are in the database.
+* Rate limits use the visitor's address from Cloudflare (`CLIENT_IP_HEADER=cf-connecting-ip`, set in `wrangler.jsonc`). Do not set it on Render.
 * Logs: `npx wrangler tail` (in `cloudflare/`), or the Cloudflare dashboard → Workers → `insight-tracker` → Logs.
-* Rate limits use the visitor's address from Cloudflare (`CLIENT_IP_HEADER=cf-connecting-ip`). Do not set this on a host that is not behind Cloudflare.
 
 ## 3. External services you must connect
 
@@ -106,7 +111,7 @@ Google, and no email/WhatsApp leaves the system. **Settings → Reminders** show
 
 ### 3.1 Persistent storage — Supabase (PostgreSQL)
 * Why: all records and attached files live in one PostgreSQL database. Without `DATABASE_URL` the app uses a local
-  embedded database, which the container erases at every restart.
+  embedded database, which a free host erases at every restart.
 * Free-tier facts: 500 MB (enough for years for 15 people; files are limited to 5 MB each), the project **pauses after 7 days
   without activity** (the 15-minute scheduler keeps it active), and there are **no automatic backups** (the nightly backup job covers this).
 
@@ -133,19 +138,19 @@ Brevo (free, 300 emails/day), Gmail with an app password, or your domain’s ema
 Every attempt, success or error (for example “template not approved”) is recorded in **Settings → Delivery log**.
 
 ### 3.5 Phone alerts with ringtone — Web Push (optional but recommended)
-* Run `npm run vapid` and put the three `VAPID_*` values in Cloudflare (`npx wrangler secret put VAPID_PUBLIC_KEY`, and the same for the other two).
+* Run `npm run vapid` and put the three `VAPID_*` values on Render.
 * Each person opens the app on their phone, installs it (Android: menu → *Install app*; iPhone 16.4+: Share → *Add to Home Screen*),
   then **My profile → Turn on phone alerts**.
 * **Critical alerts** (very late tasks, a critical-priority task that is late, requests waiting more than 2 days, staff asking for support)
   ring a phone-style ringtone and vibrate **while the app is open**, and show a sticky notification with vibration **when it is closed**.
   A web page cannot choose a custom ringtone while closed; the phone plays its own notification sound, so ask staff to allow sound for the app.
 
-### 3.6 Scheduled reminders and backups
-* A **Cloudflare Cron Trigger** (`"crons"` in `cloudflare/wrangler.jsonc`) calls `POST /api/cron/tick` every 15 minutes with `x-cron-secret`.
-  The app then sends only what is due: working days only (Mon–Sat by default, minus holidays), at the configured times,
-  once per person per day, never to people on approved leave. Reminders still go out within a configurable window (default 4 hours after the set time).
-  A failed run shows in the Worker logs.
-* `.github/workflows/backup.yml` (GitHub Actions) downloads a full backup every night, encrypts it with `BACKUP_PASSPHRASE` and keeps it 30 days.
+### 3.6 Scheduled reminders and backups — GitHub Actions
+* `.github/workflows/reminders.yml` calls `POST /api/cron/tick` every 15 minutes with `x-cron-secret`. The app then sends only what is due:
+  working days only (Mon–Sat by default, minus holidays), at the configured times, once per person per day, never to people on approved leave.
+  GitHub may delay a run by several minutes; reminders still go out within a configurable window (default 4 hours after the set time).
+* `.github/workflows/backup.yml` downloads a full backup every night, encrypts it with `BACKUP_PASSPHRASE` and keeps it 30 days.
+* Alternative to GitHub: any web cron (for example cron-job.org) can call the same URL with the same header. On Cloudflare (section 2b) a Cron Trigger does it.
 
 ## 4. Who can see and do what
 
@@ -206,7 +211,7 @@ the critical-alert ringtone, hostile text, creating a task with dependency, and 
 * **Not tested against the live services** (no accounts were available): real Google sign-in, real SMTP delivery, real WhatsApp delivery and real push on a phone.
   The code paths are tested with mocks and the exact request format follows the providers’ documents. Do the “first live test” below after deploying.
 * “Attendance” is derived (working days − approved leave); there is no punch-in device or location check.
-* The container stops after 10 minutes without requests: the first page open after a quiet period waits a few seconds while it starts.
+* The free tier sleeps: the first page open after a quiet period can take about a minute. The 15-minute scheduler keeps it awake during the day only if you let it run all day; you can limit the cron hours in `reminders.yml`.
 * Dates and times use Indian time (`APP_TZ`). Public holidays must be entered once a year by the CEO.
 * Leave balances are not pro-rated for part-year joiners; use **Leave → Team → Adjust balances**. Unused leave is not carried over automatically.
 

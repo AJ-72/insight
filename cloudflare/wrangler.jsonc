@@ -1,5 +1,6 @@
+// OPTIONAL, PAID (Workers Paid plan). The free deployment is Render (render.yaml). See README section 2b.
 // Cloudflare Worker + Container for the Insight app. Deploy from this folder: npm ci && npx wrangler deploy
-// Secrets (set once with `npx wrangler secret put NAME`): see SECRETS in src/worker.js and README section 4.
+// Secrets (set once with `npx wrangler secret put NAME`): see SECRETS in src/worker.js and README section 2b.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "insight-tracker",
@@ -23,7 +24,7 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["InsightContainer"] }],
 
-  // The reminder scheduler: every 15 minutes. The app decides what to send (working days, times, once per person per day).
+  // The reminder scheduler: every 15 minutes (replaces .github/workflows/reminders.yml: disable that workflow in GitHub). The app decides what to send (working days, times, once per person per day).
   "triggers": { "crons": ["*/15 * * * *"] },
 
   // Settings that are not secret. Put APP_URL here after the first deploy (your workers.dev address or your own domain).

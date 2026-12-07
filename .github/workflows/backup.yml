@@ -1,6 +1,6 @@
 # Nightly backup (02:30 IST). Supabase's free plan has no automatic backups, so this is your safety net.
 # The backup holds personal data: it is ENCRYPTED before it is stored. Keep this repository PRIVATE.
-# Secrets needed: APP_URL (the Cloudflare address of the app), CRON_SECRET (same value as the Cloudflare secret), BACKUP_PASSPHRASE (a long passphrase; store it somewhere safe, without it the backup cannot be opened)
+# Secrets needed: APP_URL, CRON_SECRET, BACKUP_PASSPHRASE (a long passphrase; store it somewhere safe, without it the backup cannot be opened)
 name: Nightly backup
 on:
   schedule:

@@ -1,4 +1,5 @@
-# Container image for Cloudflare Containers (see cloudflare/wrangler.jsonc). Also runs on any Docker host.
+# Container image for the optional Cloudflare Containers deployment (cloudflare/wrangler.jsonc, README section 2b).
+# Render does not use it (render.yaml builds with Node directly). Also runs on any Docker host.
 FROM node:22-slim
 ENV NODE_ENV=production PORT=3000
 WORKDIR /app
