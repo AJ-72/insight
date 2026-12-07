@@ -15,6 +15,7 @@ export function loadConfig(overrides = {}) {
     ceoEmail: (env.CEO_EMAIL || '').toLowerCase(),
     cronSecret: env.CRON_SECRET || '',
     timezone: env.APP_TZ || 'Asia/Kolkata',
+    clientIpHeader: (env.CLIENT_IP_HEADER || '').toLowerCase(),
     smtp: { host: env.SMTP_HOST || '', port: Number(env.SMTP_PORT || 587), user: env.SMTP_USER || '', pass: env.SMTP_PASS || '', from: env.EMAIL_FROM || '' },
     whatsapp: { token: env.WHATSAPP_TOKEN || '', phoneId: env.WHATSAPP_PHONE_ID || '', template: env.WHATSAPP_TEMPLATE || 'insight_alert', lang: env.WHATSAPP_LANG || 'en', defaultCountry: env.WHATSAPP_COUNTRY_CODE || '91' },
     vapid: { publicKey: env.VAPID_PUBLIC_KEY || '', privateKey: env.VAPID_PRIVATE_KEY || '', subject: env.VAPID_SUBJECT || 'mailto:admin@example.org' },

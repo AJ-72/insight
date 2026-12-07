@@ -21,6 +21,9 @@
                                                 runs nightly backup
 ```
 
+Optional paid alternative to Render: the same app in a Cloudflare Container behind a Cloudflare Worker,
+with a Cron Trigger instead of the GitHub reminder job (`Dockerfile`, `cloudflare/`, README section 2b).
+
 Local development needs no cloud: with no `DATABASE_URL` the app uses PGlite
 (real PostgreSQL compiled to WebAssembly) stored in `./data`. The SQL is the same.
 

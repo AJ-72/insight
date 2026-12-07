@@ -26,7 +26,7 @@ export default function adminRoutes(ctx) {
   const r = Router();
   const { db, cfg } = ctx;
 
-  // ---- scheduler endpoint: protected by a secret, called by GitHub Actions / cron-job.org ----
+  // ---- scheduler endpoint: protected by a secret, called by GitHub Actions / cron-job.org, or the Cloudflare Cron Trigger (cloudflare/src/worker.js) ----
   r.post('/cron/tick', async (req, res) => {
     const given = String(req.get('x-cron-secret') || '');
     const ok = cfg.cronSecret && given.length === cfg.cronSecret.length && crypto.timingSafeEqual(Buffer.from(given), Buffer.from(cfg.cronSecret));

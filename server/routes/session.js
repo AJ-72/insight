@@ -8,12 +8,13 @@ import { HttpError, bad } from '../lib/errors.js';
 import { parse, textOpt, bool } from '../lib/validate.js';
 import { getSettings } from '../lib/settings.js';
 import { audit } from '../lib/audit.js';
+import { rateLimitKey } from '../lib/clientIp.js';
 
 export default function sessionRoutes(ctx) {
   const r = Router();
   const { db, cfg } = ctx;
   const google = cfg.googleClientId ? new OAuth2Client(cfg.googleClientId) : null;
-  const authLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false, skip: () => !!cfg.test });
+  const authLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false, keyGenerator: rateLimitKey(cfg), skip: () => !!cfg.test });
 
   const signIn = async (res, email) => {
     const emp = await db.one('SELECT id, active FROM employees WHERE lower(email) = $1', [email.toLowerCase()]);
