@@ -43,6 +43,9 @@ You need a free Cloudflare account.
 
 ### 1. Make the database
 
+Columns of the `results` table: `play_date` is the date in India time (YYYY-MM-DD); `mode` is chapter, practice, revision, mistakes, diagnostic, daily or topic; `topics` is JSON `{"topic-id": [correct, total]}`.
+`schema.sql` has no comments, because the D1 console joins all lines into one line.
+
 1. Open the Cloudflare dashboard.
 2. Go to **Storage & databases → D1 SQL database → Create database**.
 3. Type the name `english-in-action`. Click **Create**.
