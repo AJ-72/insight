@@ -1,0 +1,902 @@
+{
+ "chapter": "ch02",
+ "title": "Talking to a Teacher",
+ "questions": [
+  {
+   "id": "ch02-e01",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "modals",
+   "prompt": "___ I come in, sir?",
+   "options": [
+    "Am",
+    "Was",
+    "Is",
+    "May"
+   ],
+   "answer": 3,
+   "explanation": "To ask for permission, use MAY, CAN or COULD + I + base verb. 'May I come in?' is the most polite form.",
+   "example": "May I sit here, ma'am?"
+  },
+  {
+   "id": "ch02-e02",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "be-past",
+   "prompt": "Sir, I ___ absent yesterday because I had a fever.",
+   "options": [
+    "is",
+    "was",
+    "were",
+    "am"
+   ],
+   "answer": 1,
+   "explanation": "'Yesterday' shows the past. Use WAS with I, he, she, it. Use WERE with you, we, they.",
+   "example": "I was in the library yesterday."
+  },
+  {
+   "id": "ch02-e03",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "be-past",
+   "prompt": "We ___ in the lab when you came to the class.",
+   "options": [
+    "is",
+    "are",
+    "were",
+    "was"
+   ],
+   "answer": 2,
+   "explanation": "'You came' shows the past. With WE, use WERE.",
+   "example": "They were at the seminar this morning."
+  },
+  {
+   "id": "ch02-e04",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "do-does",
+   "prompt": "___ you understand the question?",
+   "options": [
+    "Are",
+    "Is",
+    "Do",
+    "Does"
+   ],
+   "answer": 2,
+   "explanation": "For simple present questions with I, you, we, they, use DO + subject + base verb.",
+   "example": "Do you need a pen?"
+  },
+  {
+   "id": "ch02-e05",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "do-does",
+   "prompt": "___ she teach Accountancy?",
+   "options": [
+    "Are",
+    "Do",
+    "Does",
+    "Is"
+   ],
+   "answer": 2,
+   "explanation": "For simple present questions with he, she, it, use DOES + subject + base verb.",
+   "example": "Does he take the morning class?"
+  },
+  {
+   "id": "ch02-e06",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "did",
+   "prompt": "___ you check my assignment, ma'am?",
+   "options": [
+    "Did",
+    "Does",
+    "Were",
+    "Was"
+   ],
+   "answer": 0,
+   "explanation": "For past questions with an action verb, use DID + subject + base verb. DID is correct with every subject.",
+   "example": "Did you get my message, sir?"
+  },
+  {
+   "id": "ch02-e07",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "modals",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Can I asked a question, ma'am?",
+    "Can I asking a question, ma'am?",
+    "Can I ask a question, ma'am?",
+    "Can I to ask a question, ma'am?"
+   ],
+   "answer": 2,
+   "explanation": "After CAN, COULD and MAY, use the base verb (ask). Do not add -ing, -ed or 'to'.",
+   "example": "Could I borrow your notes?"
+  },
+  {
+   "id": "ch02-e08",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "Where is staff room the?",
+    "Where is the staff room?",
+    "Where are the staff room?",
+    "Where the staff room is?"
+   ],
+   "answer": 1,
+   "explanation": "In a WH-question, the verb comes before the subject: Where + is + the staff room?",
+   "example": "Where is the HOD's cabin?"
+  },
+  {
+   "id": "ch02-e09",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "be-past",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "The test be very easy.",
+    "The test was very easy.",
+    "The test are very easy.",
+    "The test were very easy."
+   ],
+   "answer": 1,
+   "explanation": "'The test' is one thing. In the past, use WAS with one thing.",
+   "example": "The lecture was interesting."
+  },
+  {
+   "id": "ch02-e10",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "have-has",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Do you have any doubts?",
+    "Student: ___"
+   ],
+   "options": [
+    "Yes, sir. I having one doubt about question 3.",
+    "Yes, sir. I am have one doubt about question 3.",
+    "Yes, sir. I has one doubt about question 3.",
+    "Yes, sir. I have one doubt about question 3."
+   ],
+   "answer": 3,
+   "explanation": "Use HAVE with I, you, we, they. Use HAS only with he, she, it.",
+   "example": "I have a question about the syllabus."
+  },
+  {
+   "id": "ch02-e11",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "be-past",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Were you in class on Monday?",
+    "Student: ___"
+   ],
+   "options": [
+    "No, ma'am. I was at the hospital with my mother.",
+    "No, ma'am. I am at the hospital with my mother.",
+    "No, ma'am. I were at the hospital with my mother.",
+    "No, ma'am. I did at the hospital with my mother."
+   ],
+   "answer": 0,
+   "explanation": "The question is about Monday (the past). With I, use WAS.",
+   "example": "Were you at home? – No, I was at my uncle's house."
+  },
+  {
+   "id": "ch02-e12",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "appropriate_response",
+   "topic": "polite",
+   "prompt": "You did not hear the teacher. Choose the best thing to say.",
+   "options": [
+    "Sorry, sir. Could you please to repeat that?",
+    "Sorry, sir. Repeat.",
+    "Sorry, sir. Could you please repeating that?",
+    "Sorry, sir. Could you please repeat that?"
+   ],
+   "answer": 3,
+   "explanation": "COULD YOU PLEASE + base verb is a polite request. 'Repeat.' alone is a command, and it sounds rude to a teacher.",
+   "example": "Could you please speak a little louder?"
+  },
+  {
+   "id": "ch02-e13",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "appropriate_response",
+   "topic": "pronouns",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Thank you for your help with the projector.",
+    "Student: ___"
+   ],
+   "options": [
+    "You're welcome, ma'am.",
+    "Your welcome, ma'am.",
+    "Welcome you are, ma'am.",
+    "You are welcome, ma'am's."
+   ],
+   "answer": 0,
+   "explanation": "YOU'RE means 'you are'. YOUR means 'belonging to you' (your book). They sound the same but are different words.",
+   "example": "You're right, sir."
+  },
+  {
+   "id": "ch02-e14",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: I / may / water / drink / some",
+   "options": [
+    "May I some water drink?",
+    "May I drink some water?",
+    "May drink I some water?",
+    "Some water may I drink?"
+   ],
+   "answer": 1,
+   "explanation": "For a permission question, use May + I + base verb + object.",
+   "example": "May I open the window?"
+  },
+  {
+   "id": "ch02-e15",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: does / when / start / the / exam",
+   "options": [
+    "When does the exam start?",
+    "When the exam does start?",
+    "When does start the exam?",
+    "Does when the exam start?"
+   ],
+   "answer": 0,
+   "explanation": "WH-word + does + subject + base verb: When + does + the exam + start?",
+   "example": "What time does the bus leave?"
+  },
+  {
+   "id": "ch02-e16",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "be-past",
+   "prompt": "Yesterday, the HOD ___ in a meeting all afternoon.",
+   "options": [
+    "are",
+    "is",
+    "was",
+    "were"
+   ],
+   "answer": 2,
+   "explanation": "'Yesterday' shows the past. The HOD is one person, so use WAS.",
+   "example": "Last week, the principal was on leave."
+  },
+  {
+   "id": "ch02-e17",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "simple-past",
+   "prompt": "Last week, you ___ us to read Chapter 5.",
+   "options": [
+    "ask",
+    "asked",
+    "asks",
+    "are asking"
+   ],
+   "answer": 1,
+   "explanation": "'Last week' shows a finished past time. Use the simple past (verb + -ed for regular verbs).",
+   "example": "Yesterday, the teacher explained the new topic."
+  },
+  {
+   "id": "ch02-e18",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "did",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Did you",
+    "gave",
+    "the marks",
+    "for the test?"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "Did you give the marks for the test?",
+   "explanation": "After DID, use the base verb: 'Did you give the marks for the test?'",
+   "example": "Did you send the email?"
+  },
+  {
+   "id": "ch02-e19",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "be-present",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Ma'am,",
+    "the projector",
+    "are not",
+    "working."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Ma'am, the projector is not working.",
+   "explanation": "'The projector' is one thing, so use IS: 'Ma'am, the projector is not working.'",
+   "example": "The fan is not working."
+  },
+  {
+   "id": "ch02-e20",
+   "chapter": "ch02",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "modals",
+   "prompt": "Sir, ___ you explain this formula again?",
+   "options": [
+    "are",
+    "were",
+    "is",
+    "could"
+   ],
+   "answer": 3,
+   "explanation": "To ask someone to do something politely, use COULD YOU + base verb.",
+   "example": "Could you check my answer, ma'am?"
+  },
+  {
+   "id": "ch02-m01",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "What time do the class end?",
+    "What time does the class end?",
+    "What time does the class ends?",
+    "What time the class ends?"
+   ],
+   "answer": 1,
+   "explanation": "After DOES, use the base verb (end, not ends). Use DOES with one thing (the class).",
+   "example": "What time does the lab close?"
+  },
+  {
+   "id": "ch02-m02",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "did",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "Did you receiving my email, sir?",
+    "Did you received my email, sir?",
+    "Did you receive my email, sir?",
+    "Do you received my email, sir?"
+   ],
+   "answer": 2,
+   "explanation": "DID already shows the past. The main verb stays in the base form: Did you receive…?",
+   "example": "Did you see the notice?"
+  },
+  {
+   "id": "ch02-m03",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "polite",
+   "prompt": "Which request is grammatically correct?",
+   "options": [
+    "Could please you give me two more days?",
+    "Could you please giving me two more days?",
+    "Could you please give me two more days?",
+    "Could you please gave me two more days?"
+   ],
+   "answer": 2,
+   "explanation": "The pattern is Could + you + please + base verb. 'Please' comes after 'you'.",
+   "example": "Could you please sign my form?"
+  },
+  {
+   "id": "ch02-m04",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "How many questions ___ we answer in Part B?",
+   "options": [
+    "do",
+    "are",
+    "is",
+    "does"
+   ],
+   "answer": 0,
+   "explanation": "This is a simple present question with WE, so use DO + subject + base verb.",
+   "example": "How many pages do we need to write?"
+  },
+  {
+   "id": "ch02-m05",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "be-past",
+   "prompt": "___ there any questions from Unit 4 in last year's paper?",
+   "options": [
+    "Were",
+    "Does",
+    "Is",
+    "Was"
+   ],
+   "answer": 0,
+   "explanation": "'Last year' shows the past, and 'questions' is plural. Use WERE THERE…?",
+   "example": "Were there any changes in the timetable last week?"
+  },
+  {
+   "id": "ch02-m06",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "negatives",
+   "prompt": "I ___ understand this topic, sir.",
+   "options": [
+    "am not",
+    "doesn't",
+    "don't",
+    "isn't"
+   ],
+   "answer": 2,
+   "explanation": "For a simple present negative with I, use DON'T + base verb. Do not use 'am not' before an action verb.",
+   "example": "I don't know the answer."
+  },
+  {
+   "id": "ch02-m07",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "simple-present",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Which topic do you find difficult?",
+    "Student: ___"
+   ],
+   "options": [
+    "I find integration difficult, sir.",
+    "I am finding integration difficulty, sir.",
+    "I finding integration difficult, sir.",
+    "I finds integration difficult, sir."
+   ],
+   "answer": 0,
+   "explanation": "Use the pattern find + thing + adjective (difficult). With I, the verb has no -s. 'Difficulty' is a noun, so it does not fit here.",
+   "example": "I find this chapter easy."
+  },
+  {
+   "id": "ch02-m08",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "modals",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Can you come to the staff room after class?",
+    "Student: ___"
+   ],
+   "options": [
+    "Yes, ma'am. I can to come at 3:30.",
+    "Yes, ma'am. I can coming at 3:30.",
+    "Yes, ma'am. I can comes at 3:30.",
+    "Yes, ma'am. I can come at 3:30."
+   ],
+   "answer": 3,
+   "explanation": "After CAN, always use the base verb: I can come, she can come.",
+   "example": "I can meet you after the lab."
+  },
+  {
+   "id": "ch02-m09",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "polite",
+   "prompt": "You must leave class early for a doctor's appointment. What do you say to the teacher?",
+   "options": [
+    "Excuse me, ma'am. May I leaving at 3 o'clock today? I have a doctor's appointment.",
+    "Excuse me, ma'am. May I leave at 3 o'clock today? I have a doctor's appointment.",
+    "Excuse me, ma'am. May I to leave at 3 o'clock today? I have a doctor's appointment.",
+    "Ma'am, I am going at 3. Bye."
+   ],
+   "answer": 1,
+   "explanation": "Ask for permission with MAY I + base verb, and give a reason. 'I am going at 3. Bye.' is grammatical but not polite to a teacher.",
+   "example": "Excuse me, sir. May I go to the office? I need to pay my fees."
+  },
+  {
+   "id": "ch02-m10",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "questions",
+   "prompt": "You do not know the meaning of a word. What do you ask?",
+   "context": [
+    "Teacher: Any questions?",
+    "Student: ___"
+   ],
+   "options": [
+    "Yes, ma'am. What is mean 'inflation'?",
+    "Yes, ma'am. What does 'inflation' means?",
+    "Yes, ma'am. What does 'inflation' mean?",
+    "Yes, ma'am. What means 'inflation'?"
+   ],
+   "answer": 2,
+   "explanation": "Use What + does + word + mean? After DOES, the verb is the base form (mean, not means).",
+   "example": "What does 'deadline' mean?"
+  },
+  {
+   "id": "ch02-m11",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "polite",
+   "prompt": "Arrange the words: you / could / the / slide / show / again",
+   "options": [
+    "Show could you the slide again?",
+    "Could show you the slide again?",
+    "Could you the slide show again?",
+    "Could you show the slide again?"
+   ],
+   "answer": 3,
+   "explanation": "A polite request follows Could + you + base verb + object.",
+   "example": "Could you write it on the board?"
+  },
+  {
+   "id": "ch02-m12",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: was / who / in charge / of / the / seminar",
+   "options": [
+    "Who in charge was of the seminar?",
+    "Who was in charge of the seminar?",
+    "Who was of the seminar in charge?",
+    "Was who in charge of the seminar?"
+   ],
+   "answer": 1,
+   "explanation": "When WHO is the subject, the order is Who + verb + rest of the sentence.",
+   "example": "Who was the chief guest?"
+  },
+  {
+   "id": "ch02-m13",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "be-past",
+   "prompt": "When I reached the classroom, the lecture ___ already over.",
+   "options": [
+    "were",
+    "is",
+    "was",
+    "are"
+   ],
+   "answer": 2,
+   "explanation": "'I reached' shows the past. 'The lecture' is one thing, so use WAS.",
+   "example": "When we arrived, the hall was full."
+  },
+  {
+   "id": "ch02-m14",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "be-past",
+   "prompt": "Ma'am, my brother ___ in your class two years ago.",
+   "options": [
+    "were",
+    "is",
+    "was",
+    "has"
+   ],
+   "answer": 2,
+   "explanation": "'Two years ago' shows the past. My brother is one person, so use WAS.",
+   "example": "My sister was in the NCC last year."
+  },
+  {
+   "id": "ch02-m15",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "do-does",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Does",
+    "everyone",
+    "needs",
+    "a lab coat, sir?"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Does everyone need a lab coat, sir?",
+   "explanation": "After DOES, use the base verb: 'Does everyone need a lab coat, sir?'",
+   "example": "Does everyone have a calculator?"
+  },
+  {
+   "id": "ch02-m16",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "questions",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "What",
+    "you said",
+    "about",
+    "the project, ma'am?"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "What did you say about the project, ma'am?",
+   "explanation": "A past question needs DID + base verb: 'What did you say about the project, ma'am?'",
+   "example": "What did you write in the conclusion?"
+  },
+  {
+   "id": "ch02-m17",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "modals",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Can",
+    "you",
+    "helps me",
+    "with this problem?"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Can you help me with this problem?",
+   "explanation": "After CAN, use the base verb: 'Can you help me with this problem?'",
+   "example": "Can you explain the diagram?"
+  },
+  {
+   "id": "ch02-m18",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "modals",
+   "prompt": "Sir, ___ I use a calculator in the exam?",
+   "options": [
+    "is",
+    "am",
+    "does",
+    "can"
+   ],
+   "answer": 3,
+   "explanation": "To ask if something is allowed, use CAN or MAY + I + base verb.",
+   "example": "Can we use a pencil for the diagrams?"
+  },
+  {
+   "id": "ch02-m19",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "be-past",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "Did you in the library at noon?",
+    "Were you in the library at noon?",
+    "Was you in the library at noon?",
+    "Were you be in the library at noon?"
+   ],
+   "answer": 1,
+   "explanation": "In past questions with YOU, use WERE. Do not add another verb after it.",
+   "example": "Were they in the canteen?"
+  },
+  {
+   "id": "ch02-m20",
+   "chapter": "ch02",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "Ma'am, how I should prepare for the viva?",
+    "Ma'am, how should I preparing for the viva?",
+    "Ma'am, how should prepare I for the viva?",
+    "Ma'am, how should I prepare for the viva?"
+   ],
+   "answer": 3,
+   "explanation": "In a WH-question, the helping verb comes before the subject: How + should + I + base verb?",
+   "example": "What should I write in the introduction?"
+  },
+  {
+   "id": "ch02-h01",
+   "chapter": "ch02",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Could you tell me where is the exam hall?",
+    "Could you tell me where does the exam hall is?",
+    "Could you tell me where the exam hall is?",
+    "Could you tell me where the exam hall is it?"
+   ],
+   "answer": 2,
+   "explanation": "Inside a polite question (Could you tell me…?), the second part uses statement order: where + the exam hall + is.",
+   "example": "Do you know what time the bus leaves?"
+  },
+  {
+   "id": "ch02-h02",
+   "chapter": "ch02",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "modals",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I wasn't sure whether I could use a pen or a pencil.",
+    "I wasn't sure whether could I use a pen or a pencil.",
+    "I wasn't sure whether I can used a pen or a pencil.",
+    "I wasn't sure whether I could to use a pen or a pencil."
+   ],
+   "answer": 0,
+   "explanation": "After 'whether', use statement order (I could use). After COULD, use the base verb.",
+   "example": "I didn't know whether I could leave early."
+  },
+  {
+   "id": "ch02-h03",
+   "chapter": "ch02",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "word-order",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Could you",
+    "please",
+    "explain me",
+    "this sum, ma'am?"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Could you please explain this sum to me, ma'am?",
+   "explanation": "Say 'explain something TO someone'. Correct: 'Could you please explain this sum to me, ma'am?' 'Explain me' is a common mistake.",
+   "example": "Could you explain the rule to us?"
+  },
+  {
+   "id": "ch02-h04",
+   "chapter": "ch02",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "nouns",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "How many",
+    "student",
+    "were absent",
+    "today, ma'am?"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "How many students were absent today, ma'am?",
+   "explanation": "After HOW MANY, use a plural noun: 'How many students were absent today, ma'am?'",
+   "example": "How many chapters are there in the syllabus?"
+  },
+  {
+   "id": "ch02-h05",
+   "chapter": "ch02",
+   "difficulty": "hard",
+   "type": "complete_conversation",
+   "topic": "polite",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Did you understand the explanation?",
+    "Student: ___"
+   ],
+   "options": [
+    "Not completely, sir. Could you give one more example?",
+    "Not completely, sir. Could you gave one more example?",
+    "Not completely, sir. You could giving one more example?",
+    "Not completely, sir. Could you giving one more example?"
+   ],
+   "answer": 0,
+   "explanation": "A polite request uses Could + you + base verb (give).",
+   "example": "Could you show us one more method?"
+  },
+  {
+   "id": "ch02-h06",
+   "chapter": "ch02",
+   "difficulty": "hard",
+   "type": "complete_conversation",
+   "topic": "be-past",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Why weren't you at the seminar?",
+    "Student: ___"
+   ],
+   "options": [
+    "I were at the sports meet, ma'am. I had permission from the HOD.",
+    "I am at the sports meet, ma'am. I had permission from the HOD.",
+    "I was at the sports meet, ma'am. I have permission from the HOD yesterday.",
+    "I was at the sports meet, ma'am. I had permission from the HOD."
+   ],
+   "answer": 3,
+   "explanation": "The seminar is in the past, so use WAS and HAD. 'Have' with 'yesterday' mixes present and past.",
+   "example": "I was at the NSS camp. I had a letter from the principal."
+  },
+  {
+   "id": "ch02-h07",
+   "chapter": "ch02",
+   "difficulty": "hard",
+   "type": "appropriate_response",
+   "topic": "polite",
+   "prompt": "You think there is a mistake in your marks. What do you say to the teacher?",
+   "options": [
+    "Excuse me, sir. I think there may be a mistake in my total. Could you check it, please?",
+    "Excuse me, sir. I think there may be mistake in my total. Could you check it, please?",
+    "Excuse me, sir. I think there may be a mistake in my total. Could you checked it, please?",
+    "Sir, you made mistake. Check it."
+   ],
+   "answer": 0,
+   "explanation": "Use 'a mistake' (mistake is countable, so it needs 'a'). Use Could you + base verb. 'You made mistake. Check it.' is rude and has a grammar error.",
+   "example": "Excuse me, ma'am. I think question 4 is missing from my marks. Could you look at it, please?"
+  },
+  {
+   "id": "ch02-h08",
+   "chapter": "ch02",
+   "difficulty": "hard",
+   "type": "appropriate_response",
+   "topic": "polite",
+   "prompt": "You want a teacher to write a recommendation letter. What do you say?",
+   "options": [
+    "Ma'am, would it possible for you to write a recommendation letter for me?",
+    "Ma'am, would it be possible for you writing a recommendation letter for me?",
+    "Ma'am, you write a recommendation letter for me.",
+    "Ma'am, would it be possible for you to write a recommendation letter for me?"
+   ],
+   "answer": 3,
+   "explanation": "The pattern is Would it be possible + for you + to + base verb? Do not leave out 'be'. A direct statement sounds like an order.",
+   "example": "Sir, would it be possible for you to check my draft?"
+  },
+  {
+   "id": "ch02-h09",
+   "chapter": "ch02",
+   "difficulty": "hard",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: know / do / you / the / library / closes / when",
+   "options": [
+    "Do you when know the library closes?",
+    "Know you do when the library closes?",
+    "Do you know when the library closes?",
+    "Do you know the library when closes?"
+   ],
+   "answer": 2,
+   "explanation": "First ask 'Do you know…?', then use statement order: when + the library + closes.",
+   "example": "Do you know where the principal's office is?"
+  },
+  {
+   "id": "ch02-h10",
+   "chapter": "ch02",
+   "difficulty": "hard",
+   "type": "choose_tense",
+   "topic": "present-perfect",
+   "prompt": "Ma'am, the exam schedule ___ on the notice board since Monday.",
+   "options": [
+    "was",
+    "were",
+    "has been",
+    "is"
+   ],
+   "answer": 2,
+   "explanation": "SINCE + a starting time shows something that started in the past and continues now. Use HAS/HAVE + been. 'Is … since Monday' is a common mistake.",
+   "example": "The library has been closed since Friday."
+  }
+ ]
+}

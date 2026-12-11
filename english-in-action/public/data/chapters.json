@@ -1,0 +1,458 @@
+{
+ "version": 1,
+ "topics": {
+  "be-present": "Am / Is / Are",
+  "be-past": "Was / Were",
+  "this-that": "This / That / These / Those",
+  "there-be": "There is / There are",
+  "sva": "Subject-verb agreement",
+  "simple-present": "Simple present",
+  "present-continuous": "Present continuous",
+  "do-does": "Do / Does",
+  "did": "Did / Didn't + base verb",
+  "simple-past": "Simple past",
+  "present-perfect": "Present perfect",
+  "past-perfect": "Past perfect",
+  "have-has": "Have / Has",
+  "modals": "Can / Could / May",
+  "base-verb": "Base verb after modals and let's",
+  "questions": "Question formation",
+  "negatives": "Negative sentences",
+  "polite": "Polite English",
+  "because-since": "Because / Since / So",
+  "pronouns": "Pronouns",
+  "nouns": "Singular and plural nouns",
+  "word-order": "Word order"
+ },
+ "types": {
+  "choose_sentence": "Choose the correct sentence",
+  "fill_blank": "Fill in the blank",
+  "complete_conversation": "Complete the conversation",
+  "find_error": "Find the mistake",
+  "arrange_words": "Arrange the words",
+  "choose_tense": "Choose the correct tense",
+  "appropriate_response": "Choose the right response"
+ },
+ "chapters": [
+  {
+   "id": "ch01",
+   "part": "A",
+   "number": 1,
+   "title": "A Day at College",
+   "icon": "🏫",
+   "status": "ready",
+   "summary": "Introduce yourself, talk about classes, classmates and the campus.",
+   "grammar": [
+    "I am / You are / He is",
+    "This is / That is",
+    "There is / There are",
+    "Simple present",
+    "Subject-verb agreement"
+   ],
+   "lesson": [
+    {
+     "title": "Am / Is / Are",
+     "rule": "Use AM with I. Use IS with he, she, it and one thing. Use ARE with you, we, they and two or more things.",
+     "examples": [
+      "I am a first-year student.",
+      "She is my classmate.",
+      "We are in the same batch."
+     ],
+     "mistake": [
+      "She are my friend.",
+      "She is my friend."
+     ]
+    },
+    {
+     "title": "This / These, That / Those",
+     "rule": "THIS and THESE are for things near you. THAT and THOSE are for things far from you. This/that + is. These/those + are.",
+     "examples": [
+      "This is my ID card.",
+      "These are my notes.",
+      "Those are the senior students."
+     ],
+     "mistake": [
+      "This notes are mine.",
+      "These notes are mine."
+     ]
+    },
+    {
+     "title": "There is / There are",
+     "rule": "Use THERE IS for one thing and THERE ARE for many things. Do not use 'have' to say that something exists in a place.",
+     "examples": [
+      "There is a canteen near the library.",
+      "There are forty students in our class."
+     ],
+     "mistake": [
+      "There is many students here.",
+      "There are many students here."
+     ]
+    },
+    {
+     "title": "Simple present and -s",
+     "rule": "For routines and facts, use the simple present. With he, she, it or one person/thing, add -s or -es to the verb.",
+     "examples": [
+      "Our first lecture starts at 9:30.",
+      "My friends have lunch in the canteen.",
+      "Rahul lives near the college."
+     ],
+     "mistake": [
+      "The canteen serve dosas.",
+      "The canteen serves dosas."
+     ]
+    },
+    {
+     "title": "Tricky subjects",
+     "rule": "Each, every, everyone, everybody, 'one of…' and 'the number of…' take a singular verb. Subjects like Mathematics and words like news are also singular.",
+     "examples": [
+      "Everyone likes the new teacher.",
+      "One of my classmates plays the veena.",
+      "The news is good."
+     ],
+     "mistake": [
+      "Everybody have to sign.",
+      "Everybody has to sign."
+     ]
+    }
+   ],
+   "questionCount": 50,
+   "file": "data/questions/ch01.json"
+  },
+  {
+   "id": "ch02",
+   "part": "A",
+   "number": 2,
+   "title": "Talking to a Teacher",
+   "icon": "👩‍🏫",
+   "status": "ready",
+   "summary": "Ask questions, ask for permission and help, and speak politely.",
+   "grammar": [
+    "Am / Is / Are",
+    "Was / Were",
+    "Do / Does / Did",
+    "Can / Could / May",
+    "Question formation",
+    "Polite requests"
+   ],
+   "lesson": [
+    {
+     "title": "Was / Were",
+     "rule": "For the past of BE, use WAS with I, he, she, it. Use WERE with you, we, they.",
+     "examples": [
+      "I was absent yesterday.",
+      "We were in the lab.",
+      "Were you in class on Monday?"
+     ],
+     "mistake": [
+      "We was late.",
+      "We were late."
+     ]
+    },
+    {
+     "title": "Do / Does / Did + base verb",
+     "rule": "In questions, use DO (I, you, we, they), DOES (he, she, it) or DID (past). The main verb is always the base form.",
+     "examples": [
+      "Do you understand?",
+      "Does she teach Accountancy?",
+      "Did you check my assignment?"
+     ],
+     "mistake": [
+      "Did you received my email?",
+      "Did you receive my email?"
+     ]
+    },
+    {
+     "title": "Can / Could / May",
+     "rule": "Use these to ask for permission or help. After them, use the base verb. MAY and COULD are more polite than CAN.",
+     "examples": [
+      "May I come in, sir?",
+      "Could you repeat that, please?",
+      "Can I use a calculator?"
+     ],
+     "mistake": [
+      "Can you helps me?",
+      "Can you help me?"
+     ]
+    },
+    {
+     "title": "WH-questions",
+     "rule": "Put the helping verb before the subject: WH-word + helping verb + subject + main verb.",
+     "examples": [
+      "Where is the staff room?",
+      "When does the exam start?",
+      "What does 'inflation' mean?"
+     ],
+     "mistake": [
+      "Where the staff room is?",
+      "Where is the staff room?"
+     ]
+    },
+    {
+     "title": "Polite questions",
+     "rule": "Inside 'Could you tell me…?' or 'Do you know…?', use normal statement order. Say 'explain it to me', not 'explain me'.",
+     "examples": [
+      "Could you tell me where the exam hall is?",
+      "Could you explain this sum to me?"
+     ],
+     "mistake": [
+      "Could you tell me where is the hall?",
+      "Could you tell me where the hall is?"
+     ]
+    }
+   ],
+   "questionCount": 50,
+   "file": "data/questions/ch02.json"
+  },
+  {
+   "id": "ch03",
+   "part": "A",
+   "number": 3,
+   "title": "Why Didn't You Complete Your Homework?",
+   "icon": "📝",
+   "status": "ready",
+   "summary": "Explain honestly, apologise and give reasons in the past.",
+   "grammar": [
+    "Simple past",
+    "Did / Didn't",
+    "Was / Were",
+    "Have / Haven't",
+    "Because / Since",
+    "Negative sentences"
+   ],
+   "lesson": [
+    {
+     "title": "Simple past",
+     "rule": "For finished past actions (yesterday, last night, two days ago), use the simple past. Regular verbs add -ed. Learn irregular verbs: go–went, forget–forgot, write–wrote, leave–left.",
+     "examples": [
+      "I missed the bus.",
+      "I forgot my assignment.",
+      "I went to the doctor."
+     ],
+     "mistake": [
+      "I forgetted my book.",
+      "I forgot my book."
+     ]
+    },
+    {
+     "title": "Didn't + base verb",
+     "rule": "In past negatives and questions, DID/DIDN'T shows the past. The main verb stays in the base form.",
+     "examples": [
+      "I didn't finish my homework.",
+      "Why didn't you come?",
+      "Did you read the chapter?"
+     ],
+     "mistake": [
+      "I didn't did it.",
+      "I didn't do it."
+     ]
+    },
+    {
+     "title": "Haven't … yet",
+     "rule": "Use HAVE/HAS + past participle for something not finished up to now. Do not use it with a finished time like 'yesterday'.",
+     "examples": [
+      "I haven't started the essay yet.",
+      "I've done half of it."
+     ],
+     "mistake": [
+      "I haven't submitted it yesterday.",
+      "I didn't submit it yesterday."
+     ]
+    },
+    {
+     "title": "Because / Since / So",
+     "rule": "BECAUSE and SINCE give the reason. SO gives the result. Use only one of them in a sentence. Use BECAUSE OF before a noun.",
+     "examples": [
+      "I was late because it was raining.",
+      "Since the library was closed, I couldn't get the book.",
+      "I was ill, so I missed the test."
+     ],
+     "mistake": [
+      "Because I was ill, so I missed it.",
+      "Because I was ill, I missed it."
+     ]
+    },
+    {
+     "title": "Had + past participle",
+     "rule": "For an action that happened before another past action, use the past perfect (had + past participle).",
+     "examples": [
+      "By the time I reached, the class had started.",
+      "I hadn't understood the topic."
+     ],
+     "mistake": [
+      "When I reached, the class has started.",
+      "When I reached, the class had started."
+     ]
+    }
+   ],
+   "questionCount": 50,
+   "file": "data/questions/ch03.json"
+  },
+  {
+   "id": "ch04",
+   "part": "A",
+   "number": 4,
+   "title": "Explaining an Incomplete Assignment",
+   "icon": "📂",
+   "status": "soon",
+   "summary": "Ask for an extension and explain project delays.",
+   "grammar": [
+    "Has / Have / Had",
+    "Present perfect",
+    "Modal verbs",
+    "Because / Although / Since"
+   ]
+  },
+  {
+   "id": "ch05",
+   "part": "A",
+   "number": 5,
+   "title": "Talking to Friends About a Movie",
+   "icon": "🎬",
+   "status": "soon",
+   "summary": "Discuss films, actors and give recommendations.",
+   "grammar": [
+    "Simple past",
+    "Present perfect",
+    "Adjectives",
+    "Opinion sentences"
+   ]
+  },
+  {
+   "id": "ch06",
+   "part": "A",
+   "number": 6,
+   "title": "Talking About Exams",
+   "icon": "📚",
+   "status": "soon",
+   "summary": "Talk about preparation, schedules and results.",
+   "grammar": [
+    "Present continuous",
+    "Future tense",
+    "Can / Should / Must"
+   ]
+  },
+  {
+   "id": "ch07",
+   "part": "A",
+   "number": 7,
+   "title": "What Did You Do Yesterday?",
+   "icon": "📅",
+   "status": "soon",
+   "summary": "Describe yesterday, events and trips.",
+   "grammar": [
+    "Simple past",
+    "Irregular verbs",
+    "Did / Didn't"
+   ]
+  },
+  {
+   "id": "ch08",
+   "part": "A",
+   "number": 8,
+   "title": "What Are You Going to Do This Weekend?",
+   "icon": "🎒",
+   "status": "soon",
+   "summary": "Make plans and arrangements.",
+   "grammar": [
+    "Will / Shall",
+    "Going to",
+    "Present continuous for future"
+   ]
+  },
+  {
+   "id": "ch09",
+   "part": "A",
+   "number": 9,
+   "title": "My Daily Routine",
+   "icon": "⏰",
+   "status": "soon",
+   "summary": "Describe your day, habits and hobbies.",
+   "grammar": [
+    "Simple present",
+    "Do / Does",
+    "S / ES rules",
+    "Frequency adverbs"
+   ]
+  },
+  {
+   "id": "ch10",
+   "part": "A",
+   "number": 10,
+   "title": "What Is Happening Right Now?",
+   "icon": "👀",
+   "status": "soon",
+   "summary": "Describe actions happening now.",
+   "grammar": [
+    "Present continuous",
+    "Negatives",
+    "Questions"
+   ]
+  },
+  {
+   "id": "ch11",
+   "part": "B",
+   "number": 11,
+   "title": "Talking About Past Experiences",
+   "icon": "🏆",
+   "status": "soon",
+   "summary": "School memories, achievements and experiences.",
+   "grammar": [
+    "Present perfect",
+    "Ever / Never / Already / Yet",
+    "Past participles"
+   ]
+  },
+  {
+   "id": "ch12",
+   "part": "B",
+   "number": 12,
+   "title": "Building Correct English Sentences",
+   "icon": "🧱",
+   "status": "soon",
+   "summary": "Word order, articles, prepositions and pronouns.",
+   "grammar": [
+    "S + V + O",
+    "Articles",
+    "Prepositions",
+    "Pronouns"
+   ]
+  },
+  {
+   "id": "ch13",
+   "part": "B",
+   "number": 13,
+   "title": "Understanding All Tenses",
+   "icon": "⏳",
+   "status": "soon",
+   "summary": "All 12 tenses, one by one and then mixed.",
+   "grammar": [
+    "12 tenses"
+   ]
+  },
+  {
+   "id": "ch14",
+   "part": "B",
+   "number": 14,
+   "title": "Asking Questions and Giving Answers",
+   "icon": "❓",
+   "status": "soon",
+   "summary": "WH-questions for plans, directions and events.",
+   "grammar": [
+    "Who / What / Where / When / Why / How",
+    "Question word order"
+   ]
+  },
+  {
+   "id": "ch15",
+   "part": "B",
+   "number": 15,
+   "title": "The Ultimate English Conversation Challenge",
+   "icon": "🚀",
+   "status": "soon",
+   "summary": "Everything mixed. The hardest chapter.",
+   "grammar": [
+    "All topics"
+   ]
+  }
+ ]
+}

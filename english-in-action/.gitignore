@@ -1,0 +1,7 @@
+# Keep the question banks (the repository root ignores folders named data/)
+!public/data/
+.wrangler/
+.dev.vars
+*.local.toml
+__pycache__/
+node_modules/

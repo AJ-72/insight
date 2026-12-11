@@ -1,0 +1,11 @@
+# Cloudflare Pages configuration for English in Action.
+# Root directory in Cloudflare Pages: english-in-action
+name = "english-in-action"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "english-in-action"
+# Paste the database ID from: npx wrangler d1 create english-in-action
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

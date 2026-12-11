@@ -1,0 +1,902 @@
+{
+ "chapter": "ch01",
+ "title": "A Day at College",
+ "questions": [
+  {
+   "id": "ch01-e01",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "be-present",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "She am my classmate.",
+    "She be my classmate.",
+    "She is my classmate.",
+    "She are my classmate."
+   ],
+   "answer": 2,
+   "explanation": "Use IS with he, she, it and one person or thing. Remember: I am, you are, he/she/it is, we are, they are.",
+   "example": "He is in the second year."
+  },
+  {
+   "id": "ch01-e02",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "be-present",
+   "prompt": "I ___ a first-year B.Com student.",
+   "options": [
+    "be",
+    "am",
+    "are",
+    "is"
+   ],
+   "answer": 1,
+   "explanation": "Use AM only with I. Never say 'I is' or 'I are'.",
+   "example": "I am from Kochi."
+  },
+  {
+   "id": "ch01-e03",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "be-present",
+   "prompt": "Ravi and I ___ good friends.",
+   "options": [
+    "are",
+    "is",
+    "am",
+    "be"
+   ],
+   "answer": 0,
+   "explanation": "'Ravi and I' means two people (we). Use ARE with we, you, they and two or more people.",
+   "example": "Meena and I are in the same group."
+  },
+  {
+   "id": "ch01-e04",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "there-be",
+   "prompt": "There ___ forty students in our class.",
+   "options": [
+    "is",
+    "are",
+    "be",
+    "am"
+   ],
+   "answer": 1,
+   "explanation": "Use THERE ARE with plural nouns (students, books, chairs). Use THERE IS with one thing.",
+   "example": "There are three computer labs in our college."
+  },
+  {
+   "id": "ch01-e05",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "there-be",
+   "prompt": "There ___ a canteen near the library.",
+   "options": [
+    "are",
+    "have",
+    "am",
+    "is"
+   ],
+   "answer": 3,
+   "explanation": "Use THERE IS with one thing (a canteen). Do not use 'have' to say that something exists in a place.",
+   "example": "There is a bus stop opposite the main gate."
+  },
+  {
+   "id": "ch01-e06",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "this-that",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "This is my ID card.",
+    "This are my ID card.",
+    "These is my ID card.",
+    "This am my ID card."
+   ],
+   "answer": 0,
+   "explanation": "THIS is for one thing near you, and it takes IS. THESE is for many things near you, and it takes ARE.",
+   "example": "This is my timetable."
+  },
+  {
+   "id": "ch01-e07",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "this-that",
+   "prompt": "___ are my new notebooks.",
+   "options": [
+    "This",
+    "These",
+    "That",
+    "It"
+   ],
+   "answer": 1,
+   "explanation": "'Notebooks' is plural, and the verb is ARE. Use THESE for many things near you. This, that and it are for one thing.",
+   "example": "These are our lab manuals."
+  },
+  {
+   "id": "ch01-e08",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "sva",
+   "prompt": "Our first lecture ___ at 9:30 a.m.",
+   "options": [
+    "starts",
+    "start",
+    "starting",
+    "are start"
+   ],
+   "answer": 0,
+   "explanation": "The subject 'our first lecture' is one thing (it). In the simple present, add -s to the verb after he, she, it or one thing.",
+   "example": "The college bus leaves at 4:15 p.m."
+  },
+  {
+   "id": "ch01-e09",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "sva",
+   "prompt": "My friends ___ lunch in the canteen every day.",
+   "options": [
+    "have",
+    "has",
+    "having",
+    "is have"
+   ],
+   "answer": 0,
+   "explanation": "'My friends' is plural (they). Use HAVE with I, you, we, they and plural nouns. Use HAS with he, she, it.",
+   "example": "We have a break at 11 o'clock."
+  },
+  {
+   "id": "ch01-e10",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "sva",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Rahul are live near the college.",
+    "Rahul living near the college.",
+    "Rahul live near the college.",
+    "Rahul lives near the college."
+   ],
+   "answer": 3,
+   "explanation": "Rahul is one person (he). In the simple present, use verb + -s with he, she, it: he lives, she works.",
+   "example": "My sister studies at the same college."
+  },
+  {
+   "id": "ch01-e11",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "be-present",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Classmate: Hi! Are you new here?",
+    "You: ___"
+   ],
+   "options": [
+    "Yes, I am. I joined last week.",
+    "Yes, I is. I joined last week.",
+    "Yes, I be. I joined last week.",
+    "Yes, I are. I joined last week."
+   ],
+   "answer": 0,
+   "explanation": "A short answer repeats the helping verb of the question. 'Are you…?' → 'Yes, I am.'",
+   "example": "Is she in your class? – Yes, she is."
+  },
+  {
+   "id": "ch01-e12",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "appropriate_response",
+   "topic": "be-present",
+   "prompt": "Choose the correct and polite reply.",
+   "context": [
+    "Classmate: What is your name?",
+    "You: ___"
+   ],
+   "options": [
+    "My name is Priya.",
+    "My name are Priya.",
+    "Me name Priya.",
+    "I name is Priya."
+   ],
+   "answer": 0,
+   "explanation": "'My name' is one thing, so use IS. Use MY (not I or me) before a noun.",
+   "example": "My roll number is 24."
+  },
+  {
+   "id": "ch01-e13",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "be-present",
+   "prompt": "Arrange the words: is / our / classroom / this",
+   "options": [
+    "This is our classroom.",
+    "This our is classroom.",
+    "Classroom this is our.",
+    "Our this is classroom."
+   ],
+   "answer": 0,
+   "explanation": "A statement follows the order Subject + Verb + Complement: This (subject) + is (verb) + our classroom.",
+   "example": "That is the staff room."
+  },
+  {
+   "id": "ch01-e14",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "there-be",
+   "prompt": "Arrange the words: there / are / in / labs / two / our / college",
+   "options": [
+    "There are two in labs our college.",
+    "There two are labs in our college.",
+    "Labs there are two in our college.",
+    "There are two labs in our college."
+   ],
+   "answer": 3,
+   "explanation": "The pattern is There + is/are + number + noun + place.",
+   "example": "There are four floors in the library."
+  },
+  {
+   "id": "ch01-e15",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "simple-present",
+   "prompt": "We ___ a library period every Monday.",
+   "options": [
+    "having",
+    "is having",
+    "has",
+    "have"
+   ],
+   "answer": 3,
+   "explanation": "'Every Monday' shows a routine, so use the simple present. With 'we', use HAVE (not has).",
+   "example": "We have English on Tuesdays."
+  },
+  {
+   "id": "ch01-e16",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "be-present",
+   "prompt": "Right now, my roommate ___ in the hostel.",
+   "options": [
+    "were",
+    "is",
+    "be",
+    "was"
+   ],
+   "answer": 1,
+   "explanation": "'Right now' tells us the present. 'My roommate' is one person, so use IS.",
+   "example": "At the moment, my phone is in my bag."
+  },
+  {
+   "id": "ch01-e17",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "sva",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "The lab assistant opens the lab at 9 a.m.",
+    "The lab assistant are open the lab at 9 a.m.",
+    "The lab assistant open the lab at 9 a.m.",
+    "The lab assistant opening the lab at 9 a.m."
+   ],
+   "answer": 0,
+   "explanation": "'The lab assistant' is one person (he/she). In the simple present, add -s: opens.",
+   "example": "The librarian closes the library at 5 p.m."
+  },
+  {
+   "id": "ch01-e18",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "sva",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "My friends",
+    "is waiting",
+    "for me",
+    "near the gate."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "My friends are waiting for me near the gate.",
+   "explanation": "'My friends' is plural, so use ARE: 'My friends are waiting for me near the gate.'",
+   "example": "The students are waiting outside the hall."
+  },
+  {
+   "id": "ch01-e19",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "there-be",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "There is",
+    "many students",
+    "in the",
+    "library today."
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "full": "There are many students in the library today.",
+   "explanation": "'Many students' is plural, so use THERE ARE: 'There are many students in the library today.'",
+   "example": "There are many books on the shelf."
+  },
+  {
+   "id": "ch01-e20",
+   "chapter": "ch01",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "be-present",
+   "prompt": "Mathematics ___ my favourite subject.",
+   "options": [
+    "be",
+    "is",
+    "am",
+    "are"
+   ],
+   "answer": 1,
+   "explanation": "Subject names like Mathematics, Physics and Economics end in -s but are singular. Use IS.",
+   "example": "Economics is a compulsory paper this year."
+  },
+  {
+   "id": "ch01-m01",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "negatives",
+   "prompt": "My roommate ___ like spicy food.",
+   "options": [
+    "don't",
+    "doesn't",
+    "not",
+    "isn't"
+   ],
+   "answer": 1,
+   "explanation": "In a simple present negative, use DOESN'T + base verb with he, she, it. Use DON'T with I, you, we, they.",
+   "example": "My brother doesn't drink coffee."
+  },
+  {
+   "id": "ch01-m02",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "___ the library closed on Sundays?",
+   "options": [
+    "Are",
+    "Does",
+    "Do",
+    "Is"
+   ],
+   "answer": 3,
+   "explanation": "'Closed' is an adjective here, so the question uses the verb BE. 'The library' is one thing → IS.",
+   "example": "Is the canteen open now?"
+  },
+  {
+   "id": "ch01-m03",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "there-be",
+   "prompt": "___ there a photocopy shop near the college?",
+   "options": [
+    "Has",
+    "Are",
+    "Does",
+    "Is"
+   ],
+   "answer": 3,
+   "explanation": "For questions, put IS/ARE before THERE. 'A photocopy shop' is one thing → Is there…?",
+   "example": "Are there any seats in the front row?"
+  },
+  {
+   "id": "ch01-m04",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "sva",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Each students has an ID card.",
+    "Each student having an ID card.",
+    "Each student has an ID card.",
+    "Each student have an ID card."
+   ],
+   "answer": 2,
+   "explanation": "EACH and EVERY take a singular noun and a singular verb: each student has, every class starts.",
+   "example": "Every student gets a hall ticket."
+  },
+  {
+   "id": "ch01-m05",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "sva",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Everyone in my class like the new teacher.",
+    "Everyone in my class likes the new teacher.",
+    "Everyone in my class liking the new teacher.",
+    "Everyone in my class are like the new teacher."
+   ],
+   "answer": 1,
+   "explanation": "EVERYONE, EVERYBODY and SOMEONE are singular. Use verb + -s: everyone likes.",
+   "example": "Everybody knows the answer."
+  },
+  {
+   "id": "ch01-m06",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "be-present",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Senior: Which department are you in?",
+    "You: ___"
+   ],
+   "options": [
+    "I am in the Physics department.",
+    "I in the Physics department.",
+    "I is in the Physics department.",
+    "I are in the Physics department."
+   ],
+   "answer": 0,
+   "explanation": "Do not leave out the verb BE. With I, use AM.",
+   "example": "I am in the third semester."
+  },
+  {
+   "id": "ch01-m07",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "be-present",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Is attendance compulsory for the lab?",
+    "You: ___"
+   ],
+   "options": [
+    "Yes, it is. We need 75 per cent attendance.",
+    "Yes, it am. We need 75 per cent attendance.",
+    "Yes, it are. We need 75 per cent attendance.",
+    "Yes, it does. We need 75 per cent attendance."
+   ],
+   "answer": 0,
+   "explanation": "The question starts with IS, so the short answer uses IS: 'Is it…?' → 'Yes, it is.'",
+   "example": "Is the test tomorrow? – Yes, it is."
+  },
+  {
+   "id": "ch01-m08",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "base-verb",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Shall we have lunch together?",
+    "You: ___"
+   ],
+   "options": [
+    "Sure. Let's to meet at the canteen at one.",
+    "Sure. Let's meeting at the canteen at one.",
+    "Sure. Let's meets at the canteen at one.",
+    "Sure. Let's meet at the canteen at one."
+   ],
+   "answer": 3,
+   "explanation": "After LET'S, use the base verb (meet, go, start), with no -ing, -s or 'to'.",
+   "example": "Let's start the project today."
+  },
+  {
+   "id": "ch01-m09",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "be-present",
+   "prompt": "Choose the best way to introduce yourself.",
+   "context": [
+    "Professor: Please introduce yourself.",
+    "You: ___"
+   ],
+   "options": [
+    "Good morning, ma'am. Myself Anjali, and I am from Thrissur.",
+    "Good morning, ma'am. I Anjali, from Thrissur I am.",
+    "Good morning, ma'am. I am Anjali, and I am from Thrissur.",
+    "Good morning, ma'am. Me is Anjali, and I from Thrissur."
+   ],
+   "answer": 2,
+   "explanation": "Say 'I am…' or 'My name is…'. 'Myself Anjali' is a common mistake: 'myself' cannot be the subject of a sentence.",
+   "example": "Hello, I am Vishnu. I am in the first year of B.Sc."
+  },
+  {
+   "id": "ch01-m10",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: is / where / the / seminar hall",
+   "options": [
+    "The seminar hall where is?",
+    "Where the seminar hall is?",
+    "Is where the seminar hall?",
+    "Where is the seminar hall?"
+   ],
+   "answer": 3,
+   "explanation": "In a WH-question, put the verb before the subject: Where + is + the seminar hall?",
+   "example": "Where is the exam cell?"
+  },
+  {
+   "id": "ch01-m11",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "sva",
+   "prompt": "Arrange the words: college / she / bus / comes / to / by",
+   "options": [
+    "She to college comes by bus.",
+    "She comes to college by bus.",
+    "She comes college to by bus.",
+    "By bus she to college comes."
+   ],
+   "answer": 1,
+   "explanation": "Use the order Subject + Verb + Place + How: She + comes + to college + by bus.",
+   "example": "He goes to the library after class."
+  },
+  {
+   "id": "ch01-m12",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "present-continuous",
+   "prompt": "Look! The students ___ for the assembly.",
+   "options": [
+    "are gathering",
+    "gather",
+    "gathered",
+    "gathers"
+   ],
+   "answer": 0,
+   "explanation": "'Look!' shows an action happening now. Use am/is/are + verb-ing (present continuous).",
+   "example": "Listen! Someone is singing in the auditorium."
+  },
+  {
+   "id": "ch01-m13",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "simple-present",
+   "prompt": "Usually, I ___ to college by bus, but today I am walking.",
+   "options": [
+    "goes",
+    "went",
+    "go",
+    "am going"
+   ],
+   "answer": 2,
+   "explanation": "'Usually' shows a routine, so use the simple present. Use the present continuous only for now (today I am walking).",
+   "example": "I usually eat at home, but today I am eating in the canteen."
+  },
+  {
+   "id": "ch01-m14",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "sva",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "The canteen",
+    "serve",
+    "hot dosas",
+    "every morning."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "The canteen serves hot dosas every morning.",
+   "explanation": "'The canteen' is one thing (it), so the verb needs -s: 'The canteen serves hot dosas every morning.'",
+   "example": "The shop sells stationery."
+  },
+  {
+   "id": "ch01-m15",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "this-that",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "This notes",
+    "are",
+    "from yesterday's",
+    "lecture."
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "full": "These notes are from yesterday's lecture.",
+   "explanation": "'Notes' is plural, so use THESE, not THIS: 'These notes are from yesterday's lecture.'",
+   "example": "These pages are from the old syllabus."
+  },
+  {
+   "id": "ch01-m16",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "negatives",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Our professor",
+    "don't give",
+    "homework",
+    "on Fridays."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "Our professor doesn't give homework on Fridays.",
+   "explanation": "'Our professor' is one person (he/she), so use DOESN'T: 'Our professor doesn't give homework on Fridays.'",
+   "example": "She doesn't take attendance in the lab."
+  },
+  {
+   "id": "ch01-m17",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "Is your hostel have Wi-Fi?",
+    "Do your hostel have Wi-Fi?",
+    "Does your hostel have Wi-Fi?",
+    "Does your hostel has Wi-Fi?"
+   ],
+   "answer": 2,
+   "explanation": "Use DOES with he, she, it or one thing. After DOES, use the base verb (have, not has).",
+   "example": "Does your college have a gym?"
+  },
+  {
+   "id": "ch01-m18",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "there-be",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "There are no classes on the second Saturday.",
+    "It have no classes on the second Saturday.",
+    "There are no class on the second Saturday.",
+    "There is no classes on the second Saturday."
+   ],
+   "answer": 0,
+   "explanation": "'Classes' is plural, so use THERE ARE. Keep the noun plural: no classes.",
+   "example": "There are no buses after 8 p.m."
+  },
+  {
+   "id": "ch01-m19",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "pronouns",
+   "prompt": "Meera is my classmate. ___ sits next to me.",
+   "options": [
+    "Hers",
+    "Herself",
+    "Her",
+    "She"
+   ],
+   "answer": 3,
+   "explanation": "Use a subject pronoun (I, you, he, she, it, we, they) before the verb. 'Her' is an object pronoun.",
+   "example": "Arun is my friend. He plays cricket."
+  },
+  {
+   "id": "ch01-m20",
+   "chapter": "ch01",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "sva",
+   "prompt": "My brother and his friend ___ in the same hostel.",
+   "options": [
+    "living",
+    "live",
+    "lives",
+    "is live"
+   ],
+   "answer": 1,
+   "explanation": "Two people joined by AND are plural (they). In the simple present, use the base verb with they: they live.",
+   "example": "Nisha and Rani share a room."
+  },
+  {
+   "id": "ch01-h01",
+   "chapter": "ch01",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "sva",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "One of my classmate play the veena.",
+    "One of my classmates play the veena.",
+    "One of my classmates plays the veena.",
+    "One of my classmate plays the veena."
+   ],
+   "answer": 2,
+   "explanation": "In 'one of + plural noun', the subject is ONE, so the verb is singular (plays). The noun after 'one of' stays plural (classmates).",
+   "example": "One of the fans is not working."
+  },
+  {
+   "id": "ch01-h02",
+   "chapter": "ch01",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "sva",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "The number of students in our class is sixty.",
+    "The number of students in our class are sixty.",
+    "A number of students in our class is sixty.",
+    "The number of student in our class are sixty."
+   ],
+   "answer": 0,
+   "explanation": "THE NUMBER OF takes a singular verb (is). A NUMBER OF means 'many' and takes a plural verb: A number of students are absent.",
+   "example": "The number of holidays this term is small."
+  },
+  {
+   "id": "ch01-h03",
+   "chapter": "ch01",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "sva",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Everybody in our batch",
+    "have",
+    "to submit",
+    "the form today."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "Everybody in our batch has to submit the form today.",
+   "explanation": "'Everybody' is singular, so use HAS: 'Everybody in our batch has to submit the form today.'",
+   "example": "Everyone has to wear the ID card."
+  },
+  {
+   "id": "ch01-h04",
+   "chapter": "ch01",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "sva",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "The principal, along with the teachers,",
+    "are",
+    "attending",
+    "the meeting."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "The principal, along with the teachers, is attending the meeting.",
+   "explanation": "Words like 'along with', 'as well as' and 'with' do not change the subject. The subject is 'the principal' (one person), so use IS.",
+   "example": "The captain, along with the players, is in the bus."
+  },
+  {
+   "id": "ch01-h05",
+   "chapter": "ch01",
+   "difficulty": "hard",
+   "type": "complete_conversation",
+   "topic": "sva",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Why is the class so noisy today?",
+    "Student: ___"
+   ],
+   "options": [
+    "Sorry, ma'am. Some of us is discussing the fest.",
+    "Sorry, ma'am. Some of us are discussing the fest.",
+    "Sorry, ma'am. Some of us discusses the fest.",
+    "Sorry, ma'am. Some of us discussing the fest."
+   ],
+   "answer": 1,
+   "explanation": "'Some of us' means more than one person, so use ARE + verb-ing for an action happening now.",
+   "example": "Some of my friends are coming to the match."
+  },
+  {
+   "id": "ch01-h06",
+   "chapter": "ch01",
+   "difficulty": "hard",
+   "type": "appropriate_response",
+   "topic": "there-be",
+   "prompt": "Choose the correct and helpful reply.",
+   "context": [
+    "Visitor: Excuse me, is there an ATM on campus?",
+    "You: ___"
+   ],
+   "options": [
+    "Yes, there is ones near the main gate.",
+    "Yes, there are one near the main gate.",
+    "Yes, it is have one near the main gate.",
+    "Yes, there is one near the main gate."
+   ],
+   "answer": 3,
+   "explanation": "'One' is singular, so use THERE IS. 'Ones' is plural and does not match 'is'.",
+   "example": "Is there a pharmacy nearby? – Yes, there is one opposite the bus stand."
+  },
+  {
+   "id": "ch01-h07",
+   "chapter": "ch01",
+   "difficulty": "hard",
+   "type": "arrange_words",
+   "topic": "sva",
+   "prompt": "Arrange the words: and / are / Arjun / my / best friends / Kiran",
+   "options": [
+    "Arjun and Kiran are my best friends.",
+    "Arjun and Kiran my are best friends.",
+    "Arjun are Kiran and my best friends.",
+    "My best friends and Arjun are Kiran."
+   ],
+   "answer": 0,
+   "explanation": "Join the two names with AND to make one plural subject, then use ARE: Arjun and Kiran + are + my best friends.",
+   "example": "Sneha and Divya are my roommates."
+  },
+  {
+   "id": "ch01-h08",
+   "chapter": "ch01",
+   "difficulty": "hard",
+   "type": "choose_tense",
+   "topic": "present-continuous",
+   "prompt": "This week, our class ___ a project on water conservation.",
+   "options": [
+    "is doing",
+    "does",
+    "are do",
+    "do"
+   ],
+   "answer": 0,
+   "explanation": "'This week' shows a temporary activity in progress. Use am/is/are + verb-ing. 'Our class' is one group → IS.",
+   "example": "This semester, I am learning French."
+  },
+  {
+   "id": "ch01-h09",
+   "chapter": "ch01",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "Isn't you in the cricket team?",
+    "Amn't you in the cricket team?",
+    "Don't you in the cricket team?",
+    "Aren't you in the cricket team?"
+   ],
+   "answer": 3,
+   "explanation": "A negative question with YOU uses AREN'T. 'Amn't' is not standard English, and 'isn't' does not go with 'you'.",
+   "example": "Aren't they in the second year?"
+  },
+  {
+   "id": "ch01-h10",
+   "chapter": "ch01",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "sva",
+   "prompt": "The news about the exam dates ___ good.",
+   "options": [
+    "have",
+    "is",
+    "are",
+    "were"
+   ],
+   "answer": 1,
+   "explanation": "NEWS looks plural, but it is an uncountable noun. It takes a singular verb: The news is good.",
+   "example": "The information on the notice board is correct."
+  }
+ ]
+}

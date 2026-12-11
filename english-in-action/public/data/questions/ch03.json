@@ -1,0 +1,910 @@
+{
+ "chapter": "ch03",
+ "title": "Why Didn't You Complete Your Homework?",
+ "questions": [
+  {
+   "id": "ch03-e01",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "did",
+   "prompt": "I ___ finish my homework yesterday.",
+   "options": [
+    "don't",
+    "didn't",
+    "doesn't",
+    "wasn't"
+   ],
+   "answer": 1,
+   "explanation": "'Yesterday' shows the past. For a past negative, use DIDN'T + base verb.",
+   "example": "I didn't watch TV last night."
+  },
+  {
+   "id": "ch03-e02",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "simple-past",
+   "prompt": "I ___ the bus this morning.",
+   "options": [
+    "missed",
+    "misses",
+    "missing",
+    "miss"
+   ],
+   "answer": 0,
+   "explanation": "'This morning' is finished, so use the simple past. Regular verbs add -ed: miss → missed.",
+   "example": "I reached college late today."
+  },
+  {
+   "id": "ch03-e03",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "be-past",
+   "prompt": "I ___ sick last night.",
+   "options": [
+    "be",
+    "were",
+    "am",
+    "was"
+   ],
+   "answer": 3,
+   "explanation": "'Last night' shows the past. With I, use WAS.",
+   "example": "She was tired after the trip."
+  },
+  {
+   "id": "ch03-e04",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "did",
+   "prompt": "Why ___ you come to class on Monday?",
+   "options": [
+    "doesn't",
+    "wasn't",
+    "didn't",
+    "weren't"
+   ],
+   "answer": 2,
+   "explanation": "For a negative past question with an action verb (come), use WHY + DIDN'T + subject + base verb.",
+   "example": "Why didn't you call me?"
+  },
+  {
+   "id": "ch03-e05",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "because-since",
+   "prompt": "I was late ___ it was raining heavily.",
+   "options": [
+    "because",
+    "so",
+    "or",
+    "but"
+   ],
+   "answer": 0,
+   "explanation": "BECAUSE gives the reason. 'It was raining' is the reason for 'I was late'.",
+   "example": "I stayed at home because I had a headache."
+  },
+  {
+   "id": "ch03-e06",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "have-has",
+   "prompt": "My roommate ___ a laptop, so I used it for my homework.",
+   "options": [
+    "having",
+    "has",
+    "is",
+    "have"
+   ],
+   "answer": 1,
+   "explanation": "Use HAS with he, she, it and one person. 'My roommate' is one person.",
+   "example": "My friend has a printer at home."
+  },
+  {
+   "id": "ch03-e07",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "negatives",
+   "prompt": "I ___ have a printer at home.",
+   "options": [
+    "doesn't",
+    "don't",
+    "am not",
+    "isn't"
+   ],
+   "answer": 1,
+   "explanation": "For a simple present negative with I, use DON'T + base verb (have).",
+   "example": "We don't have internet in the hostel."
+  },
+  {
+   "id": "ch03-e08",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "did",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I not did my homework.",
+    "I didn't did my homework.",
+    "I didn't do my homework.",
+    "I don't did my homework."
+   ],
+   "answer": 2,
+   "explanation": "DIDN'T already shows the past, so the main verb stays in the base form: didn't do, didn't go, didn't write.",
+   "example": "He didn't bring his calculator."
+  },
+  {
+   "id": "ch03-e09",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "simple-past",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I forgetted my assignment at home.",
+    "I forgot my assignment at home.",
+    "I forget-ed my assignment at home.",
+    "I forgotten my assignment at home."
+   ],
+   "answer": 1,
+   "explanation": "FORGET is an irregular verb: forget – forgot – forgotten. Use FORGOT for the simple past. Use 'forgotten' only after have/has/had.",
+   "example": "She forgot her ID card."
+  },
+  {
+   "id": "ch03-e10",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "be-past",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "My brother and I was at a wedding on Sunday.",
+    "My brother and I is at a wedding on Sunday.",
+    "My brother and I were at a wedding on Sunday.",
+    "My brother and I be at a wedding on Sunday."
+   ],
+   "answer": 2,
+   "explanation": "'My brother and I' means 'we'. In the past, use WERE with we.",
+   "example": "My parents and I were in Chennai last week."
+  },
+  {
+   "id": "ch03-e11",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "simple-past",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Where is your homework?",
+    "Student: ___"
+   ],
+   "options": [
+    "Sorry, sir. I left it in home.",
+    "Sorry, sir. I did left it at home.",
+    "Sorry, sir. I leaved it at home.",
+    "Sorry, sir. I left it at home."
+   ],
+   "answer": 3,
+   "explanation": "LEAVE is irregular: leave – left – left. Say 'at home', not 'in home'. Do not use DID in a positive statement.",
+   "example": "I left my umbrella in the bus."
+  },
+  {
+   "id": "ch03-e12",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "did",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Did you read the chapter?",
+    "Student: ___"
+   ],
+   "options": [
+    "No, ma'am. I didn't had time.",
+    "No, ma'am. I didn't have time.",
+    "No, ma'am. I not have time.",
+    "No, ma'am. I don't had time."
+   ],
+   "answer": 1,
+   "explanation": "After DIDN'T, use the base verb: didn't have (not 'didn't had').",
+   "example": "I didn't get the message."
+  },
+  {
+   "id": "ch03-e13",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "appropriate_response",
+   "topic": "negatives",
+   "prompt": "Choose the best reply.",
+   "context": [
+    "Teacher: This is the third time you are late.",
+    "Student: ___"
+   ],
+   "options": [
+    "I'm sorry, sir. It won't happen again.",
+    "I'm sorry, sir. It will not happens again.",
+    "I'm sorry, sir. It not happen again.",
+    "Sorry. Not my problem."
+   ],
+   "answer": 0,
+   "explanation": "WON'T (will not) + base verb is a promise about the future. 'Not my problem' is rude to a teacher.",
+   "example": "I won't forget my book tomorrow."
+  },
+  {
+   "id": "ch03-e14",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "did",
+   "prompt": "Arrange the words: didn't / I / the / question / understand",
+   "options": [
+    "I the question didn't understand.",
+    "Understand I didn't the question.",
+    "I didn't understand the question.",
+    "I didn't the question understand."
+   ],
+   "answer": 2,
+   "explanation": "A negative statement follows Subject + didn't + base verb + object.",
+   "example": "We didn't hear the bell."
+  },
+  {
+   "id": "ch03-e15",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "simple-past",
+   "prompt": "Arrange the words: home / I / my / at / left / charger",
+   "options": [
+    "I left my at home charger.",
+    "I my charger left at home.",
+    "I left my charger at home.",
+    "Left I my charger at home."
+   ],
+   "answer": 2,
+   "explanation": "Use Subject + Verb + Object + Place: I + left + my charger + at home.",
+   "example": "She kept her notes in the locker."
+  },
+  {
+   "id": "ch03-e16",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "simple-past",
+   "prompt": "I ___ my homework last night, but I forgot it today.",
+   "options": [
+    "finishes",
+    "finished",
+    "am finishing",
+    "finish"
+   ],
+   "answer": 1,
+   "explanation": "'Last night' is a finished time in the past. Use the simple past: finished.",
+   "example": "We completed the project last Friday."
+  },
+  {
+   "id": "ch03-e17",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "simple-past",
+   "prompt": "Two days ago, my laptop ___ working.",
+   "options": [
+    "is stopping",
+    "stop",
+    "stops",
+    "stopped"
+   ],
+   "answer": 3,
+   "explanation": "'Two days ago' shows the past. Use the simple past: stop → stopped (double the p).",
+   "example": "Last week, my phone stopped charging."
+  },
+  {
+   "id": "ch03-e18",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "did",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "I",
+    "didn't",
+    "brought",
+    "my textbook."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "I didn't bring my textbook.",
+   "explanation": "After DIDN'T, use the base verb: 'I didn't bring my textbook.'",
+   "example": "She didn't buy the guide."
+  },
+  {
+   "id": "ch03-e19",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "be-past",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "We",
+    "was",
+    "at the hospital",
+    "all evening."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "We were at the hospital all evening.",
+   "explanation": "With WE, use WERE in the past: 'We were at the hospital all evening.'",
+   "example": "They were at the station."
+  },
+  {
+   "id": "ch03-e20",
+   "chapter": "ch03",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "be-past",
+   "prompt": "The question paper ___ clear to me.",
+   "options": [
+    "don't",
+    "weren't",
+    "wasn't",
+    "didn't"
+   ],
+   "answer": 2,
+   "explanation": "'Clear' is an adjective, so use the verb BE. 'The question paper' is one thing → WASN'T.",
+   "example": "The instructions weren't clear to us."
+  },
+  {
+   "id": "ch03-m01",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "have-has",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I haven't starting the essay yet.",
+    "I haven't started the essay yet.",
+    "I haven't start the essay yet.",
+    "I didn't started the essay yet."
+   ],
+   "answer": 1,
+   "explanation": "Use HAVE/HAS + past participle (started) for the present perfect. 'Yet' is common in present perfect negatives.",
+   "example": "She hasn't finished her record yet."
+  },
+  {
+   "id": "ch03-m02",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "negatives",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "She doesn't came to class because she was unwell.",
+    "She didn't come to class because she was unwell.",
+    "She didn't came to class because she was unwell.",
+    "She not came to class because she was unwell."
+   ],
+   "answer": 1,
+   "explanation": "Past negative: DIDN'T + base verb (come). 'Doesn't' is present and does not match 'was'.",
+   "example": "He didn't attend the lab because he was at the dentist."
+  },
+  {
+   "id": "ch03-m03",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "because-since",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Since the library closed was, I couldn't get the book.",
+    "Since the library was closed, so I couldn't get the book.",
+    "Since the library was closed, I couldn't get the book.",
+    "Because of the library was closed, I couldn't get the book."
+   ],
+   "answer": 2,
+   "explanation": "Use only one linking word: SINCE … , or … , SO …, but not both. 'Because of' goes before a noun (because of the rain), not before a full sentence.",
+   "example": "Because the bus was late, I missed the first class."
+  },
+  {
+   "id": "ch03-m04",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "did",
+   "prompt": "Why ___ you submit the record on time?",
+   "options": [
+    "didn't",
+    "wasn't",
+    "haven't",
+    "weren't"
+   ],
+   "answer": 0,
+   "explanation": "With an action verb in the base form (submit), the past negative question uses DIDN'T.",
+   "example": "Why didn't you reply to my message?"
+  },
+  {
+   "id": "ch03-m05",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "simple-past",
+   "prompt": "I ___ the wrong page number in my notes.",
+   "options": [
+    "wrote",
+    "writing",
+    "writed",
+    "written"
+   ],
+   "answer": 0,
+   "explanation": "WRITE is irregular: write – wrote – written. Use WROTE for the simple past.",
+   "example": "He wrote the answers in pencil."
+  },
+  {
+   "id": "ch03-m06",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "have-has",
+   "prompt": "Sorry, ma'am. I ___ completed the last question yet.",
+   "options": [
+    "wasn't",
+    "didn't",
+    "don't",
+    "haven't"
+   ],
+   "answer": 3,
+   "explanation": "'Completed' is the past participle, and 'yet' is a present perfect word. Use HAVEN'T + past participle.",
+   "example": "We haven't received the results yet."
+  },
+  {
+   "id": "ch03-m07",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "be-past",
+   "prompt": "There ___ no electricity in our area last night.",
+   "options": [
+    "were",
+    "is",
+    "are",
+    "was"
+   ],
+   "answer": 3,
+   "explanation": "'Electricity' is uncountable, and 'last night' shows the past. Use THERE WAS.",
+   "example": "There was no water in the hostel this morning."
+  },
+  {
+   "id": "ch03-m08",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "simple-past",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Why didn't you attend the lab yesterday?",
+    "Student: ___"
+   ],
+   "options": [
+    "I have a high fever yesterday, ma'am, so I stayed at home.",
+    "I had a high fever, ma'am, so I stay at home.",
+    "I had a high fever, ma'am, so I stayed at home.",
+    "I was had a high fever, ma'am, so I stayed at home."
+   ],
+   "answer": 2,
+   "explanation": "The whole story is in the past (yesterday), so both verbs must be simple past: had … stayed.",
+   "example": "I felt dizzy, so I went to the doctor."
+  },
+  {
+   "id": "ch03-m09",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "base-verb",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Did you try the questions?",
+    "Student: ___"
+   ],
+   "options": [
+    "Yes, ma'am, but I couldn't to solve the last two.",
+    "Yes, ma'am, but I couldn't solve the last two.",
+    "Yes, ma'am, but I can't solved the last two.",
+    "Yes, ma'am, but I couldn't solved the last two."
+   ],
+   "answer": 1,
+   "explanation": "After COULDN'T, use the base verb (solve). COULD is also the past form of CAN.",
+   "example": "I couldn't find the reference book."
+  },
+  {
+   "id": "ch03-m10",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "did",
+   "prompt": "Choose the most honest and correct reply.",
+   "context": [
+    "Teacher: Why is your assignment incomplete?",
+    "Student: ___"
+   ],
+   "options": [
+    "I'm sorry, sir. I didn't plan my time well. I'll finish it by tomorrow.",
+    "Sir, the assignment was too boring, so I didn't do it.",
+    "I'm sorry, sir. I don't plan my time well. I finished it by tomorrow.",
+    "I'm sorry, sir. I didn't planned my time well. I'll finish it by tomorrow."
+   ],
+   "answer": 0,
+   "explanation": "Apologise, give an honest reason in the past (didn't + base verb), and make a promise with WILL ('ll). Blaming the work sounds rude.",
+   "example": "I'm sorry, ma'am. I didn't check the deadline. I'll send it tonight."
+  },
+  {
+   "id": "ch03-m11",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "present-perfect",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Have you finished the homework?",
+    "Student: ___"
+   ],
+   "options": [
+    "Not yet, ma'am. I've done half of it.",
+    "Not yet, ma'am. I did half of it yet.",
+    "Not yet, ma'am. I've did half of it.",
+    "Not yet, ma'am. I've doing half of it."
+   ],
+   "answer": 0,
+   "explanation": "The present perfect is HAVE + past participle. DO is irregular: do – did – done. So say 'I've done'.",
+   "example": "I've written two pages so far."
+  },
+  {
+   "id": "ch03-m12",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "be-past",
+   "prompt": "Arrange the words: wasn't / the / Wi-Fi / working",
+   "options": [
+    "The wasn't Wi-Fi working.",
+    "The Wi-Fi working wasn't.",
+    "The Wi-Fi wasn't working.",
+    "Working the Wi-Fi wasn't."
+   ],
+   "answer": 2,
+   "explanation": "Past continuous negative: Subject + wasn't/weren't + verb-ing.",
+   "example": "The lift wasn't working this morning."
+  },
+  {
+   "id": "ch03-m13",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: did / why / homework / do / not / you / your",
+   "options": [
+    "Why you did not do your homework?",
+    "Why did you not do your homework?",
+    "Why did you do not your homework?",
+    "Why did not you do your homework?"
+   ],
+   "answer": 1,
+   "explanation": "In the full form, NOT comes after the subject: Why + did + you + not + base verb? In the short form, say 'Why didn't you…?'",
+   "example": "Why did you not tell me earlier?"
+  },
+  {
+   "id": "ch03-m14",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "simple-past",
+   "prompt": "I ___ to the doctor yesterday evening.",
+   "options": [
+    "went",
+    "go",
+    "goes",
+    "have gone"
+   ],
+   "answer": 0,
+   "explanation": "'Yesterday evening' is a finished past time. Use the simple past (went), not the present perfect.",
+   "example": "We went to the stationery shop after class."
+  },
+  {
+   "id": "ch03-m15",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "present-perfect",
+   "prompt": "I ___ the reference book yet.",
+   "options": [
+    "haven't found",
+    "didn't find",
+    "don't find",
+    "wasn't found"
+   ],
+   "answer": 0,
+   "explanation": "In British and Indian English, YET goes with the present perfect: haven't + past participle.",
+   "example": "They haven't announced the dates yet."
+  },
+  {
+   "id": "ch03-m16",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "base-verb",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "I",
+    "couldn't",
+    "finished",
+    "the homework."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "I couldn't finish the homework.",
+   "explanation": "After COULDN'T, use the base verb: 'I couldn't finish the homework.'",
+   "example": "We couldn't open the file."
+  },
+  {
+   "id": "ch03-m17",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "because-since",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Because",
+    "I was ill,",
+    "so",
+    "I missed the test."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Because I was ill, I missed the test.",
+   "explanation": "Do not use BECAUSE and SO in the same sentence. Correct: 'Because I was ill, I missed the test.' or 'I was ill, so I missed the test.'",
+   "example": "Since it was late, I took an auto."
+  },
+  {
+   "id": "ch03-m18",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "did",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "The teacher",
+    "asked me",
+    "why I",
+    "didn't came."
+   ],
+   "answer": 3,
+   "shuffle": false,
+   "full": "The teacher asked me why I didn't come.",
+   "explanation": "After DIDN'T, use the base verb: 'The teacher asked me why I didn't come.'",
+   "example": "She asked me why I didn't call."
+  },
+  {
+   "id": "ch03-m19",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "have-has",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "My friend having my notes; he borrowed them on Monday.",
+    "My friend has my notes; he borrowed them on Monday.",
+    "My friend have my notes; he borrowed them on Monday.",
+    "My friend has my notes; he borrow them on Monday."
+   ],
+   "answer": 1,
+   "explanation": "Use HAS with one person (my friend). 'On Monday' is past, so use the simple past (borrowed).",
+   "example": "My sister has my charger; she took it this morning."
+  },
+  {
+   "id": "ch03-m20",
+   "chapter": "ch03",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "because-since",
+   "prompt": "___ I was busy with the college fest, I didn't revise.",
+   "options": [
+    "But",
+    "And",
+    "So",
+    "Since"
+   ],
+   "answer": 3,
+   "explanation": "SINCE at the start of a sentence gives the reason, like 'because'. SO, BUT and AND cannot start this kind of reason clause.",
+   "example": "Since it was a holiday, the library was closed."
+  },
+  {
+   "id": "ch03-h01",
+   "chapter": "ch03",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "past-perfect",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I didn't submitted the assignment because I hadn't understood the topic.",
+    "I didn't submit the assignment because I hadn't understanding the topic.",
+    "I didn't submit the assignment because I hadn't understood the topic.",
+    "I didn't submit the assignment because I hadn't understand the topic."
+   ],
+   "answer": 2,
+   "explanation": "Use HAD + past participle (past perfect) for an action before another past action. Use DIDN'T + base verb for the past negative.",
+   "example": "I failed the quiz because I hadn't revised."
+  },
+  {
+   "id": "ch03-h02",
+   "chapter": "ch03",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "negatives",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I didn't never miss a deadline before.",
+    "I have never missing a deadline before.",
+    "I have not never missed a deadline before.",
+    "I have never missed a deadline before."
+   ],
+   "answer": 3,
+   "explanation": "Use only one negative word. NEVER is already negative, so do not add 'not' or 'didn't'.",
+   "example": "She has never been late for the exam."
+  },
+  {
+   "id": "ch03-h03",
+   "chapter": "ch03",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "present-perfect",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "I",
+    "haven't submitted",
+    "the assignment",
+    "yesterday."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "I didn't submit the assignment yesterday.",
+   "explanation": "Do not use the present perfect with a finished time (yesterday). Correct: 'I didn't submit the assignment yesterday.'",
+   "example": "I didn't attend the class last Monday."
+  },
+  {
+   "id": "ch03-h04",
+   "chapter": "ch03",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "because-since",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Since",
+    "the printer",
+    "was not work,",
+    "I couldn't print my report."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Since the printer was not working, I couldn't print my report.",
+   "explanation": "Use 'was not working' (past continuous) or 'did not work' (simple past). Correct: 'Since the printer was not working, I couldn't print my report.'",
+   "example": "Since the projector was not working, we used the board."
+  },
+  {
+   "id": "ch03-h05",
+   "chapter": "ch03",
+   "difficulty": "hard",
+   "type": "complete_conversation",
+   "topic": "simple-past",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: You said the same thing last week. What happened this time?",
+    "Student: ___"
+   ],
+   "options": [
+    "I started on time, ma'am, but my laptop crashed and I lost my work.",
+    "I started on time, ma'am, but my laptop crash and I lose my work.",
+    "I started on time, ma'am, but my laptop was crashed and I lost my work.",
+    "I start on time, ma'am, but my laptop crashed and I lost my work."
+   ],
+   "answer": 0,
+   "explanation": "Tell a past story with simple past verbs: started, crashed, lost. A laptop crashes by itself, so do not use 'was crashed'.",
+   "example": "I left early, but the train was late and I missed the class."
+  },
+  {
+   "id": "ch03-h06",
+   "chapter": "ch03",
+   "difficulty": "hard",
+   "type": "complete_conversation",
+   "topic": "present-perfect",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Haven't you finished it yet?",
+    "Student: ___"
+   ],
+   "options": [
+    "No, sir, I haven't. I'll complete it tonight.",
+    "Yes, sir, I haven't. I'll complete it tonight.",
+    "No, sir, I didn't. I'll complete it tonight.",
+    "No, sir, I haven't. I completed it tonight."
+   ],
+   "answer": 0,
+   "explanation": "A short answer uses the same helping verb as the question (Haven't you…? → No, I haven't). 'Tonight' is in the future, so use WILL.",
+   "example": "Has she paid the fees? – No, she hasn't. She'll pay tomorrow."
+  },
+  {
+   "id": "ch03-h07",
+   "chapter": "ch03",
+   "difficulty": "hard",
+   "type": "appropriate_response",
+   "topic": "because-since",
+   "prompt": "You missed an internal test because of a family emergency. Choose the best message to the teacher.",
+   "options": [
+    "Dear Ma'am, I not attend the test on Friday because of family emergency. Give retest.",
+    "Dear Ma'am, I could not attended the test on Friday because of a family emergency. May I take a retest?",
+    "Dear Ma'am, I could not attend the test on Friday because a family emergency. May I take a retest?",
+    "Dear Ma'am, I could not attend the test on Friday because of a family emergency. May I take a retest?"
+   ],
+   "answer": 3,
+   "explanation": "Use BECAUSE OF before a noun (a family emergency). After COULD NOT, use the base verb. Ask politely with MAY I.",
+   "example": "I was absent on Monday because of a high fever."
+  },
+  {
+   "id": "ch03-h08",
+   "chapter": "ch03",
+   "difficulty": "hard",
+   "type": "appropriate_response",
+   "topic": "past-perfect",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Had you started the assignment before the deadline was extended?",
+    "Student: ___"
+   ],
+   "options": [
+    "Yes, ma'am. I have finished half of it by then.",
+    "Yes, ma'am. I had finishing half of it by then.",
+    "Yes, ma'am. I had finish half of it by then.",
+    "Yes, ma'am. I had finished half of it by then."
+   ],
+   "answer": 3,
+   "explanation": "'By then' points to a time in the past. For an action before that time, use HAD + past participle (finished).",
+   "example": "By the time the bell rang, I had answered all the questions."
+  },
+  {
+   "id": "ch03-h09",
+   "chapter": "ch03",
+   "difficulty": "hard",
+   "type": "arrange_words",
+   "topic": "present-perfect",
+   "prompt": "Arrange the words: never / I / before / have / late / been",
+   "options": [
+    "I have never late been before.",
+    "Never I have been late before.",
+    "I have never been late before.",
+    "I have been never late before."
+   ],
+   "answer": 2,
+   "explanation": "NEVER goes between HAVE and the past participle: I + have + never + been.",
+   "example": "She has never missed a lecture."
+  },
+  {
+   "id": "ch03-h10",
+   "chapter": "ch03",
+   "difficulty": "hard",
+   "type": "choose_tense",
+   "topic": "past-perfect",
+   "prompt": "By the time I reached college, the class ___.",
+   "options": [
+    "has started",
+    "was start",
+    "starts",
+    "had started"
+   ],
+   "answer": 3,
+   "explanation": "'By the time I reached' is past. The class started before that, so use the past perfect: had + past participle.",
+   "example": "When we arrived, the bus had left."
+  }
+ ]
+}
