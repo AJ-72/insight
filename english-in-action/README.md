@@ -105,6 +105,8 @@ The limits reset at 05:30 India time (00:00 UTC). If a limit is reached, the gam
 
 ### Forgotten PIN
 
+1. The student clicks **Forgot your PIN?** on the sign-in page, types their name and clicks **Request PIN reset**.
+   The report shows a red line: "student asks for a PIN reset". (A student can also tell you directly.)
 1. Open `/admin.html` and enter the admin PIN.
 2. Click the student's name, then click **Reset PIN**.
 3. For the next 24 hours, the student signs in with the same name and a new 4-digit PIN. That PIN is saved.

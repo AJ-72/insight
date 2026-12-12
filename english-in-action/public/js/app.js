@@ -313,6 +313,20 @@ function viewWelcome() {
         <div id="loginMsg"></div>
         <button class="btn block" type="submit" id="loginBtn">Start</button>
       </form>
+      <p style="text-align:center;margin:14px 0 0"><a href="#" id="forgotLink">Forgot your PIN?</a></p>
+      <div id="forgotBox" class="hidden" style="margin-top:12px">
+        <div class="alert info">
+          <b>Forgot your PIN?</b><br>
+          1. Type your full name below, as you registered it, and click <b>Request PIN reset</b>.<br>
+          2. Your teacher sees the request and resets your PIN.<br>
+          3. Then sign in with the same name and a <b>new</b> 4-digit PIN. Your roll number and results stay.
+        </div>
+        <form id="forgotForm" style="margin-top:10px">
+          <label class="field"><span>Full name</span><input name="name" required minlength="2" maxlength="60" placeholder="e.g. Anjali Nair"></label>
+          <div id="forgotMsg"></div>
+          <button class="btn secondary block" type="submit" id="forgotBtn">Request PIN reset</button>
+        </form>
+      </div>
     </section>
   </div>
   <section class="section-title"><h2>How it works</h2></section>
@@ -322,7 +336,29 @@ function viewWelcome() {
     <div class="card feature"><div class="fi">💡</div><div><h3>Understand your mistakes</h3><p class="muted small">Every answer explains why. Your mistakes go into a notebook for revision.</p></div></div>
     <div class="card feature"><div class="fi">🔥</div><div><h3>Practise every day</h3><p class="muted small">Keep a daily streak with a 10-question challenge.</p></div></div>
   </div>
-  <p class="footer">Forgot your PIN? Ask your teacher to reset it. · <a href="admin.html">Admin report</a></p>`, null);
+  <p class="footer"><a href="admin.html">Admin report</a></p>`, null);
+
+  $("#forgotLink").onclick = (ev) => {
+    ev.preventDefault();
+    $("#forgotBox").classList.toggle("hidden");
+    const typed = $("#loginForm input[name=name]").value;
+    if (typed) $("#forgotForm input[name=name]").value = typed;
+  };
+  $("#forgotForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const name = new FormData(ev.target).get("name");
+    const msg = $("#forgotMsg"), btn = $("#forgotBtn");
+    btn.disabled = true;
+    try {
+      const r = await api("/forgot-pin", { method: "POST", body: JSON.stringify({ name }) });
+      msg.innerHTML = r.found
+        ? `<div class="alert ok">Request sent. Ask your teacher to reset your PIN. Then sign in with your name and a new PIN.</div><br>`
+        : `<div class="alert error">No student with this name is registered. Check the spelling, or sign in as a new student.</div><br>`;
+    } catch (e) {
+      msg.innerHTML = `<div class="alert error">${esc(e.status ? e.message : "Cannot connect. Check your internet and try again.")}</div><br>`;
+    }
+    btn.disabled = false;
+  });
 
   $("#loginForm").addEventListener("submit", async (ev) => {
     ev.preventDefault();

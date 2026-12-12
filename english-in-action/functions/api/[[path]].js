@@ -21,6 +21,7 @@ export async function onRequest(context) {
     if (method === "GET" && path === "/health") return json({ ok: true, date: istDate() });
     if (method === "POST" && path === "/login") return await login(request, env);
     if (method === "POST" && path === "/logout") return await logout(request, env);
+    if (method === "POST" && path === "/forgot-pin") return await forgotPin(request, env);
     if (method === "POST" && path === "/results") return await saveResult(request, env);
     if (method === "GET" && path === "/me/results") return await myResults(request, env);
     if (method === "GET" && path === "/admin/report") return await adminReport(request, env);
@@ -162,6 +163,8 @@ async function login(request, env) {
       await env.DB.prepare("UPDATE students SET pin_salt = ?, pin_hash = ?, pin_reset_until = 0 WHERE id = ?")
         .bind(salt, hash, student.id).run();
       await clearFails(env, lockKey);
+      await ensureRequests(env);
+      await env.DB.prepare("DELETE FROM pin_requests WHERE name_key = ?").bind(nameKey).run();
       pinReset = true;
     } else {
       const hash = await hashPin(pin, student.pin_salt);
@@ -247,13 +250,35 @@ async function myResults(request, env) {
   return json({ student, today: istDate(), results });
 }
 
+// A student who forgot the PIN asks for a reset. The admin sees the request in the report.
+async function ensureRequests(env) {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS pin_requests (name_key TEXT PRIMARY KEY, requested_at INTEGER NOT NULL)").run();
+}
+async function forgotPin(request, env) {
+  const b = await body(request);
+  const name = cleanName(b.name);
+  if (name.length < 2 || name.length > 60) return json({ error: "Please type your full name, as you registered it." }, 400);
+  const nameKey = name.toLowerCase();
+  await ensureRequests(env);
+  const s = await env.DB.prepare("SELECT id FROM students WHERE name_key = ?").bind(nameKey).first();
+  if (s) {
+    await env.DB.prepare("INSERT INTO pin_requests (name_key, requested_at) VALUES (?, ?) ON CONFLICT(name_key) DO UPDATE SET requested_at = excluded.requested_at")
+      .bind(nameKey, Date.now()).run();
+  }
+  return json({ ok: true, found: !!s });
+}
+
 // ---------- admin endpoints ----------
 async function adminReport(request, env) {
   const bad = await checkAdmin(request, env);
   if (bad) return bad;
   const url = new URL(request.url);
   const { from, to } = dateRange(url);
-  const students = (await env.DB.prepare("SELECT id, roll_no AS roll, name, created_at AS createdAt, pin_reset_until AS pinResetUntil FROM students ORDER BY roll_no").all()).results;
+  await ensureRequests(env);
+  const students = (await env.DB.prepare(
+    `SELECT s.id, s.roll_no AS roll, s.name, s.created_at AS createdAt, s.pin_reset_until AS pinResetUntil, p.requested_at AS resetRequestedAt
+     FROM students s LEFT JOIN pin_requests p ON p.name_key = s.name_key ORDER BY s.roll_no`
+  ).all()).results;
   const days = (await env.DB.prepare(
     `SELECT student_id AS studentId, play_date AS date, COUNT(*) AS quizzes, SUM(total) AS questions, SUM(correct) AS correct,
             SUM(score) AS score, SUM(max_score) AS maxScore, MAX(score) AS bestScore, SUM(duration_sec) AS seconds
@@ -302,5 +327,7 @@ async function adminResetPin(request, env) {
   const s = await env.DB.prepare("SELECT name, name_key, roll_no FROM students WHERE id = ?").bind(id).first();
   await clearFails(env, `student:${s.name_key}`);
   await env.DB.prepare("DELETE FROM sessions WHERE student_id = ?").bind(id).run();
+  await ensureRequests(env);
+  await env.DB.prepare("DELETE FROM pin_requests WHERE name_key = ?").bind(s.name_key).run();
   return json({ ok: true, name: s.name, roll: s.roll_no, until });
 }

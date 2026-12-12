@@ -92,7 +92,9 @@ function render() {
   const totalC = data.days.reduce((a, r) => a + r.correct, 0);
   const label = (d) => { const x = new Date(d + "T12:00:00+05:30"); return `${x.toLocaleDateString("en-IN", { weekday: "short" })}<br>${x.getDate()}/${x.getMonth() + 1}`; };
 
+  const requests = data.students.filter((s) => s.resetRequestedAt && !(s.pinResetUntil > Date.now()));
   root.innerHTML = `
+    ${requests.length ? `<div class="alert error" style="margin-bottom:12px">🔑 ${requests.length} student${requests.length === 1 ? " asks" : "s ask"} for a PIN reset: ${requests.map((s) => `<button class="btn ghost sm" data-student="${s.id}" style="min-height:0;padding:2px 6px">Roll ${esc(s.roll)} · ${esc(s.name)}</button>`).join(" ")}</div>` : ""}
     <div class="row" style="margin-bottom:12px">
       <h1 style="margin:0">Daily practice report</h1><span class="spacer"></span>
       <button class="btn secondary sm" id="csvBtn">⬇ CSV</button>
@@ -126,7 +128,7 @@ function render() {
         <tbody>
           ${rows.length ? rows.map((r) => `<tr>
             <td><b>${esc(r.s.roll)}</b></td>
-            <td class="name"><button class="btn ghost sm" data-student="${r.s.id}" style="padding:4px 6px;min-height:0;font-weight:700;color:var(--ink)">${esc(r.s.name)}</button>${r.s.pinResetUntil > Date.now() ? `<br><span class="pill medium">PIN reset open</span>` : ""}</td>
+            <td class="name"><button class="btn ghost sm" data-student="${r.s.id}" style="padding:4px 6px;min-height:0;font-weight:700;color:var(--ink)">${esc(r.s.name)}</button>${r.s.pinResetUntil > Date.now() ? `<br><span class="pill medium">PIN reset open</span>` : r.s.resetRequestedAt ? `<br><span class="pill hard">Asks for PIN reset</span>` : ""}</td>
             <td>${r.daysPlayed}/${dates.length}</td><td>${r.quizzes}</td><td>${r.questions ? r.accuracy + "%" : "—"}</td><td>${r.score}</td>
             ${dates.map((d) => {
               const c = cell[`${r.s.id}|${d}`];
@@ -168,6 +170,7 @@ function studentPanel(id) {
   box.innerHTML = `<div class="card" style="margin-top:14px">
     <h3>Roll no. ${esc(s.roll)} · ${esc(s.name)}</h3>
     <p class="small muted">Registered on ${esc(String(s.createdAt).slice(0, 10))}.</p>
+    ${s.resetRequestedAt && !open ? `<div class="alert error">This student asked for a PIN reset on ${esc(new Date(s.resetRequestedAt).toLocaleString("en-IN"))}.</div><br>` : ""}
     ${open ? `<div class="alert info">PIN reset is open until ${esc(new Date(s.pinResetUntil).toLocaleString("en-IN"))}. Tell the student to sign in with the name <b>${esc(s.name)}</b> and a new 4-digit PIN.</div>` : ""}
     <p class="small">Forgot PIN? Click <b>Reset PIN</b>. For the next 24 hours, the student signs in with the same name and a new PIN, and that PIN is saved. The roll number and all results stay.</p>
     <button class="btn accent sm" id="resetBtn">${open ? "Reset PIN again" : "Reset PIN"}</button>
