@@ -1,0 +1,902 @@
+{
+ "chapter": "ch11",
+ "title": "Talking About Past Experiences",
+ "questions": [
+  {
+   "id": "ch11-e01",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "ever-never",
+   "prompt": "Have you ___ been to Hyderabad?",
+   "options": [
+    "ever",
+    "never",
+    "already",
+    "yet"
+   ],
+   "answer": 0,
+   "explanation": "Use EVER in questions about life experience: Have you ever…?",
+   "example": "Have you ever eaten biryani in Hyderabad?"
+  },
+  {
+   "id": "ch11-e02",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "ever-never",
+   "prompt": "I have ___ travelled by plane. I always go by train.",
+   "options": [
+    "yet",
+    "ever",
+    "already",
+    "never"
+   ],
+   "answer": 3,
+   "explanation": "NEVER means 'not at any time'. It goes between HAVE and the past participle.",
+   "example": "She has never seen snow."
+  },
+  {
+   "id": "ch11-e03",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "ever-never",
+   "prompt": "I have ___ finished my record. Here it is!",
+   "options": [
+    "yet",
+    "ever",
+    "never",
+    "already"
+   ],
+   "answer": 3,
+   "explanation": "ALREADY means 'before now, sooner than expected'. Use it in positive sentences.",
+   "example": "We have already eaten."
+  },
+  {
+   "id": "ch11-e04",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "ever-never",
+   "prompt": "Have you submitted the form ___?",
+   "options": [
+    "never",
+    "yet",
+    "ever since",
+    "already ago"
+   ],
+   "answer": 1,
+   "explanation": "YET goes at the end of present perfect questions and negatives: Have you…yet?",
+   "example": "Has the bus come yet?"
+  },
+  {
+   "id": "ch11-e05",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "She has ___ a prize in the essay competition.",
+   "options": [
+    "winned",
+    "wins",
+    "win",
+    "won"
+   ],
+   "answer": 3,
+   "explanation": "WIN is irregular: win – won – won. After HAS, use the past participle.",
+   "example": "He has won three medals."
+  },
+  {
+   "id": "ch11-e06",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "simple-past",
+   "prompt": "When I was in school, I ___ in the school band.",
+   "options": [
+    "have played",
+    "plays",
+    "play",
+    "played"
+   ],
+   "answer": 3,
+   "explanation": "'When I was in school' is a finished time, so use the simple past.",
+   "example": "When I was ten, I lived in Kollam."
+  },
+  {
+   "id": "ch11-e07",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "present-perfect",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I have visited the Taj Mahal twice.",
+    "I have visit the Taj Mahal twice.",
+    "I visited have the Taj Mahal twice.",
+    "I has visited the Taj Mahal twice."
+   ],
+   "answer": 0,
+   "explanation": "Present perfect: HAVE/HAS + past participle. With I, use HAVE.",
+   "example": "We have visited Mysuru Palace."
+  },
+  {
+   "id": "ch11-e08",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "irregular-verbs",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "He has written two short stories.",
+    "He has writed two short stories.",
+    "He has write two short stories.",
+    "He has wrote two short stories."
+   ],
+   "answer": 0,
+   "explanation": "WRITE – wrote – written. After HAS, use the past participle: written.",
+   "example": "She has written a poem."
+  },
+  {
+   "id": "ch11-e09",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "ever-never",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I have never meet a film star.",
+    "I have never met a film star.",
+    "I have ever met a film star.",
+    "I never have met a film star ever."
+   ],
+   "answer": 1,
+   "explanation": "Use NEVER (not EVER) in a positive sentence with a negative meaning. Use the past participle (met).",
+   "example": "They have never lost a match."
+  },
+  {
+   "id": "ch11-e10",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "ever-never",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Have you ever been to Wayanad?",
+    "You: ___"
+   ],
+   "options": [
+    "Yes, I have. I have gone there last year.",
+    "Yes, I have. I went there last year.",
+    "Yes, I has. I went there last year.",
+    "Yes, I did. I have gone there last year."
+   ],
+   "answer": 1,
+   "explanation": "Short answer: 'Have you…?' → 'Yes, I have.' For a specific past time (last year), use the simple past: went.",
+   "example": "Have you seen it? – Yes, I have. I saw it on Sunday."
+  },
+  {
+   "id": "ch11-e11",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "ever-never",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Have you paid your exam fees?",
+    "You: ___"
+   ],
+   "options": [
+    "No, not ever. I'll do it tonight.",
+    "No, not yet. I'll do it tonight.",
+    "No, not already. I'll do it tonight.",
+    "No, yet not. I'll do it tonight."
+   ],
+   "answer": 1,
+   "explanation": "NOT YET means 'not so far, but I will'.",
+   "example": "Have you eaten? – Not yet."
+  },
+  {
+   "id": "ch11-e12",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "appropriate_response",
+   "topic": "present-perfect",
+   "prompt": "Your friend won a prize. Choose the best reply.",
+   "context": [
+    "Friend: I got the first prize in the quiz!",
+    "You: ___"
+   ],
+   "options": [
+    "Congratulation! You working really hard for this.",
+    "Congratulations! You have worked really hard for this.",
+    "Congratulations! You have work really hard for this.",
+    "Congratulations! You has worked really hard for this."
+   ],
+   "answer": 1,
+   "explanation": "Say 'Congratulations' (plural). Present perfect: HAVE + past participle (worked).",
+   "example": "Well done! You have earned it."
+  },
+  {
+   "id": "ch11-e13",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "present-perfect",
+   "prompt": "Arrange the words: has / she / to / Delhi / been / twice",
+   "options": [
+    "She been has to Delhi twice.",
+    "Has she been to twice Delhi.",
+    "She has been to Delhi twice.",
+    "She has to Delhi been twice."
+   ],
+   "answer": 2,
+   "explanation": "Subject + has + been + to + place + how many times.",
+   "example": "He has been to Mumbai once."
+  },
+  {
+   "id": "ch11-e14",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "ever-never",
+   "prompt": "Arrange the words: never / I / have / a / horse / ridden",
+   "options": [
+    "Never I have ridden a horse.",
+    "I never have a horse ridden.",
+    "I have a horse never ridden.",
+    "I have never ridden a horse."
+   ],
+   "answer": 3,
+   "explanation": "Subject + have + never + past participle + object.",
+   "example": "I have never driven a car."
+  },
+  {
+   "id": "ch11-e15",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "simple-past",
+   "prompt": "In 2022, our team ___ the inter-college cricket cup.",
+   "options": [
+    "has won",
+    "is winning",
+    "wins",
+    "won"
+   ],
+   "answer": 3,
+   "explanation": "A specific past year (in 2022) needs the simple past.",
+   "example": "In 2019, I joined this school."
+  },
+  {
+   "id": "ch11-e16",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "present-perfect",
+   "prompt": "I ___ three books this month.",
+   "options": [
+    "read yesterday",
+    "have read",
+    "reads",
+    "am read"
+   ],
+   "answer": 1,
+   "explanation": "'This month' is not finished, so use the present perfect: have read.",
+   "example": "We have had four tests this week."
+  },
+  {
+   "id": "ch11-e17",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "present-perfect",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "My father",
+    "have",
+    "visited",
+    "many countries."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "My father has visited many countries.",
+   "explanation": "'My father' is one person → HAS: 'My father has visited many countries.'",
+   "example": "My aunt has lived abroad."
+  },
+  {
+   "id": "ch11-e18",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "irregular-verbs",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "We",
+    "have",
+    "took",
+    "many photos on the trip."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "We have taken many photos on the trip.",
+   "explanation": "TAKE – took – taken. After HAVE, use TAKEN: 'We have taken many photos on the trip.'",
+   "example": "I have taken the medicine."
+  },
+  {
+   "id": "ch11-e19",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "My brother has ___ in a marathon.",
+   "options": [
+    "run",
+    "ran",
+    "runned",
+    "running"
+   ],
+   "answer": 0,
+   "explanation": "RUN – ran – run. After HAS, use RUN (the past participle).",
+   "example": "She has run five kilometres today."
+  },
+  {
+   "id": "ch11-e20",
+   "chapter": "ch11",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "simple-past",
+   "prompt": "Last year, I ___ my first prize in a debate.",
+   "options": [
+    "get",
+    "got",
+    "gets",
+    "have got"
+   ],
+   "answer": 1,
+   "explanation": "'Last year' is a finished time → simple past (got).",
+   "example": "Last month, she got a scholarship."
+  },
+  {
+   "id": "ch11-m01",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "present-perfect",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I have known Rahul since 2019.",
+    "I know Rahul since 2019.",
+    "I am knowing Rahul since 2019.",
+    "I have knew Rahul since 2019."
+   ],
+   "answer": 0,
+   "explanation": "For a state that started in the past and continues now, use HAVE + past participle + SINCE/FOR.",
+   "example": "We have lived here since 2015."
+  },
+  {
+   "id": "ch11-m02",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "present-perfect",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "She was being a member of the NSS for two years.",
+    "She is a member of the NSS for two years.",
+    "She has been a member of the NSS for two years.",
+    "She has been a member of the NSS since two years."
+   ],
+   "answer": 2,
+   "explanation": "Use FOR + a period (two years) and SINCE + a starting point (2023). The state continues now → present perfect.",
+   "example": "He has been captain for one year."
+  },
+  {
+   "id": "ch11-m03",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "simple-past",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "When did you first visited Kerala?",
+    "When you first visited Kerala?",
+    "When have you first visited Kerala?",
+    "When did you first visit Kerala?"
+   ],
+   "answer": 3,
+   "explanation": "WHEN asks about a specific past time, so use the simple past (did + base verb), not the present perfect.",
+   "example": "When did you start college?"
+  },
+  {
+   "id": "ch11-m04",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "We ___ friends since we were in Class 6.",
+   "options": [
+    "have been",
+    "were being",
+    "had",
+    "are"
+   ],
+   "answer": 0,
+   "explanation": "SINCE + past time, and the friendship continues now → HAVE BEEN.",
+   "example": "They have been neighbours since 2010."
+  },
+  {
+   "id": "ch11-m05",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "She has worked as a volunteer ___ three years.",
+   "options": [
+    "ago",
+    "since",
+    "from",
+    "for"
+   ],
+   "answer": 3,
+   "explanation": "FOR + a length of time (three years). SINCE + a starting point.",
+   "example": "I have studied French for six months."
+  },
+  {
+   "id": "ch11-m06",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "I haven't seen my school friends ___ 2023.",
+   "options": [
+    "since",
+    "for",
+    "from",
+    "ago"
+   ],
+   "answer": 0,
+   "explanation": "SINCE + a starting point (2023).",
+   "example": "She hasn't called me since Monday."
+  },
+  {
+   "id": "ch11-m07",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "This is the most difficult exam I have ever ___.",
+   "options": [
+    "taking",
+    "took",
+    "taken",
+    "take"
+   ],
+   "answer": 2,
+   "explanation": "After HAVE EVER, use the past participle: taken.",
+   "example": "It's the best food I have ever eaten."
+  },
+  {
+   "id": "ch11-m08",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "present-perfect",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Have you been to the Kochi Biennale?",
+    "You: ___"
+   ],
+   "options": [
+    "Yes, three times. I have first gone there with my family in 2021.",
+    "Yes, three times. I first went there with my family in 2021.",
+    "Yes, three times. I first go there with my family in 2021.",
+    "Yes, three times. I first gone there with my family in 2021."
+   ],
+   "answer": 1,
+   "explanation": "For the specific first time (in 2021), use the simple past: went.",
+   "example": "I have been there twice. I first went in 2020."
+  },
+  {
+   "id": "ch11-m09",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "past-perfect",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Were you confident at your first debate?",
+    "You: ___"
+   ],
+   "options": [
+    "No. I never had spoke on a stage before that day.",
+    "No. I have never spoken on a stage before that day.",
+    "No. I had never speak on a stage before that day.",
+    "No. I had never spoken on a stage before that day."
+   ],
+   "answer": 3,
+   "explanation": "Experience up to a point in the past (that day) → past perfect: HAD NEVER + past participle (spoken).",
+   "example": "I had never seen the sea before that trip."
+  },
+  {
+   "id": "ch11-m10",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "present-perfect",
+   "prompt": "An interviewer asks about your experience. Choose the best answer.",
+   "context": [
+    "Interviewer: What experience do you have in event management?",
+    "You: ___"
+   ],
+   "options": [
+    "I have organised two college events and led a team of ten volunteers.",
+    "I has organised two college events and led a team of ten volunteers.",
+    "I have organise two college events and lead a team of ten volunteers.",
+    "I organised two college events and have lead a team of ten volunteers."
+   ],
+   "answer": 0,
+   "explanation": "Use HAVE + past participle for experience: organised, led. LEAD – led – led.",
+   "example": "I have managed the college magazine."
+  },
+  {
+   "id": "ch11-m11",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "simple-past",
+   "prompt": "Choose the best way to describe a school memory.",
+   "context": [
+    "Teacher: Tell us about a memorable moment from school.",
+    "Student: ___"
+   ],
+   "options": [
+    "When I was in Class 8, I have won the district-level science quiz.",
+    "When I was in Class 8, I won the district-level science quiz.",
+    "When I am in Class 8, I won the district-level science quiz.",
+    "When I was in Class 8, I winned the district-level science quiz."
+   ],
+   "answer": 1,
+   "explanation": "A finished time in the past → simple past (was, won).",
+   "example": "When I was twelve, I learned to swim."
+  },
+  {
+   "id": "ch11-m12",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: you / have / ever / on / a stage / performed",
+   "options": [
+    "Have ever you performed on a stage?",
+    "You have ever performed on a stage?",
+    "Have you ever performed on a stage?",
+    "Have you performed ever on a stage?"
+   ],
+   "answer": 2,
+   "explanation": "Have + subject + ever + past participle + rest?",
+   "example": "Have you ever won a medal?"
+  },
+  {
+   "id": "ch11-m13",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "ever-never",
+   "prompt": "Arrange the words: already / has / he / his / project / submitted",
+   "options": [
+    "He has submitted already his project.",
+    "Has already he submitted his project.",
+    "He has already submitted his project.",
+    "He his project has already submitted."
+   ],
+   "answer": 2,
+   "explanation": "ALREADY goes between HAS/HAVE and the past participle.",
+   "example": "She has already left."
+  },
+  {
+   "id": "ch11-m14",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "present-perfect",
+   "prompt": "I ___ in this college for two years now.",
+   "options": [
+    "have studied",
+    "am studied",
+    "study",
+    "studied"
+   ],
+   "answer": 0,
+   "explanation": "'For two years now' shows something that started in the past and continues → present perfect.",
+   "example": "She has worked here for five years now."
+  },
+  {
+   "id": "ch11-m15",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "simple-past",
+   "prompt": "Two years ago, I ___ this college.",
+   "options": [
+    "join",
+    "had join",
+    "have joined",
+    "joined"
+   ],
+   "answer": 3,
+   "explanation": "'Two years ago' is a finished time → simple past.",
+   "example": "Three months ago, we moved house."
+  },
+  {
+   "id": "ch11-m16",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "ever-never",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "I",
+    "haven't",
+    "finished the book",
+    "already."
+   ],
+   "answer": 3,
+   "shuffle": false,
+   "full": "I haven't finished the book yet.",
+   "explanation": "In negatives, use YET, not ALREADY: 'I haven't finished the book yet.'",
+   "example": "She hasn't arrived yet."
+  },
+  {
+   "id": "ch11-m17",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "present-perfect",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "She",
+    "has lived",
+    "in Thrissur",
+    "since five years."
+   ],
+   "answer": 3,
+   "shuffle": false,
+   "full": "She has lived in Thrissur for five years.",
+   "explanation": "Use FOR with a length of time: 'She has lived in Thrissur for five years.'",
+   "example": "They have stayed here for two weeks."
+  },
+  {
+   "id": "ch11-m18",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "simple-past",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "I",
+    "have met",
+    "the Chief Minister",
+    "in 2023."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "I met the Chief Minister in 2023.",
+   "explanation": "A specific past year needs the simple past: 'I met the Chief Minister in 2023.'",
+   "example": "I met my best friend in 2020."
+  },
+  {
+   "id": "ch11-m19",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "irregular-verbs",
+   "prompt": "Have you ever ___ a mountain?",
+   "options": [
+    "clumb",
+    "climb",
+    "climbing",
+    "climbed"
+   ],
+   "answer": 3,
+   "explanation": "CLIMB is regular: climb – climbed – climbed.",
+   "example": "We have climbed Anamudi."
+  },
+  {
+   "id": "ch11-m20",
+   "chapter": "ch11",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "irregular-verbs",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I have forgetted my school roll number.",
+    "I have forgot my school roll number.",
+    "I have forgotten my school roll number.",
+    "I have forgetting my school roll number."
+   ],
+   "answer": 2,
+   "explanation": "FORGET – forgot – forgotten. After HAVE, use FORGOTTEN.",
+   "example": "She has forgotten her password."
+  },
+  {
+   "id": "ch11-h01",
+   "chapter": "ch11",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "present-perfect-continuous",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I have been learn the violin since I was eight.",
+    "I am learning the violin since I was eight.",
+    "I have learning the violin since I was eight.",
+    "I have been learning the violin since I was eight."
+   ],
+   "answer": 3,
+   "explanation": "An activity that started in the past and continues now: HAVE BEEN + verb-ing + SINCE.",
+   "example": "She has been teaching for twenty years."
+  },
+  {
+   "id": "ch11-h02",
+   "chapter": "ch11",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "past-perfect",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "By the time I finished school, I had won five state-level medals.",
+    "By the time I finished school, I have won five state-level medals.",
+    "By the time I finished school, I had win five state-level medals.",
+    "By the time I had finished school, I won had five state-level medals."
+   ],
+   "answer": 0,
+   "explanation": "BY THE TIME + past → the earlier achievement uses HAD + past participle.",
+   "example": "By the time she was 20, she had visited ten states."
+  },
+  {
+   "id": "ch11-h03",
+   "chapter": "ch11",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "It's the first time I ___ a speech in English.",
+   "options": [
+    "have given",
+    "give",
+    "am giving ever",
+    "gave"
+   ],
+   "answer": 0,
+   "explanation": "After 'It's the first time…', use the present perfect.",
+   "example": "It's the first time I have flown."
+  },
+  {
+   "id": "ch11-h04",
+   "chapter": "ch11",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "How long ___ you known your best friend?",
+   "options": [
+    "did",
+    "do",
+    "are",
+    "have"
+   ],
+   "answer": 3,
+   "explanation": "HOW LONG + present perfect asks about a period up to now: How long have you known…?",
+   "example": "How long have you lived here?"
+  },
+  {
+   "id": "ch11-h05",
+   "chapter": "ch11",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "present-perfect",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "I",
+    "am studying",
+    "here",
+    "since June."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "I have been studying here since June.",
+   "explanation": "With SINCE, use the present perfect (continuous): 'I have been studying here since June.'",
+   "example": "I have been working here since May."
+  },
+  {
+   "id": "ch11-h06",
+   "chapter": "ch11",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "ever-never",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Nobody",
+    "in my family",
+    "has never",
+    "been abroad."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Nobody in my family has ever been abroad.",
+   "explanation": "NOBODY is already negative. Use EVER: 'Nobody in my family has ever been abroad.'",
+   "example": "Nobody has ever complained."
+  },
+  {
+   "id": "ch11-h07",
+   "chapter": "ch11",
+   "difficulty": "hard",
+   "type": "complete_conversation",
+   "topic": "present-perfect",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Interviewer: Tell me about your work at the literacy centre.",
+    "You: ___"
+   ],
+   "options": [
+    "I've been volunteer there for a year, and I've taught more than fifty children.",
+    "I've been volunteering there for a year, and I've teached more than fifty children.",
+    "I'm volunteering there for a year, and I've taught more than fifty children.",
+    "I've been volunteering there for a year, and I've taught more than fifty children."
+   ],
+   "answer": 3,
+   "explanation": "Ongoing activity with FOR → have been + verb-ing. Number of things done → have + past participle (taught).",
+   "example": "I've been writing for months, and I've finished three chapters."
+  },
+  {
+   "id": "ch11-h08",
+   "chapter": "ch11",
+   "difficulty": "hard",
+   "type": "appropriate_response",
+   "topic": "past-perfect",
+   "prompt": "Choose the best sentence for your college magazine article.",
+   "options": [
+    "Before I joined this college, I had never spoken English in public.",
+    "Before I had joined this college, I never had spoke English in public.",
+    "Before I joined this college, I have never spoken English in public.",
+    "Before I joined this college, I had never speak English in public."
+   ],
+   "answer": 0,
+   "explanation": "Experience before a past point (joining college) → HAD NEVER + past participle.",
+   "example": "Before the trip, I had never seen a waterfall."
+  },
+  {
+   "id": "ch11-h09",
+   "chapter": "ch11",
+   "difficulty": "hard",
+   "type": "arrange_words",
+   "topic": "present-perfect-continuous",
+   "prompt": "Arrange the words: been / she / has / since / dancing / childhood",
+   "options": [
+    "She has dancing been since childhood.",
+    "Since she has been childhood dancing.",
+    "She has been dancing since childhood.",
+    "She been has dancing since childhood."
+   ],
+   "answer": 2,
+   "explanation": "Subject + has + been + verb-ing + since + starting point.",
+   "example": "He has been painting since childhood."
+  },
+  {
+   "id": "ch11-h10",
+   "chapter": "ch11",
+   "difficulty": "hard",
+   "type": "choose_tense",
+   "topic": "present-perfect",
+   "prompt": "Ever since she joined the debate club, her confidence ___ a lot.",
+   "options": [
+    "had grown",
+    "grows",
+    "has grown",
+    "grew"
+   ],
+   "answer": 2,
+   "explanation": "EVER SINCE + past event, with a result continuing now → present perfect.",
+   "example": "Since he started yoga, his health has improved."
+  }
+ ]
+}

@@ -1,0 +1,894 @@
+{
+ "chapter": "ch10",
+ "title": "What Is Happening Right Now?",
+ "questions": [
+  {
+   "id": "ch10-e01",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "present-continuous",
+   "prompt": "Look! The teacher ___ on the board.",
+   "options": [
+    "is writing",
+    "write",
+    "wrote",
+    "writes"
+   ],
+   "answer": 0,
+   "explanation": "'Look!' shows an action happening now: IS + verb-ing.",
+   "example": "Listen! Someone is calling you."
+  },
+  {
+   "id": "ch10-e02",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "present-continuous",
+   "prompt": "The students ___ their lab coats now.",
+   "options": [
+    "is wearing",
+    "wearing",
+    "are wearing",
+    "wears"
+   ],
+   "answer": 2,
+   "explanation": "'The students' is plural → ARE + verb-ing.",
+   "example": "The players are warming up now."
+  },
+  {
+   "id": "ch10-e03",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "present-continuous",
+   "prompt": "I ___ to music at the moment.",
+   "options": [
+    "is listening",
+    "listening",
+    "am listening",
+    "listen"
+   ],
+   "answer": 2,
+   "explanation": "With I, use AM + verb-ing for an action now.",
+   "example": "I am waiting for the bus."
+  },
+  {
+   "id": "ch10-e04",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "negatives",
+   "prompt": "She ___ sleeping. She is reading a book.",
+   "options": [
+    "don't",
+    "doesn't",
+    "isn't",
+    "aren't"
+   ],
+   "answer": 2,
+   "explanation": "Present continuous negative with she: ISN'T + verb-ing.",
+   "example": "He isn't working today."
+  },
+  {
+   "id": "ch10-e05",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "___ you coming to the canteen?",
+   "options": [
+    "Is",
+    "Does",
+    "Do",
+    "Are"
+   ],
+   "answer": 3,
+   "explanation": "Present continuous question with YOU: ARE + you + verb-ing?",
+   "example": "Are you using this chair?"
+  },
+  {
+   "id": "ch10-e06",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "present-continuous",
+   "prompt": "It ___ heavily outside.",
+   "options": [
+    "rains now",
+    "are raining",
+    "raining",
+    "is raining"
+   ],
+   "answer": 3,
+   "explanation": "Weather happening now: IT + IS + verb-ing.",
+   "example": "It is getting dark."
+  },
+  {
+   "id": "ch10-e07",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "present-continuous",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "My friends playing football in the ground.",
+    "My friends are playing football in the ground.",
+    "My friends is playing football in the ground.",
+    "My friends are play football in the ground."
+   ],
+   "answer": 1,
+   "explanation": "Plural subject + ARE + verb-ing.",
+   "example": "The children are singing."
+  },
+  {
+   "id": "ch10-e08",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "present-continuous",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "He is makeing tea in the kitchen.",
+    "He is making tea in the kitchen.",
+    "He is makking tea in the kitchen.",
+    "He is make tea in the kitchen."
+   ],
+   "answer": 1,
+   "explanation": "For verbs ending in silent E, drop the E before -ING: make → making.",
+   "example": "She is writing a letter."
+  },
+  {
+   "id": "ch10-e09",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "present-continuous",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "The boys are runnning to the gate.",
+    "The boys are runing to the gate.",
+    "The boys are running to the gate.",
+    "The boys is running to the gate."
+   ],
+   "answer": 2,
+   "explanation": "For short verbs ending in consonant-vowel-consonant, double the last letter: run → running.",
+   "example": "They are swimming in the pool."
+  },
+  {
+   "id": "ch10-e10",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "present-continuous",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend (on the phone): What are you doing?",
+    "You: ___"
+   ],
+   "options": [
+    "I working on my assignment.",
+    "I'm worked on my assignment.",
+    "I'm working on my assignment.",
+    "I'm work on my assignment."
+   ],
+   "answer": 2,
+   "explanation": "An action happening now: I'M (I am) + verb-ing.",
+   "example": "I'm cooking dinner."
+  },
+  {
+   "id": "ch10-e11",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "questions",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Classmate: Are you using the laptop?",
+    "You: ___"
+   ],
+   "options": [
+    "Yes, I am. Do you need it?",
+    "Yes, I using. Do you need it?",
+    "Yes, I'm. Do you need it?",
+    "Yes, I do. Do you need it?"
+   ],
+   "answer": 0,
+   "explanation": "'Are you…?' → 'Yes, I am.' Do not use the short form 'I'm' at the end of a short answer.",
+   "example": "Is she coming? – Yes, she is."
+  },
+  {
+   "id": "ch10-e12",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "appropriate_response",
+   "topic": "present-continuous",
+   "prompt": "Your mother calls during a lecture. Choose the best text message to send.",
+   "options": [
+    "Sorry, Amma. I in class now. I'll call you at 1.",
+    "Sorry, Amma. I'm in class now. I calling you at 1.",
+    "Sorry, Amma. I'm in class now. I'll call you at 1.",
+    "Busy. Don't call."
+   ],
+   "answer": 2,
+   "explanation": "Be polite and clear. 'I'm in class' needs the verb AM. For a promise, use I'LL + base verb.",
+   "example": "I'm in a meeting. I'll call you later."
+  },
+  {
+   "id": "ch10-e13",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "present-continuous",
+   "prompt": "Arrange the words: is / the / dog / barking / loudly",
+   "options": [
+    "The dog barking is loudly.",
+    "The is dog barking loudly.",
+    "Is the dog barking loudly.",
+    "The dog is barking loudly."
+   ],
+   "answer": 3,
+   "explanation": "Subject + is + verb-ing + adverb.",
+   "example": "The baby is crying loudly."
+  },
+  {
+   "id": "ch10-e14",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: are / you / what / doing",
+   "options": [
+    "Are what you doing?",
+    "What are you doing?",
+    "What you are doing?",
+    "What doing are you?"
+   ],
+   "answer": 1,
+   "explanation": "WH-word + are + subject + verb-ing?",
+   "example": "Where are you going?"
+  },
+  {
+   "id": "ch10-e15",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "present-continuous",
+   "prompt": "Be quiet, please. The baby ___.",
+   "options": [
+    "sleeps",
+    "slept",
+    "sleep",
+    "is sleeping"
+   ],
+   "answer": 3,
+   "explanation": "The baby is asleep at this moment: IS + verb-ing.",
+   "example": "Shh! Grandpa is resting."
+  },
+  {
+   "id": "ch10-e16",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "present-continuous",
+   "prompt": "Right now, the principal ___ to the parents.",
+   "options": [
+    "is speaking",
+    "speaks",
+    "spoke",
+    "speak"
+   ],
+   "answer": 0,
+   "explanation": "'Right now' → present continuous.",
+   "example": "Right now, we are eating lunch."
+  },
+  {
+   "id": "ch10-e17",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "present-continuous",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "We",
+    "are",
+    "wait",
+    "for the bus."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "We are waiting for the bus.",
+   "explanation": "Present continuous needs verb-ING: 'We are waiting for the bus.'",
+   "example": "They are standing in a queue."
+  },
+  {
+   "id": "ch10-e18",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "present-continuous",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Arun",
+    "are",
+    "talking",
+    "on the phone."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "Arun is talking on the phone.",
+   "explanation": "Arun is one person → IS: 'Arun is talking on the phone.'",
+   "example": "Meera is talking to the teacher."
+  },
+  {
+   "id": "ch10-e19",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "negatives",
+   "prompt": "We ___ watching TV. We are studying.",
+   "options": [
+    "isn't",
+    "aren't",
+    "not",
+    "don't"
+   ],
+   "answer": 1,
+   "explanation": "Negative with WE: AREN'T + verb-ing.",
+   "example": "They aren't listening."
+  },
+  {
+   "id": "ch10-e20",
+   "chapter": "ch10",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "present-continuous",
+   "prompt": "My father ___ the car in the garage.",
+   "options": [
+    "are washing",
+    "is washing",
+    "washing",
+    "washs"
+   ],
+   "answer": 1,
+   "explanation": "One person + IS + verb-ing.",
+   "example": "My brother is fixing his bike."
+  },
+  {
+   "id": "ch10-m01",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "Why are everyone running to the auditorium?",
+    "Why is everyone run to the auditorium?",
+    "Why everyone is running to the auditorium?",
+    "Why is everyone running to the auditorium?"
+   ],
+   "answer": 3,
+   "explanation": "WH-word + is + subject + verb-ing? EVERYONE is singular → IS.",
+   "example": "Why is everybody laughing?"
+  },
+  {
+   "id": "ch10-m02",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "present-continuous",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I am know the answer.",
+    "I am knowing the answer.",
+    "I knowing the answer.",
+    "I know the answer."
+   ],
+   "answer": 3,
+   "explanation": "State verbs (know, like, want, believe, understand) are not normally used in the continuous form. Use the simple present: I know.",
+   "example": "I understand the question."
+  },
+  {
+   "id": "ch10-m03",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "present-continuous",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "She is lieing on the bed because she has a headache.",
+    "She is lying on the bed because she have a headache.",
+    "She is lying on the bed because she has a headache.",
+    "She lying on the bed because she has a headache."
+   ],
+   "answer": 2,
+   "explanation": "Verbs ending in -IE change to -YING: lie → lying, die → dying.",
+   "example": "The old man is lying in the shade."
+  },
+  {
+   "id": "ch10-m04",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "What ___ the students discussing?",
+   "options": [
+    "do",
+    "is",
+    "does",
+    "are"
+   ],
+   "answer": 3,
+   "explanation": "'The students' is plural → WHAT + are + subject + verb-ing?",
+   "example": "What are they eating?"
+  },
+  {
+   "id": "ch10-m05",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "present-continuous",
+   "prompt": "Hurry up! Everyone ___ for you.",
+   "options": [
+    "are waiting",
+    "is waiting",
+    "waits",
+    "waiting"
+   ],
+   "answer": 1,
+   "explanation": "EVERYONE takes a singular verb → IS waiting.",
+   "example": "Everybody is watching the match."
+  },
+  {
+   "id": "ch10-m06",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "present-continuous",
+   "prompt": "This semester, I ___ a course in photography.",
+   "options": [
+    "take",
+    "took",
+    "am taking",
+    "takes"
+   ],
+   "answer": 2,
+   "explanation": "A temporary activity around now (this semester): AM + verb-ing.",
+   "example": "This month, she is working part-time."
+  },
+  {
+   "id": "ch10-m07",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "simple-present",
+   "prompt": "I ___ all the words of this song by heart.",
+   "options": [
+    "am knowing",
+    "know",
+    "knows",
+    "knowing"
+   ],
+   "answer": 1,
+   "explanation": "KNOW is a state verb, so use the simple present: I know.",
+   "example": "She remembers my phone number."
+  },
+  {
+   "id": "ch10-m08",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "present-continuous",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: What are the seniors doing in the hall?",
+    "You: ___"
+   ],
+   "options": [
+    "They decorating the stage for the fest.",
+    "Their decorating the stage for the fest.",
+    "They're decorate the stage for the fest.",
+    "They're decorating the stage for the fest."
+   ],
+   "answer": 3,
+   "explanation": "THEY'RE = they are. THEIR = belonging to them. Use THEY'RE + verb-ing.",
+   "example": "They're setting up the chairs."
+  },
+  {
+   "id": "ch10-m09",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "negatives",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Classmate: Is the projector working?",
+    "You: ___"
+   ],
+   "options": [
+    "No, it doesn't working. Let's tell the lab assistant.",
+    "No, it isn't work. Let's tell the lab assistant.",
+    "No, it isn't working. Let's tell the lab assistant.",
+    "No, it not working. Let's tell the lab assistant."
+   ],
+   "answer": 2,
+   "explanation": "Present continuous negative: ISN'T + verb-ing.",
+   "example": "The fan isn't working."
+  },
+  {
+   "id": "ch10-m10",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "present-continuous",
+   "prompt": "A friend asks why you sound tired on the phone. Choose the best reply.",
+   "context": [
+    "Friend: Why do you sound so tired?",
+    "You: ___"
+   ],
+   "options": [
+    "I'm travelling back from Chennai, and the bus is very crowded.",
+    "I travelling back from Chennai, and the bus is very crowded.",
+    "I'm travelling back from Chennai, and the bus very crowded.",
+    "I'm travel back from Chennai, and the bus is very crowded."
+   ],
+   "answer": 0,
+   "explanation": "Action now: I'M + verb-ing. 'The bus is very crowded' needs IS.",
+   "example": "I'm walking home, and it's very hot."
+  },
+  {
+   "id": "ch10-m11",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "questions",
+   "prompt": "You see many people outside the office. Choose the best question to ask the guard.",
+   "options": [
+    "Excuse me, what's happening here?",
+    "Excuse me, what happening here?",
+    "Excuse me, what does happening here?",
+    "Excuse me, what is happen here?"
+   ],
+   "answer": 0,
+   "explanation": "WHAT'S HAPPENING = what is happening. Use IS + verb-ing.",
+   "example": "Excuse me, what's going on?"
+  },
+  {
+   "id": "ch10-m12",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: is / where / going / your / brother",
+   "options": [
+    "Where is your brother going?",
+    "Where is going your brother?",
+    "Is where your brother going?",
+    "Where your brother is going?"
+   ],
+   "answer": 0,
+   "explanation": "WH-word + is + subject + verb-ing?",
+   "example": "Where is your sister staying?"
+  },
+  {
+   "id": "ch10-m13",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "negatives",
+   "prompt": "Arrange the words: isn't / the / class / today / starting / on time",
+   "options": [
+    "The class isn't starting on time today.",
+    "The class isn't on time starting today.",
+    "Isn't the class on time starting today.",
+    "The class starting isn't on time today."
+   ],
+   "answer": 0,
+   "explanation": "Subject + isn't + verb-ing + rest.",
+   "example": "The bus isn't coming on time today."
+  },
+  {
+   "id": "ch10-m14",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "present-continuous",
+   "prompt": "Prices of vegetables ___ every week these days.",
+   "options": [
+    "are rising",
+    "rise",
+    "rising",
+    "rose"
+   ],
+   "answer": 0,
+   "explanation": "A changing situation around now: ARE + verb-ing.",
+   "example": "The weather is getting colder."
+  },
+  {
+   "id": "ch10-m15",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "simple-present",
+   "prompt": "This soup ___ delicious.",
+   "options": [
+    "taste",
+    "tasting",
+    "is tasting",
+    "tastes"
+   ],
+   "answer": 3,
+   "explanation": "When TASTE describes a quality (state), use the simple present: tastes.",
+   "example": "The flowers smell lovely."
+  },
+  {
+   "id": "ch10-m16",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "present-continuous",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "I",
+    "am wanting",
+    "a glass of",
+    "cold water."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "I want a glass of cold water.",
+   "explanation": "WANT is a state verb: 'I want a glass of cold water.'",
+   "example": "I need a pen."
+  },
+  {
+   "id": "ch10-m17",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "questions",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Who",
+    "you are",
+    "talking to",
+    "on the phone?"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "Who are you talking to on the phone?",
+   "explanation": "In a question, ARE comes before the subject: 'Who are you talking to on the phone?'",
+   "example": "Who are you waiting for?"
+  },
+  {
+   "id": "ch10-m18",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "present-continuous",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "The children",
+    "are",
+    "siting",
+    "on the floor."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "The children are sitting on the floor.",
+   "explanation": "SIT doubles the T before -ING: 'The children are sitting on the floor.'",
+   "example": "We are sitting in the front row."
+  },
+  {
+   "id": "ch10-m19",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "present-continuous",
+   "prompt": "Can you hear that noise? Someone ___ the door.",
+   "options": [
+    "knock",
+    "knocked on",
+    "knocks on",
+    "is knocking on"
+   ],
+   "answer": 3,
+   "explanation": "Something is happening now (you hear it): IS + verb-ing.",
+   "example": "Someone is shouting outside."
+  },
+  {
+   "id": "ch10-m20",
+   "chapter": "ch10",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "negatives",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I'm not feeling well, so I not going to the class today.",
+    "I'm not feeling well, so I'm not going to the class today.",
+    "I'm not feel well, so I'm not going to the class today.",
+    "I don't feeling well, so I'm not going to the class today."
+   ],
+   "answer": 1,
+   "explanation": "Negative present continuous: I'M NOT + verb-ing. FEEL (well/ill) can be used in the continuous.",
+   "example": "She's not feeling well today."
+  },
+  {
+   "id": "ch10-h01",
+   "chapter": "ch10",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "present-continuous",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "We're having a great time at the fest.",
+    "We're have a great time at the fest.",
+    "We have a great time at the fest now.",
+    "We're having great time at the fest."
+   ],
+   "answer": 0,
+   "explanation": "HAVE in the meaning 'experience/eat' can be continuous: having a great time. Use 'a great time'.",
+   "example": "They are having lunch."
+  },
+  {
+   "id": "ch10-h02",
+   "chapter": "ch10",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "present-continuous",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "My cousin is always borrow my things without asking!",
+    "My cousin are always borrowing my things without asking!",
+    "My cousin is always borrowing my things without asking!",
+    "My cousin always is borrow my things without asking!"
+   ],
+   "answer": 2,
+   "explanation": "IS ALWAYS + verb-ing shows an annoying habit.",
+   "example": "He is always interrupting me!"
+  },
+  {
+   "id": "ch10-h03",
+   "chapter": "ch10",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "present-continuous",
+   "prompt": "I ___ about joining the NCC, but I haven't decided yet.",
+   "options": [
+    "thinks",
+    "thought of",
+    "am thinking",
+    "think"
+   ],
+   "answer": 2,
+   "explanation": "THINK meaning 'consider' can be continuous: I am thinking about…",
+   "example": "She is thinking about changing her course."
+  },
+  {
+   "id": "ch10-h04",
+   "chapter": "ch10",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "simple-present",
+   "prompt": "I ___ that online classes are less effective.",
+   "options": [
+    "thinking",
+    "am think",
+    "think",
+    "am thinking"
+   ],
+   "answer": 2,
+   "explanation": "THINK meaning 'have an opinion' is a state verb: I think that…",
+   "example": "I believe she is right."
+  },
+  {
+   "id": "ch10-h05",
+   "chapter": "ch10",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "present-continuous",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Do you",
+    "see",
+    "what is happen",
+    "near the gate?"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Do you see what is happening near the gate?",
+   "explanation": "Present continuous: IS + verb-ing → 'what is happening'. Correct: 'Do you see what is happening near the gate?'",
+   "example": "Do you know what is going on?"
+  },
+  {
+   "id": "ch10-h06",
+   "chapter": "ch10",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "present-continuous",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "This bag",
+    "is belonging",
+    "to the girl",
+    "in the blue dress."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "This bag belongs to the girl in the blue dress.",
+   "explanation": "BELONG is a state verb: 'This bag belongs to the girl in the blue dress.'",
+   "example": "This book belongs to Ravi."
+  },
+  {
+   "id": "ch10-h07",
+   "chapter": "ch10",
+   "difficulty": "hard",
+   "type": "complete_conversation",
+   "topic": "present-continuous",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend (on the phone): What's happening at the seminar?",
+    "You: ___"
+   ],
+   "options": [
+    "Not much. The others are still set up, and the speaker hasn't arrived yet.",
+    "Not much. The others are still setting up, and the speaker hasn't arrived yet.",
+    "Not much. The others are still setting up, and the speaker didn't arrived yet.",
+    "Not much. The others still setting up, and the speaker hasn't arrived yet."
+   ],
+   "answer": 1,
+   "explanation": "ARE + STILL + verb-ing for an action continuing now. HASN'T + past participle with YET.",
+   "example": "They are still waiting, and the bus hasn't come yet."
+  },
+  {
+   "id": "ch10-h08",
+   "chapter": "ch10",
+   "difficulty": "hard",
+   "type": "appropriate_response",
+   "topic": "present-continuous",
+   "prompt": "Choose the best live update for your class WhatsApp group.",
+   "options": [
+    "The results being displayed on the notice board now.",
+    "The results is being displayed on the notice board now.",
+    "The results are displaying on the notice board now by staff.",
+    "The results are being displayed on the notice board now."
+   ],
+   "answer": 3,
+   "explanation": "When the doer is not important, use the passive continuous: ARE BEING + past participle.",
+   "example": "The hall is being cleaned now."
+  },
+  {
+   "id": "ch10-h09",
+   "chapter": "ch10",
+   "difficulty": "hard",
+   "type": "arrange_words",
+   "topic": "present-continuous",
+   "prompt": "Arrange the words: being / the / road / is / repaired",
+   "options": [
+    "The road is repaired being.",
+    "The road is being repaired.",
+    "Being the road is repaired.",
+    "The road being is repaired."
+   ],
+   "answer": 1,
+   "explanation": "Passive present continuous: Subject + is + being + past participle.",
+   "example": "The lab is being painted."
+  },
+  {
+   "id": "ch10-h10",
+   "chapter": "ch10",
+   "difficulty": "hard",
+   "type": "choose_tense",
+   "topic": "simple-present",
+   "prompt": "Why are you smelling the milk? – I want to check if it ___ fresh.",
+   "options": [
+    "smells",
+    "is smelling",
+    "smell",
+    "smelling"
+   ],
+   "answer": 0,
+   "explanation": "SMELL as an action (sniffing) can be continuous. SMELL as a quality is a state: it smells fresh.",
+   "example": "This perfume smells nice."
+  }
+ ]
+}

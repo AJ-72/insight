@@ -1,0 +1,898 @@
+{
+ "chapter": "ch08",
+ "title": "What Are You Going to Do This Weekend?",
+ "questions": [
+  {
+   "id": "ch08-e01",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "going-to",
+   "prompt": "I'm ___ to visit my grandparents this weekend.",
+   "options": [
+    "gone",
+    "going",
+    "goes",
+    "go"
+   ],
+   "answer": 1,
+   "explanation": "For a plan, use AM/IS/ARE + GOING TO + base verb.",
+   "example": "We're going to clean the room on Sunday."
+  },
+  {
+   "id": "ch08-e02",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "future-will",
+   "prompt": "It's hot in here. I ___ open the window.",
+   "options": [
+    "did",
+    "was",
+    "will",
+    "am"
+   ],
+   "answer": 2,
+   "explanation": "For a decision made at the moment of speaking, use WILL + base verb.",
+   "example": "I'm thirsty. I will get some water."
+  },
+  {
+   "id": "ch08-e03",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "future-will",
+   "prompt": "___ we go to the beach on Saturday?",
+   "options": [
+    "Are",
+    "Shall",
+    "Do",
+    "Did"
+   ],
+   "answer": 1,
+   "explanation": "Use SHALL I/WE…? to make a suggestion or an offer.",
+   "example": "Shall we start now?"
+  },
+  {
+   "id": "ch08-e04",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "going-to",
+   "prompt": "My parents ___ going to buy a new car.",
+   "options": [
+    "be",
+    "am",
+    "are",
+    "is"
+   ],
+   "answer": 2,
+   "explanation": "'My parents' is plural, so use ARE GOING TO.",
+   "example": "They are going to move house."
+  },
+  {
+   "id": "ch08-e05",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "future-will",
+   "prompt": "I ___ be at home on Sunday. I'm going to a wedding.",
+   "options": [
+    "isn't",
+    "won't",
+    "didn't",
+    "don't"
+   ],
+   "answer": 1,
+   "explanation": "Future negative: WON'T (will not) + base verb.",
+   "example": "She won't come to the party."
+  },
+  {
+   "id": "ch08-e06",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "future-forms",
+   "prompt": "We ___ a movie on Saturday evening. I booked the tickets yesterday.",
+   "options": [
+    "were watching",
+    "are watching",
+    "watched",
+    "watch"
+   ],
+   "answer": 1,
+   "explanation": "For a fixed arrangement (tickets booked), use the present continuous with a future time.",
+   "example": "I'm meeting the principal at 10 tomorrow."
+  },
+  {
+   "id": "ch08-e07",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "going-to",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "She are going to learn driving this summer.",
+    "She is going to learning driving this summer.",
+    "She is going to learn driving this summer.",
+    "She going to learn driving this summer."
+   ],
+   "answer": 2,
+   "explanation": "IS/ARE + GOING TO + base verb (learn).",
+   "example": "He is going to join a gym."
+  },
+  {
+   "id": "ch08-e08",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "future-will",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I will calling you after lunch.",
+    "I will to call you after lunch.",
+    "I will call you after lunch.",
+    "I will called you after lunch."
+   ],
+   "answer": 2,
+   "explanation": "After WILL, use the base verb (call).",
+   "example": "We will reach by six."
+  },
+  {
+   "id": "ch08-e09",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "What you are going to do on Sunday?",
+    "What are you go to do on Sunday?",
+    "What are you going to do on Sunday?",
+    "What are you going to doing on Sunday?"
+   ],
+   "answer": 2,
+   "explanation": "Question order: WH-word + are + you + going to + base verb?",
+   "example": "Where are you going to stay?"
+  },
+  {
+   "id": "ch08-e10",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "going-to",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Any plans for Saturday?",
+    "You: ___"
+   ],
+   "options": [
+    "I going to play football with my friends.",
+    "I'm going to play football with my friends.",
+    "I'm go to play football with my friends.",
+    "I'm going to playing football with my friends."
+   ],
+   "answer": 1,
+   "explanation": "Plan: I'M GOING TO + base verb.",
+   "example": "I'm going to bake a cake."
+  },
+  {
+   "id": "ch08-e11",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "future-will",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: We're going for a walk tomorrow morning. Do you want to come?",
+    "You: ___"
+   ],
+   "options": [
+    "Sure, I'll coming. What time?",
+    "Sure, I come will. What time?",
+    "Sure, I'll come. What time?",
+    "Sure, I'll came. What time?"
+   ],
+   "answer": 2,
+   "explanation": "A decision made now: I'LL + base verb.",
+   "example": "OK, I'll join you."
+  },
+  {
+   "id": "ch08-e12",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "appropriate_response",
+   "topic": "polite",
+   "prompt": "A friend invites you, but you cannot go. Choose the most polite reply.",
+   "context": [
+    "Friend: Come to my birthday party on Sunday!",
+    "You: ___"
+   ],
+   "options": [
+    "Thanks for asking, but I can't come. I visiting my uncle that day.",
+    "Thanks for asking, but I can't come. I'm visiting my uncle that day.",
+    "No. I don't want.",
+    "Thanks for asking, but I can't comes. I'm visiting my uncle that day."
+   ],
+   "answer": 1,
+   "explanation": "Thank the person, say no gently and give a reason. Use the present continuous for an arrangement.",
+   "example": "Thanks, but I'm busy on Friday. Maybe next time?"
+  },
+  {
+   "id": "ch08-e13",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "going-to",
+   "prompt": "Arrange the words: going / we / to / are / Kochi / visit",
+   "options": [
+    "We going are to visit Kochi.",
+    "We are going visit to Kochi.",
+    "We are going to visit Kochi.",
+    "We are to going visit Kochi."
+   ],
+   "answer": 2,
+   "explanation": "Subject + are + going to + base verb + place.",
+   "example": "They are going to visit Mysuru."
+  },
+  {
+   "id": "ch08-e14",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "future-will",
+   "prompt": "Arrange the words: will / help / I / you / tomorrow",
+   "options": [
+    "Will I help you tomorrow.",
+    "I will you help tomorrow.",
+    "I will help you tomorrow.",
+    "I help will you tomorrow."
+   ],
+   "answer": 2,
+   "explanation": "Subject + will + base verb + object + time.",
+   "example": "She will meet us tomorrow."
+  },
+  {
+   "id": "ch08-e15",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "future-will",
+   "prompt": "Next year, my sister ___ 18.",
+   "options": [
+    "is being",
+    "will be",
+    "has been",
+    "was"
+   ],
+   "answer": 1,
+   "explanation": "A future fact (next year): WILL BE.",
+   "example": "Tomorrow will be a holiday."
+  },
+  {
+   "id": "ch08-e16",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "going-to",
+   "prompt": "Tomorrow, I ___ my room. It is very messy.",
+   "options": [
+    "have cleaned",
+    "clean",
+    "cleaned",
+    "am going to clean"
+   ],
+   "answer": 3,
+   "explanation": "A plan for tomorrow: AM GOING TO + base verb.",
+   "example": "I am going to wash the clothes tomorrow."
+  },
+  {
+   "id": "ch08-e17",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "going-to",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "We",
+    "are going",
+    "to watching",
+    "a match on Sunday."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "We are going to watch a match on Sunday.",
+   "explanation": "After GOING TO, use the base verb: 'We are going to watch a match on Sunday.'",
+   "example": "They are going to buy tickets."
+  },
+  {
+   "id": "ch08-e18",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "future-will",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "My friends",
+    "will",
+    "comes",
+    "at 5 o'clock."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "My friends will come at 5 o'clock.",
+   "explanation": "After WILL, use the base verb (no -s): 'My friends will come at 5 o'clock.'",
+   "example": "He will arrive soon."
+  },
+  {
+   "id": "ch08-e19",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "___ you free on Saturday afternoon?",
+   "options": [
+    "Does",
+    "Is",
+    "Do",
+    "Are"
+   ],
+   "answer": 3,
+   "explanation": "'Free' is an adjective, so use BE: Are you free…?",
+   "example": "Are you busy tomorrow?"
+  },
+  {
+   "id": "ch08-e20",
+   "chapter": "ch08",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "going-to",
+   "prompt": "He isn't going ___ the trip because he has exams.",
+   "options": [
+    "join",
+    "joining",
+    "to joining",
+    "to join"
+   ],
+   "answer": 3,
+   "explanation": "Negative plan: ISN'T GOING TO + base verb.",
+   "example": "I'm not going to watch TV tonight."
+  },
+  {
+   "id": "ch08-m01",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "future-forms",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I'm meeting Divya at the coffee shop at 4 p.m. tomorrow.",
+    "I'm meeting Divya at the coffee shop at 4 p.m. yesterday.",
+    "I'm meet Divya at the coffee shop at 4 p.m. tomorrow.",
+    "I meeting Divya at the coffee shop at 4 p.m. tomorrow."
+   ],
+   "answer": 0,
+   "explanation": "Present continuous for a fixed future arrangement: AM + verb-ing + future time.",
+   "example": "We're flying to Delhi on Friday."
+  },
+  {
+   "id": "ch08-m02",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "Will you be at home on Sunday evening?",
+    "Will you are at home on Sunday evening?",
+    "Are you will be at home on Sunday evening?",
+    "Will be you at home on Sunday evening?"
+   ],
+   "answer": 0,
+   "explanation": "Future question: Will + subject + base verb (be)?",
+   "example": "Will they be at the station?"
+  },
+  {
+   "id": "ch08-m03",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "future-will",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I promise I don't will be late this time.",
+    "I promise I won't to be late this time.",
+    "I promise I won't be late this time.",
+    "I promise I willn't be late this time."
+   ],
+   "answer": 2,
+   "explanation": "Future negative: WON'T + base verb. The short form of WILL NOT is WON'T.",
+   "example": "I won't forget your birthday."
+  },
+  {
+   "id": "ch08-m04",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "going-to",
+   "prompt": "Look at the sky! It ___ rain.",
+   "options": [
+    "goes to",
+    "is going to",
+    "will to",
+    "is going"
+   ],
+   "answer": 1,
+   "explanation": "When we see evidence now (the sky), use BE GOING TO for the prediction.",
+   "example": "Watch out! You're going to fall."
+  },
+  {
+   "id": "ch08-m05",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "future-will",
+   "prompt": "The phone is ringing. – Don't move. I ___ get it.",
+   "options": [
+    "'ll",
+    "was",
+    "did",
+    "get will"
+   ],
+   "answer": 0,
+   "explanation": "A sudden decision at the moment of speaking takes WILL ('ll), not GOING TO.",
+   "example": "Someone is at the door. I'll open it."
+  },
+  {
+   "id": "ch08-m06",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "future-forms",
+   "prompt": "What time ___ your train leave on Friday?",
+   "options": [
+    "will be",
+    "does",
+    "is",
+    "do"
+   ],
+   "answer": 1,
+   "explanation": "Timetables use the simple present, also for the future: What time does the train leave?",
+   "example": "When does the next bus come?"
+  },
+  {
+   "id": "ch08-m07",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "future-will",
+   "prompt": "If it rains, we ___ the picnic.",
+   "options": [
+    "cancelled",
+    "cancel will",
+    "will cancel",
+    "would cancelled"
+   ],
+   "answer": 2,
+   "explanation": "First conditional: IF + simple present, WILL + base verb.",
+   "example": "If you study, you will pass."
+  },
+  {
+   "id": "ch08-m08",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "future-forms",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Can you help me move my things on Sunday?",
+    "You: ___"
+   ],
+   "options": [
+    "Sorry, I going to my cousin's wedding on Sunday.",
+    "Sorry, I go to my cousin's wedding on Sunday yesterday.",
+    "Sorry, I'm going to my cousin's wedding on Sunday.",
+    "Sorry, I'm going to my cousin's wedding on Sunday last."
+   ],
+   "answer": 2,
+   "explanation": "For an arrangement: AM GOING (present continuous) + future time.",
+   "example": "I'm going to a concert tonight."
+  },
+  {
+   "id": "ch08-m09",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "future-will",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Let's go to the new science museum this weekend.",
+    "You: ___"
+   ],
+   "options": [
+    "Good idea! Do I shall book the tickets?",
+    "Good idea! Shall I booking the tickets?",
+    "Good idea! Shall I to book the tickets?",
+    "Good idea! Shall I book the tickets?"
+   ],
+   "answer": 3,
+   "explanation": "Offer: SHALL I + base verb?",
+   "example": "Shall I bring some snacks?"
+  },
+  {
+   "id": "ch08-m10",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "future-will",
+   "prompt": "You are not sure about your plans. Choose the best reply.",
+   "context": [
+    "Friend: What are you doing this weekend?",
+    "You: ___"
+   ],
+   "options": [
+    "I'm not sure yet. I'll probably stay at home and rest.",
+    "I'm not sure yet. I probably will staying at home and rest.",
+    "I'm not sure yet. I'll probably stayed at home and rest.",
+    "I'm not sure yet. I'll probably to stay at home and rest."
+   ],
+   "answer": 0,
+   "explanation": "For an unsure future, use I'LL PROBABLY + base verb.",
+   "example": "I'll probably go to the library."
+  },
+  {
+   "id": "ch08-m11",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "going-to",
+   "prompt": "Choose the best way to tell a friend your plan.",
+   "options": [
+    "I'm going to join a coding workshop. It start on Saturday.",
+    "I'm going to join a coding workshop. It starts on Saturday.",
+    "I going to join a coding workshop. It starts on Saturday.",
+    "I'm going to joined a coding workshop. It starts on Saturday."
+   ],
+   "answer": 1,
+   "explanation": "Plan: I'M GOING TO + base verb. Timetable: simple present (it starts).",
+   "example": "I'm going to take a dance class. It begins next week."
+  },
+  {
+   "id": "ch08-m12",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: going / where / you / are / to / stay",
+   "options": [
+    "Where you are going to stay?",
+    "Are where you going to stay?",
+    "Where are you going to stay?",
+    "Where are going you to stay?"
+   ],
+   "answer": 2,
+   "explanation": "WH-word + are + subject + going to + base verb?",
+   "example": "What are you going to buy?"
+  },
+  {
+   "id": "ch08-m13",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "future-forms",
+   "prompt": "Arrange the words: are / we / on / leaving / Friday / morning",
+   "options": [
+    "We are leaving on Friday morning.",
+    "Are we on leaving Friday morning.",
+    "We are on leaving Friday morning.",
+    "We leaving are on Friday morning."
+   ],
+   "answer": 0,
+   "explanation": "Present continuous for an arrangement: Subject + are + verb-ing + time.",
+   "example": "They are arriving on Monday night."
+  },
+  {
+   "id": "ch08-m14",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "future-will",
+   "prompt": "Don't worry about the bag. I ___ carry it for you.",
+   "options": [
+    "am carrying",
+    "will",
+    "have",
+    "carried"
+   ],
+   "answer": 1,
+   "explanation": "An offer made at the moment of speaking uses WILL.",
+   "example": "I'll wash the dishes."
+  },
+  {
+   "id": "ch08-m15",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "future-forms",
+   "prompt": "The college bus ___ at 7:30 tomorrow morning, so don't be late.",
+   "options": [
+    "has left",
+    "leaving",
+    "left",
+    "leaves"
+   ],
+   "answer": 3,
+   "explanation": "A timetable event in the future: simple present (leaves).",
+   "example": "The exam starts at 9:30 tomorrow."
+  },
+  {
+   "id": "ch08-m16",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "future-will",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "I",
+    "will tell you",
+    "when I",
+    "will reach home."
+   ],
+   "answer": 3,
+   "shuffle": false,
+   "full": "I will tell you when I reach home.",
+   "explanation": "After WHEN (about the future), use the simple present: 'I will tell you when I reach home.'",
+   "example": "I'll call you when I get there."
+  },
+  {
+   "id": "ch08-m17",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "questions",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "What time",
+    "you will",
+    "come",
+    "to the party?"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "What time will you come to the party?",
+   "explanation": "In a question, WILL comes before the subject: 'What time will you come to the party?'",
+   "example": "When will you return?"
+  },
+  {
+   "id": "ch08-m18",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "going-to",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "My brother",
+    "are going",
+    "to apply for",
+    "a part-time job."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "My brother is going to apply for a part-time job.",
+   "explanation": "'My brother' is one person, so use IS GOING: 'My brother is going to apply for a part-time job.'",
+   "example": "My sister is going to start a blog."
+  },
+  {
+   "id": "ch08-m19",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "future-will",
+   "prompt": "I think India ___ the match tomorrow.",
+   "options": [
+    "will win",
+    "won",
+    "is winning yesterday",
+    "wins"
+   ],
+   "answer": 0,
+   "explanation": "After 'I think', use WILL for an opinion about the future.",
+   "example": "I think she will get the job."
+  },
+  {
+   "id": "ch08-m20",
+   "chapter": "ch08",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "going-to",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "We aren't going travel this weekend because of the rain.",
+    "We aren't going to travel this weekend because of the rain.",
+    "We aren't going to travelling this weekend because of the rain.",
+    "We not going to travel this weekend because of the rain."
+   ],
+   "answer": 1,
+   "explanation": "Negative plan: AREN'T GOING TO + base verb.",
+   "example": "I'm not going to stay late."
+  },
+  {
+   "id": "ch08-h01",
+   "chapter": "ch08",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "future-continuous",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Don't call me at 3 p.m. on Saturday. I'm be playing in the match.",
+    "Don't call me at 3 p.m. on Saturday. I'll be play in the match.",
+    "Don't call me at 3 p.m. on Saturday. I'll be playing in the match.",
+    "Don't call me at 3 p.m. on Saturday. I'll playing in the match."
+   ],
+   "answer": 2,
+   "explanation": "An action in progress at a future time: WILL BE + verb-ing.",
+   "example": "At 10 tomorrow, I'll be sitting in the exam hall."
+  },
+  {
+   "id": "ch08-h02",
+   "chapter": "ch08",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "future-will",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Unless it will rain, we will go trekking.",
+    "Unless it rains, we will go trekking.",
+    "Unless it rains, we go trekking will.",
+    "Unless it doesn't rain, we will go trekking."
+   ],
+   "answer": 1,
+   "explanation": "UNLESS means 'if not' and takes the simple present for the future. Do not add another negative.",
+   "example": "Unless you hurry, you will miss the bus."
+  },
+  {
+   "id": "ch08-h03",
+   "chapter": "ch08",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "future-perfect",
+   "prompt": "By Sunday evening, we ___ all our shopping.",
+   "options": [
+    "will do",
+    "did",
+    "will have done",
+    "are doing"
+   ],
+   "answer": 2,
+   "explanation": "BY + future time for a finished action: WILL HAVE + past participle.",
+   "example": "By 2030, I will have finished my degree."
+  },
+  {
+   "id": "ch08-h04",
+   "chapter": "ch08",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "future-forms",
+   "prompt": "I ___ to Bengaluru on Saturday — my flight is at 6 a.m.",
+   "options": [
+    "fly",
+    "flew",
+    "have flown",
+    "am flying"
+   ],
+   "answer": 3,
+   "explanation": "A personal arrangement with a fixed time: present continuous (am flying).",
+   "example": "We are having a party on Friday."
+  },
+  {
+   "id": "ch08-h05",
+   "chapter": "ch08",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "future-will",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "If I",
+    "will finish",
+    "my work early,",
+    "I'll join you."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "If I finish my work early, I'll join you.",
+   "explanation": "In the IF part of a first conditional, use the simple present: 'If I finish my work early, I'll join you.'",
+   "example": "If she calls, I'll tell you."
+  },
+  {
+   "id": "ch08-h06",
+   "chapter": "ch08",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "future-continuous",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "This time next week,",
+    "we",
+    "will relaxing",
+    "on the beach in Goa."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "This time next week, we will be relaxing on the beach in Goa.",
+   "explanation": "Future continuous: WILL BE + verb-ing. Correct: 'This time next week, we will be relaxing on the beach in Goa.'",
+   "example": "This time tomorrow, I will be travelling."
+  },
+  {
+   "id": "ch08-h07",
+   "chapter": "ch08",
+   "difficulty": "hard",
+   "type": "complete_conversation",
+   "topic": "future-continuous",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Could you post this letter for me tomorrow?",
+    "You: ___"
+   ],
+   "options": [
+    "Yes, I'm be passing the post office anyway, so I'll post it for you.",
+    "Yes, I'll be passing the post office anyway, so I'll post it for you.",
+    "Yes, I'll be pass the post office anyway, so I'll post it for you.",
+    "Yes, I'll passing the post office anyway, so I'll post it for you."
+   ],
+   "answer": 1,
+   "explanation": "WILL BE + verb-ing describes something that will happen anyway, as part of a plan.",
+   "example": "I'll be going to the market, so I can buy it."
+  },
+  {
+   "id": "ch08-h08",
+   "chapter": "ch08",
+   "difficulty": "hard",
+   "type": "appropriate_response",
+   "topic": "future-forms",
+   "prompt": "Choose the clearest message to confirm a plan with friends.",
+   "options": [
+    "We're meeting at the bus stand at 8, and the bus leaves at 8:15. Don't be late!",
+    "We meeting at the bus stand at 8, and the bus leaves at 8:15. Don't be late!",
+    "We're meeting at the bus stand at 8, and the bus leave at 8:15. Don't be late!",
+    "We're meeting at the bus stand at 8, and the bus will leaving at 8:15. Don't be late!"
+   ],
+   "answer": 0,
+   "explanation": "Arrangement: present continuous (we're meeting). Timetable: simple present (the bus leaves).",
+   "example": "We're having dinner at 8, and the film starts at 9:30."
+  },
+  {
+   "id": "ch08-h09",
+   "chapter": "ch08",
+   "difficulty": "hard",
+   "type": "arrange_words",
+   "topic": "future-perfect",
+   "prompt": "Arrange the words: will / have / by / finished / I / noon / packing",
+   "options": [
+    "By noon I will finished have packing.",
+    "By noon I will have finished packing.",
+    "By noon I have will finished packing.",
+    "By noon I will packing have finished."
+   ],
+   "answer": 1,
+   "explanation": "Future perfect: Subject + will + have + past participle.",
+   "example": "By tomorrow I will have read the book."
+  },
+  {
+   "id": "ch08-h10",
+   "chapter": "ch08",
+   "difficulty": "hard",
+   "type": "choose_tense",
+   "topic": "future-continuous",
+   "prompt": "Can I borrow your bike tomorrow? – Sorry, I ___ it all day.",
+   "options": [
+    "use",
+    "will be using",
+    "have used",
+    "used"
+   ],
+   "answer": 1,
+   "explanation": "For an action in progress during a future period, use WILL BE + verb-ing.",
+   "example": "I'll be working all evening."
+  }
+ ]
+}

@@ -306,10 +306,9 @@ function viewWelcome() {
     </section>
     <section class="card">
       <h2>Start practising</h2>
-      <p class="muted small">First time? Enter your name and roll number, and choose any 4-digit PIN. Use the same details next time.</p>
+      <p class="muted small">First time? Type your full name and choose any 4-digit PIN. The game gives you a roll number. Next time, use the same name and PIN.</p>
       <form id="loginForm" autocomplete="on">
         <label class="field"><span>Full name</span><input name="name" required minlength="2" maxlength="60" autocomplete="name" placeholder="e.g. Anjali Nair"></label>
-        <label class="field"><span>Roll number</span><input name="roll" required maxlength="30" autocomplete="off" placeholder="e.g. 23BCOM045"></label>
         <label class="field"><span>4-digit PIN</span><input name="pin" class="pin-input" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" placeholder="••••"></label>
         <div id="loginMsg"></div>
         <button class="btn block" type="submit" id="loginBtn">Start</button>
@@ -323,7 +322,7 @@ function viewWelcome() {
     <div class="card feature"><div class="fi">💡</div><div><h3>Understand your mistakes</h3><p class="muted small">Every answer explains why. Your mistakes go into a notebook for revision.</p></div></div>
     <div class="card feature"><div class="fi">🔥</div><div><h3>Practise every day</h3><p class="muted small">Keep a daily streak with a 10-question challenge.</p></div></div>
   </div>
-  <p class="footer">English in Action · <a href="admin.html">Admin report</a></p>`, null);
+  <p class="footer">Forgot your PIN? Ask your teacher to reset it. · <a href="admin.html">Admin report</a></p>`, null);
 
   $("#loginForm").addEventListener("submit", async (ev) => {
     ev.preventDefault();
@@ -331,11 +330,13 @@ function viewWelcome() {
     const msg = $("#loginMsg"), btn = $("#loginBtn");
     msg.innerHTML = ""; btn.disabled = true; btn.textContent = "Please wait…";
     try {
-      const data = await api("/login", { method: "POST", body: JSON.stringify({ name: f.get("name"), roll: f.get("roll"), pin: f.get("pin") }) });
+      const data = await api("/login", { method: "POST", body: JSON.stringify({ name: f.get("name"), pin: f.get("pin") }) });
       state.session = { token: data.token, student: data.student };
       store.set("eia.session", state.session);
       loadProfile();
-      toast(data.created ? `Welcome, ${data.student.name}! Your profile is ready.` : `Welcome back, ${data.student.name}!`);
+      if (data.created) state.notice = { kind: "ok", html: `🎉 Welcome, ${esc(data.student.name)}! Your roll number is <b>${esc(data.student.roll)}</b>. Write it down. Next time, sign in with the same name and PIN.` };
+      else if (data.pinReset) state.notice = { kind: "ok", html: `🔑 Your new PIN is saved. Use it next time.` };
+      else toast(`Welcome back, ${data.student.name}!`);
       await afterSignIn();
     } catch (e) {
       msg.innerHTML = `<div class="alert error">${esc(e.status ? e.message : "Cannot connect. Check your internet and try again.")}</div><br>`;
@@ -384,7 +385,10 @@ function viewHome() {
       return `<div class="topic-row"><span>${esc(topicName(t))}</span><div class="bar ${a >= 80 ? "good" : a < 60 ? "bad" : ""}"><i style="width:${a}%"></i></div><b class="small">${a}%</b></div>`;
     }).join("");
 
+  const notice = state.notice;
+  state.notice = null;
   setView(`
+  ${notice ? `<div class="alert ${notice.kind}" style="margin-bottom:14px">${notice.html}</div>` : ""}
   <div class="row" style="margin-bottom:14px">
     <div><h1>Hello, ${esc(p && state.session.student.name.split(" ")[0])} 👋</h1>
     <p class="muted" style="margin:0">Roll no. ${esc(state.session.student.roll)} · Level: ${lvl.icon} ${lvl.name}</p></div>
@@ -680,7 +684,7 @@ function correctSentence(q) {
 }
 function promptHtml(q) {
   if (q.type === "fill_blank" || q.type === "choose_tense") {
-    return esc(q.prompt).replace(/_{3,}/, '<span class="blank">&nbsp;</span>');
+    return esc(q.prompt).replace(/_{3,}/g, '<span class="blank">&nbsp;</span>');
   }
   if (q.type === "arrange_words") {
     const [head, words] = q.prompt.split(/:\s*/);

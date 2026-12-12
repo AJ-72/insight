@@ -1,0 +1,902 @@
+{
+ "chapter": "ch05",
+ "title": "Talking to Friends About a Movie",
+ "questions": [
+  {
+   "id": "ch05-e01",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "simple-past",
+   "prompt": "We ___ a new Malayalam film last night.",
+   "options": [
+    "watch",
+    "watching",
+    "watches",
+    "watched"
+   ],
+   "answer": 3,
+   "explanation": "'Last night' is a finished past time. Regular verbs add -ed in the simple past.",
+   "example": "I watched a cricket match yesterday."
+  },
+  {
+   "id": "ch05-e02",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "be-past",
+   "prompt": "The songs in the movie ___ beautiful.",
+   "options": [
+    "was",
+    "is",
+    "be",
+    "were"
+   ],
+   "answer": 3,
+   "explanation": "'The songs' is plural, and we talk about a film we saw in the past. Use WERE.",
+   "example": "The fight scenes were exciting."
+  },
+  {
+   "id": "ch05-e03",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "did",
+   "prompt": "___ you like the climax?",
+   "options": [
+    "Does",
+    "Did",
+    "Were",
+    "Was"
+   ],
+   "answer": 1,
+   "explanation": "For a past question with an action verb (like), use DID + subject + base verb.",
+   "example": "Did you enjoy the film?"
+  },
+  {
+   "id": "ch05-e04",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "adjectives",
+   "prompt": "The movie was so ___ that I fell asleep.",
+   "options": [
+    "boringly",
+    "bored",
+    "boring",
+    "bore"
+   ],
+   "answer": 2,
+   "explanation": "Use -ING adjectives for the thing that causes the feeling (a boring movie). Use -ED adjectives for the person's feeling (I was bored).",
+   "example": "The lecture was interesting."
+  },
+  {
+   "id": "ch05-e05",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "adjectives",
+   "prompt": "I was very ___ by the ending.",
+   "options": [
+    "surprise",
+    "surprising",
+    "surprised",
+    "surprisingly"
+   ],
+   "answer": 2,
+   "explanation": "The person feels the emotion, so use the -ED adjective: I was surprised.",
+   "example": "She was excited about the trip."
+  },
+  {
+   "id": "ch05-e06",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "Have you ___ the new Rajinikanth movie?",
+   "options": [
+    "seen",
+    "seeing",
+    "saw",
+    "see"
+   ],
+   "answer": 0,
+   "explanation": "After HAVE, use the past participle. SEE – saw – seen.",
+   "example": "I have seen that film twice."
+  },
+  {
+   "id": "ch05-e07",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "simple-past",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "We gone to the theatre on Saturday.",
+    "We went to the theatre on Saturday.",
+    "We go-ed to the theatre on Saturday.",
+    "We goed to the theatre on Saturday."
+   ],
+   "answer": 1,
+   "explanation": "GO is irregular: go – went – gone. Use WENT for the simple past.",
+   "example": "They went to the mall yesterday."
+  },
+  {
+   "id": "ch05-e08",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "did",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I didn't understand the story.",
+    "I didn't understood the story.",
+    "I not understand the story.",
+    "I don't understood the story."
+   ],
+   "answer": 0,
+   "explanation": "Past negative: DIDN'T + base verb (understand).",
+   "example": "She didn't like the music."
+  },
+  {
+   "id": "ch05-e09",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "adjectives",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "The hero's acting was amazed.",
+    "The hero's acting were amazing.",
+    "The hero's acting was amaze.",
+    "The hero's acting was amazing."
+   ],
+   "answer": 3,
+   "explanation": "The acting causes the feeling, so use AMAZING. 'Acting' is singular, so use WAS.",
+   "example": "The view from the hill was amazing."
+  },
+  {
+   "id": "ch05-e10",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "present-perfect",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Have you watched the new Fahadh Faasil film?",
+    "You: ___"
+   ],
+   "options": [
+    "No, I didn't. Is it good?",
+    "No, I haven't saw. Is it good?",
+    "No, I don't. Is it good?",
+    "No, I haven't. Is it good?"
+   ],
+   "answer": 3,
+   "explanation": "A short answer uses the same helping verb as the question: 'Have you…?' → 'No, I haven't.'",
+   "example": "Have you read the book? – Yes, I have."
+  },
+  {
+   "id": "ch05-e11",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "did",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Did you enjoy the movie?",
+    "You: ___"
+   ],
+   "options": [
+    "Yes, I did. The story was very good.",
+    "Yes, I do. The story was very good.",
+    "Yes, I was. The story was very good.",
+    "Yes, I did. The story were very good."
+   ],
+   "answer": 0,
+   "explanation": "'Did you…?' → 'Yes, I did.' 'The story' is singular, so use WAS.",
+   "example": "Did you go? – Yes, I did."
+  },
+  {
+   "id": "ch05-e12",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "appropriate_response",
+   "topic": "adjectives",
+   "prompt": "A friend asks for your opinion. Choose the best reply.",
+   "context": [
+    "Friend: Should I watch the new film this weekend?",
+    "You: ___"
+   ],
+   "options": [
+    "Don't ask me. Watch it yourself.",
+    "I think it's worth watching. The second half is really exciting.",
+    "I think it's worth watch. The second half is really exciting.",
+    "I think it's worth watching. The second half is really excited."
+   ],
+   "answer": 1,
+   "explanation": "After WORTH, use verb-ing (worth watching). The film causes the feeling, so use EXCITING.",
+   "example": "The museum is worth visiting."
+  },
+  {
+   "id": "ch05-e13",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "simple-past",
+   "prompt": "Arrange the words: the / we / last / movie / Friday / watched",
+   "options": [
+    "We watched the movie last Friday.",
+    "Watched we the movie last Friday.",
+    "We the movie watched last Friday.",
+    "We watched last the movie Friday."
+   ],
+   "answer": 0,
+   "explanation": "Statement order: Subject + Verb + Object + Time.",
+   "example": "I met my cousin last Sunday."
+  },
+  {
+   "id": "ch05-e14",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "adjectives",
+   "prompt": "Arrange the words: was / the / interesting / story / very",
+   "options": [
+    "Very the story was interesting.",
+    "The story was very interesting.",
+    "The interesting was very story.",
+    "The story very was interesting."
+   ],
+   "answer": 1,
+   "explanation": "Subject + was + very + adjective.",
+   "example": "The match was very exciting."
+  },
+  {
+   "id": "ch05-e15",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "simple-past",
+   "prompt": "Two days ago, my friends and I ___ a horror movie.",
+   "options": [
+    "saw",
+    "have seen",
+    "see",
+    "will see"
+   ],
+   "answer": 0,
+   "explanation": "'Two days ago' is a finished past time. Use the simple past: saw.",
+   "example": "A week ago, we saw a play."
+  },
+  {
+   "id": "ch05-e16",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "present-perfect",
+   "prompt": "I ___ a 3D movie before. This is my first time.",
+   "options": [
+    "am never seeing",
+    "was never see",
+    "never see",
+    "have never seen"
+   ],
+   "answer": 3,
+   "explanation": "NEVER … BEFORE about life experience up to now goes with the present perfect: have never seen.",
+   "example": "She has never flown in a plane."
+  },
+  {
+   "id": "ch05-e17",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "be-past",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "The tickets",
+    "was",
+    "very expensive",
+    "on Sunday."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "The tickets were very expensive on Sunday.",
+   "explanation": "'The tickets' is plural, so use WERE: 'The tickets were very expensive on Sunday.'",
+   "example": "The seats were comfortable."
+  },
+  {
+   "id": "ch05-e18",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "did",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Did",
+    "you",
+    "liked",
+    "the songs?"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Did you like the songs?",
+   "explanation": "After DID, use the base verb: 'Did you like the songs?'",
+   "example": "Did you buy the popcorn?"
+  },
+  {
+   "id": "ch05-e19",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "adjectives",
+   "prompt": "This is the ___ movie of the year.",
+   "options": [
+    "better",
+    "good",
+    "most good",
+    "best"
+   ],
+   "answer": 3,
+   "explanation": "Use the superlative (THE + best) to compare one thing with all others. GOOD – better – best.",
+   "example": "It is the best restaurant in town."
+  },
+  {
+   "id": "ch05-e20",
+   "chapter": "ch05",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "be-past",
+   "prompt": "The theatre ___ full on the first day.",
+   "options": [
+    "was",
+    "are",
+    "were",
+    "is"
+   ],
+   "answer": 0,
+   "explanation": "'The theatre' is one place, and 'the first day' is in the past. Use WAS.",
+   "example": "The hall was empty in the morning."
+  },
+  {
+   "id": "ch05-m01",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "adjectives",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "The book is more better than the movie.",
+    "The book is better then the movie.",
+    "The book is better than the movie.",
+    "The book is gooder than the movie."
+   ],
+   "answer": 2,
+   "explanation": "Use BETTER + THAN to compare two things. Do not add MORE to BETTER. THEN is a time word.",
+   "example": "Kochi is bigger than Thrissur."
+  },
+  {
+   "id": "ch05-m02",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "adjectives",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "It was most exciting film I have ever saw.",
+    "It was the more exciting film I have ever seen.",
+    "It was the most exciting film I have ever seen.",
+    "It was the excitingest film I have ever seen."
+   ],
+   "answer": 2,
+   "explanation": "Long adjectives form the superlative with THE MOST. After HAVE, use the past participle (seen).",
+   "example": "It was the most beautiful place I have ever visited."
+  },
+  {
+   "id": "ch05-m03",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "present-perfect",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I saw this movie three times already before.",
+    "I have saw this movie three times.",
+    "I have seen this movie three times.",
+    "I have seeing this movie three times."
+   ],
+   "answer": 2,
+   "explanation": "For the number of times something has happened up to now, use the present perfect: have seen.",
+   "example": "He has visited Ooty five times."
+  },
+  {
+   "id": "ch05-m04",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "Have you ever ___ a movie in an IMAX theatre?",
+   "options": [
+    "watches",
+    "watch",
+    "watched",
+    "watching"
+   ],
+   "answer": 2,
+   "explanation": "'Have you ever…?' asks about life experience. Use the past participle (watched).",
+   "example": "Have you ever tried Thai food?"
+  },
+  {
+   "id": "ch05-m05",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "adjectives",
+   "prompt": "In my opinion, the first half was ___ than the second half.",
+   "options": [
+    "slowest",
+    "slower",
+    "slow",
+    "more slow"
+   ],
+   "answer": 1,
+   "explanation": "Short adjectives make the comparative with -ER + THAN: slow → slower.",
+   "example": "This route is shorter than that one."
+  },
+  {
+   "id": "ch05-m06",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "did",
+   "prompt": "Why ___ the movie get bad reviews?",
+   "options": [
+    "did",
+    "does",
+    "was",
+    "were"
+   ],
+   "answer": 0,
+   "explanation": "For a past WH-question with an action verb (get), use DID + subject + base verb.",
+   "example": "Why did the match stop?"
+  },
+  {
+   "id": "ch05-m07",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "be-past",
+   "prompt": "There ___ too many advertisements before the film started.",
+   "options": [
+    "was",
+    "is",
+    "were",
+    "are"
+   ],
+   "answer": 2,
+   "explanation": "'Advertisements' is plural, and the film started in the past. Use THERE WERE.",
+   "example": "There were many people at the event."
+  },
+  {
+   "id": "ch05-m08",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "adjectives",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: How was the film? Did you like it?",
+    "You: ___"
+   ],
+   "options": [
+    "It was OK, but the story were a little confusing.",
+    "It was OK, but the story a little confusing.",
+    "It was OK, but the story was a little confused.",
+    "It was OK, but the story was a little confusing."
+   ],
+   "answer": 3,
+   "explanation": "The story causes the feeling, so use CONFUSING. Do not leave out WAS.",
+   "example": "The instructions were confusing."
+  },
+  {
+   "id": "ch05-m09",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "present-perfect",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Shall we watch the new film tomorrow?",
+    "You: ___"
+   ],
+   "options": [
+    "Yes, I've already saw it. I went on the first day.",
+    "Yes, I've already seen it. I went on the first day.",
+    "Yes, I've already seen it. I have gone on the first day.",
+    "Yes, I already have seen it. I go on the first day."
+   ],
+   "answer": 1,
+   "explanation": "Use HAVE + past participle with ALREADY. For a specific past time (the first day), use the simple past (went).",
+   "example": "I've already eaten. I ate at noon."
+  },
+  {
+   "id": "ch05-m10",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "polite",
+   "prompt": "Your friend loved a film, but you did not. Choose the most polite reply.",
+   "context": [
+    "Friend: That movie was fantastic! Didn't you love it?",
+    "You: ___"
+   ],
+   "options": [
+    "I'm glad you enjoyed it. Personally, I found it a bit long.",
+    "Are you mad? It was the worst film ever.",
+    "I'm glad you enjoyed it. Personally, I founded it a bit long.",
+    "I'm glad you enjoyed it. Personally, I found it a bit longer."
+   ],
+   "answer": 0,
+   "explanation": "Disagree politely with 'Personally, I found it…'. FIND – found – found ('founded' means started an organisation).",
+   "example": "I see your point, but personally I preferred the book."
+  },
+  {
+   "id": "ch05-m11",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "adjectives",
+   "prompt": "Choose the best recommendation.",
+   "context": [
+    "Friend: Is the new film good? I don't know whether to go.",
+    "You: ___"
+   ],
+   "options": [
+    "You should watching it. The acting is brilliant and the music is excellent.",
+    "You should watch it. The acting is brilliant and the music is excellent.",
+    "You should to watch it. The acting is brilliant and the music is excellent.",
+    "You should watch it. The acting are brilliant and the music is excellent."
+   ],
+   "answer": 1,
+   "explanation": "After SHOULD, use the base verb (watch). 'The acting' is singular, so use IS.",
+   "example": "You should try the new café."
+  },
+  {
+   "id": "ch05-m12",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "present-perfect",
+   "prompt": "Arrange the words: you / have / seen / ever / film / a / Korean",
+   "options": [
+    "Have ever you seen a Korean film?",
+    "Have you ever seen a Korean film?",
+    "You have ever seen a Korean film?",
+    "Have you seen ever a Korean film?"
+   ],
+   "answer": 1,
+   "explanation": "Question order: Have + subject + ever + past participle + object?",
+   "example": "Have you ever been to Goa?"
+  },
+  {
+   "id": "ch05-m13",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "adjectives",
+   "prompt": "Arrange the words: than / was / the / sequel / better / original / the",
+   "options": [
+    "The original better was than the sequel.",
+    "The original was better than the sequel.",
+    "Better the original was than the sequel.",
+    "The original was than better the sequel."
+   ],
+   "answer": 1,
+   "explanation": "Comparison order: A + was + comparative + than + B.",
+   "example": "The first test was easier than the second."
+  },
+  {
+   "id": "ch05-m14",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "present-perfect",
+   "prompt": "The film ___ 200 crore rupees since its release.",
+   "options": [
+    "has earned",
+    "earned",
+    "earns",
+    "is earning since"
+   ],
+   "answer": 0,
+   "explanation": "SINCE + a starting point needs the present perfect (has earned).",
+   "example": "The app has had a million downloads since June."
+  },
+  {
+   "id": "ch05-m15",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "simple-past",
+   "prompt": "When ___ the film come out?",
+   "options": [
+    "is",
+    "has",
+    "was",
+    "did"
+   ],
+   "answer": 3,
+   "explanation": "We ask about a finished past event with an action verb (come out), so use WHEN + DID + subject + base verb.",
+   "example": "When did the college reopen?"
+  },
+  {
+   "id": "ch05-m16",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "adjectives",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "The second half",
+    "was",
+    "more interestinger",
+    "than the first."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "The second half was more interesting than the first.",
+   "explanation": "Long adjectives use MORE, without -ER: 'The second half was more interesting than the first.'",
+   "example": "This chapter is more difficult than the last one."
+  },
+  {
+   "id": "ch05-m17",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "present-perfect",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "I",
+    "have watched",
+    "that movie",
+    "last week."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "I watched that movie last week.",
+   "explanation": "Do not use the present perfect with a finished time (last week): 'I watched that movie last week.'",
+   "example": "I saw the play last month."
+  },
+  {
+   "id": "ch05-m18",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "adjectives",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Everyone",
+    "in the theatre",
+    "was",
+    "very exciting."
+   ],
+   "answer": 3,
+   "shuffle": false,
+   "full": "Everyone in the theatre was very excited.",
+   "explanation": "People feel the emotion, so use the -ED adjective: 'Everyone in the theatre was very excited.'",
+   "example": "The children were excited about the trip."
+  },
+  {
+   "id": "ch05-m19",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "did",
+   "prompt": "I ___ go to the movie because I had a test the next day.",
+   "options": [
+    "didn't",
+    "haven't",
+    "wasn't",
+    "don't"
+   ],
+   "answer": 0,
+   "explanation": "Past negative with an action verb (go): DIDN'T + base verb.",
+   "example": "We didn't stay for the second show."
+  },
+  {
+   "id": "ch05-m20",
+   "chapter": "ch05",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "be-past",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Was the tickets available online?",
+    "Did the tickets available online?",
+    "Were the tickets availabled online?",
+    "Were the tickets available online?"
+   ],
+   "answer": 3,
+   "explanation": "'The tickets' is plural, so use WERE. 'Available' is an adjective, so no DID is necessary.",
+   "example": "Were the seats comfortable?"
+  },
+  {
+   "id": "ch05-h01",
+   "chapter": "ch05",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "adjectives",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "The more I watched it, less I liked it.",
+    "The more I watched it, the lesser I liked it.",
+    "The more I watched it, the less I liked it.",
+    "More I watched it, less I liked it."
+   ],
+   "answer": 2,
+   "explanation": "The pattern is THE + comparative …, THE + comparative …. Use 'the less' for quantity of liking.",
+   "example": "The more you practise, the better you become."
+  },
+  {
+   "id": "ch05-h02",
+   "chapter": "ch05",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "present-perfect",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "It's been years since I last enjoyed a film this much.",
+    "It's years since I last enjoy a film this much.",
+    "It's been years since I have last enjoyed a film this much.",
+    "It's been years since I last enjoyed a film so much like this."
+   ],
+   "answer": 0,
+   "explanation": "'It's been + period + since + simple past' tells how long ago something last happened.",
+   "example": "It's been two years since I last visited Delhi."
+  },
+  {
+   "id": "ch05-h03",
+   "chapter": "ch05",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "adjectives",
+   "prompt": "This film is not as ___ as the director's last one.",
+   "options": [
+    "good",
+    "well",
+    "best",
+    "better"
+   ],
+   "answer": 0,
+   "explanation": "AS + adjective (base form) + AS compares two things. Use the base form: as good as.",
+   "example": "My phone is not as fast as yours."
+  },
+  {
+   "id": "ch05-h04",
+   "chapter": "ch05",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "past-perfect",
+   "prompt": "I didn't enjoy the movie because I ___ already read the novel.",
+   "options": [
+    "have",
+    "was",
+    "did",
+    "had"
+   ],
+   "answer": 3,
+   "explanation": "Reading the novel happened before watching the movie (both in the past). Use the past perfect: had read.",
+   "example": "I wasn't hungry because I had eaten."
+  },
+  {
+   "id": "ch05-h05",
+   "chapter": "ch05",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "simple-past",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "The audience",
+    "clapped",
+    "when the hero",
+    "has entered."
+   ],
+   "answer": 3,
+   "shuffle": false,
+   "full": "The audience clapped when the hero entered.",
+   "explanation": "Both actions are in the past. Use the simple past: 'The audience clapped when the hero entered.'",
+   "example": "Everyone stood up when the principal came in."
+  },
+  {
+   "id": "ch05-h06",
+   "chapter": "ch05",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "adjectives",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "It was",
+    "one of the best",
+    "movie",
+    "of the year."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "It was one of the best movies of the year.",
+   "explanation": "After ONE OF THE + superlative, use a plural noun: 'It was one of the best movies of the year.'",
+   "example": "She is one of the best players in the team."
+  },
+  {
+   "id": "ch05-h07",
+   "chapter": "ch05",
+   "difficulty": "hard",
+   "type": "complete_conversation",
+   "topic": "past-perfect",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Did you see the opening scene?",
+    "You: ___"
+   ],
+   "options": [
+    "No, the film had already started when we reached the theatre.",
+    "No, the film already started when we had reach the theatre.",
+    "No, the film has already started when we reached the theatre.",
+    "No, the film had already start when we reached the theatre."
+   ],
+   "answer": 0,
+   "explanation": "The film started before we reached (both past). Use HAD + past participle for the earlier action.",
+   "example": "The bus had left when I reached the stop."
+  },
+  {
+   "id": "ch05-h08",
+   "chapter": "ch05",
+   "difficulty": "hard",
+   "type": "appropriate_response",
+   "topic": "adjectives",
+   "prompt": "Choose the best balanced review.",
+   "options": [
+    "Although the story was predictable, the performances were outstanding.",
+    "Although the story was predictable, the performances was outstanding.",
+    "Although the story was predictable, but the performances were outstanding.",
+    "Although the story was predicted, the performances were outstanding."
+   ],
+   "answer": 0,
+   "explanation": "Use ALTHOUGH without BUT. PREDICTABLE (easy to guess) is the adjective here. 'Performances' is plural → WERE.",
+   "example": "Although the hotel was small, the service was excellent."
+  },
+  {
+   "id": "ch05-h09",
+   "chapter": "ch05",
+   "difficulty": "hard",
+   "type": "arrange_words",
+   "topic": "present-perfect",
+   "prompt": "Arrange the words: is / best / the / this / film / I / seen / have / ever",
+   "options": [
+    "This is the best film I ever have seen.",
+    "This is the best film I have ever seen.",
+    "This the best film is I have ever seen.",
+    "This is the best film have I ever seen."
+   ],
+   "answer": 1,
+   "explanation": "After a superlative, use 'I have ever + past participle'.",
+   "example": "This is the tallest building I have ever seen."
+  },
+  {
+   "id": "ch05-h10",
+   "chapter": "ch05",
+   "difficulty": "hard",
+   "type": "choose_tense",
+   "topic": "present-perfect",
+   "prompt": "Since it came out, the movie ___ several national awards.",
+   "options": [
+    "won",
+    "has won",
+    "wins",
+    "had won"
+   ],
+   "answer": 1,
+   "explanation": "'Since it came out' continues up to now, so use the present perfect (has won).",
+   "example": "Since 2020, she has written four books."
+  }
+ ]
+}

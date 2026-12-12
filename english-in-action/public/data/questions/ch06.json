@@ -1,0 +1,898 @@
+{
+ "chapter": "ch06",
+ "title": "Talking About Exams",
+ "questions": [
+  {
+   "id": "ch06-e01",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "present-continuous",
+   "prompt": "I ___ for my semester exams these days.",
+   "options": [
+    "prepared",
+    "am preparing",
+    "prepare",
+    "prepares"
+   ],
+   "answer": 1,
+   "explanation": "'These days' shows a temporary action in progress. Use am/is/are + verb-ing.",
+   "example": "She is revising for the test this week."
+  },
+  {
+   "id": "ch06-e02",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "simple-present",
+   "prompt": "The exams ___ on 5th March.",
+   "options": [
+    "start",
+    "starting",
+    "starts",
+    "is start"
+   ],
+   "answer": 0,
+   "explanation": "For a fixed timetable, use the simple present. 'The exams' is plural, so no -s.",
+   "example": "The train leaves at 6:10 a.m."
+  },
+  {
+   "id": "ch06-e03",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "future-will",
+   "prompt": "Don't worry. I ___ help you with Statistics.",
+   "options": [
+    "will",
+    "was",
+    "did",
+    "am"
+   ],
+   "answer": 0,
+   "explanation": "Use WILL + base verb for an offer or promise made now.",
+   "example": "I will lend you my notes."
+  },
+  {
+   "id": "ch06-e04",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "modals-advice",
+   "prompt": "You ___ sleep well before the exam.",
+   "options": [
+    "shoulds",
+    "should",
+    "are",
+    "did"
+   ],
+   "answer": 1,
+   "explanation": "Use SHOULD + base verb to give advice. SHOULD never takes -s.",
+   "example": "You should drink more water."
+  },
+  {
+   "id": "ch06-e05",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "modals-advice",
+   "prompt": "Students ___ bring their hall tickets. Without them, nobody can enter.",
+   "options": [
+    "might",
+    "may",
+    "must",
+    "can"
+   ],
+   "answer": 2,
+   "explanation": "MUST shows a strong rule. Without a hall ticket, you cannot enter, so it is a rule.",
+   "example": "You must switch off your phone in the exam hall."
+  },
+  {
+   "id": "ch06-e06",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "have-has",
+   "prompt": "My sister ___ an exam tomorrow too.",
+   "options": [
+    "having",
+    "has",
+    "have",
+    "is"
+   ],
+   "answer": 1,
+   "explanation": "Use HAS with he, she, it and one person.",
+   "example": "He has a lab exam on Monday."
+  },
+  {
+   "id": "ch06-e07",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "present-continuous",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "We studying in the library today.",
+    "We are studying in the library today.",
+    "We is studying in the library today.",
+    "We are study in the library today."
+   ],
+   "answer": 1,
+   "explanation": "Present continuous: subject + am/is/are + verb-ing. With WE, use ARE.",
+   "example": "They are practising in the hall now."
+  },
+  {
+   "id": "ch06-e08",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "When the Physics exam is?",
+    "When are the Physics exam?",
+    "When is the Physics exam?",
+    "When does the Physics exam is?"
+   ],
+   "answer": 2,
+   "explanation": "WH-word + is + subject. 'The Physics exam' is singular, so use IS.",
+   "example": "Where is the exam hall?"
+  },
+  {
+   "id": "ch06-e09",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "modals",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I can't remembering all the formulas.",
+    "I can't to remember all the formulas.",
+    "I can't remember all the formulas.",
+    "I don't can remember all the formulas."
+   ],
+   "answer": 2,
+   "explanation": "CAN'T + base verb. Do not use DON'T with CAN.",
+   "example": "She can't find her calculator."
+  },
+  {
+   "id": "ch06-e10",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "present-continuous",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: How is your preparation going?",
+    "You: ___"
+   ],
+   "options": [
+    "Not bad. I revising the last two units now.",
+    "Not bad. I revised the last two units now.",
+    "Not bad. I am revising the last two units now.",
+    "Not bad. I am revise the last two units now."
+   ],
+   "answer": 2,
+   "explanation": "'Now' shows an action in progress: AM + verb-ing.",
+   "example": "I am reading Chapter 6 now."
+  },
+  {
+   "id": "ch06-e11",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "simple-present",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: What time is the English exam?",
+    "You: ___"
+   ],
+   "options": [
+    "It start at 10 a.m. and end at 1 p.m.",
+    "It starts at 10 a.m. and ends at 1 p.m.",
+    "It starting at 10 a.m. and ending at 1 p.m.",
+    "It is start at 10 a.m. and end at 1 p.m."
+   ],
+   "answer": 1,
+   "explanation": "For timetables, use the simple present. With IT, add -s: starts, ends.",
+   "example": "The class begins at nine."
+  },
+  {
+   "id": "ch06-e12",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "appropriate_response",
+   "topic": "modals-advice",
+   "prompt": "Your friend is nervous before the exam. Choose the best reply.",
+   "context": [
+    "Friend: I'm so nervous about tomorrow's exam.",
+    "You: ___"
+   ],
+   "options": [
+    "Don't worry. You have prepare well. You should stay calm.",
+    "Don't worry. You have prepared well. You should stay calm.",
+    "Your problem. I can't help.",
+    "Don't worry. You have prepared well. You should to stay calm."
+   ],
+   "answer": 1,
+   "explanation": "Encourage your friend. Use HAVE + past participle (prepared) and SHOULD + base verb.",
+   "example": "You have practised a lot. You should trust yourself."
+  },
+  {
+   "id": "ch06-e13",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "future-will",
+   "prompt": "Arrange the words: will / I / you / call / tonight",
+   "options": [
+    "Will I you call tonight.",
+    "I call will you tonight.",
+    "I will you call tonight.",
+    "I will call you tonight."
+   ],
+   "answer": 3,
+   "explanation": "Statement order: Subject + will + base verb + object + time.",
+   "example": "We will meet you tomorrow."
+  },
+  {
+   "id": "ch06-e14",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "modals-advice",
+   "prompt": "Arrange the words: should / you / the / revise / formulas",
+   "options": [
+    "Should you the formulas revise.",
+    "You should revise the formulas.",
+    "You should the formulas revise.",
+    "You revise should the formulas."
+   ],
+   "answer": 1,
+   "explanation": "Subject + should + base verb + object.",
+   "example": "You should read the question carefully."
+  },
+  {
+   "id": "ch06-e15",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "future-will",
+   "prompt": "The results ___ out next month.",
+   "options": [
+    "will come",
+    "have come",
+    "came",
+    "comes"
+   ],
+   "answer": 0,
+   "explanation": "'Next month' is in the future. Use WILL + base verb for a prediction.",
+   "example": "The new timetable will come out next week."
+  },
+  {
+   "id": "ch06-e16",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "present-continuous",
+   "prompt": "Please be quiet. My roommate ___ for her exam right now.",
+   "options": [
+    "studies",
+    "has studied",
+    "studied",
+    "is studying"
+   ],
+   "answer": 3,
+   "explanation": "'Right now' shows an action in progress: is + verb-ing.",
+   "example": "Be quiet. The baby is sleeping."
+  },
+  {
+   "id": "ch06-e17",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "simple-present",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "The exam",
+    "begin",
+    "at ten",
+    "every day."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "The exam begins at ten every day.",
+   "explanation": "'The exam' is singular, so the verb needs -s: 'The exam begins at ten every day.'",
+   "example": "The bus arrives at eight."
+  },
+  {
+   "id": "ch06-e18",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "modals-advice",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "You",
+    "should",
+    "to read",
+    "the instructions first."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "You should read the instructions first.",
+   "explanation": "After SHOULD, use the base verb without TO: 'You should read the instructions first.'",
+   "example": "You should check your answers."
+  },
+  {
+   "id": "ch06-e19",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "___ you nervous about the viva?",
+   "options": [
+    "Do",
+    "Is",
+    "Are",
+    "Does"
+   ],
+   "answer": 2,
+   "explanation": "'Nervous' is an adjective, so use BE. With YOU, use ARE.",
+   "example": "Are you ready for the test?"
+  },
+  {
+   "id": "ch06-e20",
+   "chapter": "ch06",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "simple-present",
+   "prompt": "Rahul ___ for three hours every evening.",
+   "options": [
+    "study",
+    "is study",
+    "studies",
+    "studying"
+   ],
+   "answer": 2,
+   "explanation": "Habit (every evening) → simple present. With he/she/it, a verb ending in consonant + Y changes to -IES: study → studies.",
+   "example": "She carries her notes everywhere."
+  },
+  {
+   "id": "ch06-m01",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "going-to",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I going to revise Accountancy this evening.",
+    "I am going to revise Accountancy this evening.",
+    "I am go to revise Accountancy this evening.",
+    "I am going to revising Accountancy this evening."
+   ],
+   "answer": 1,
+   "explanation": "For a plan, use AM/IS/ARE + GOING TO + base verb.",
+   "example": "We are going to study together tomorrow."
+  },
+  {
+   "id": "ch06-m02",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "How many questions do we have to answer?",
+    "How many questions does we have to answer?",
+    "How many questions do we has to answer?",
+    "How many questions we have to answer?"
+   ],
+   "answer": 0,
+   "explanation": "WH-question: How many + noun + do + subject + base verb? With WE, use DO.",
+   "example": "How many pages do we have to write?"
+  },
+  {
+   "id": "ch06-m03",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "modals-advice",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "You don't have to bring a calculator; they will give one.",
+    "You don't have to bringing a calculator; they will give one.",
+    "You don't have to brings a calculator; they will give one.",
+    "You doesn't have to bring a calculator; they will give one."
+   ],
+   "answer": 0,
+   "explanation": "DON'T HAVE TO means 'it is not necessary'. After it, use the base verb.",
+   "example": "We don't have to wear a uniform on Saturdays."
+  },
+  {
+   "id": "ch06-m04",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "modals-advice",
+   "prompt": "You ___ use your phone in the exam hall. It is not allowed.",
+   "options": [
+    "don't have to",
+    "needn't",
+    "shouldn't have",
+    "mustn't"
+   ],
+   "answer": 3,
+   "explanation": "MUSTN'T means 'it is not allowed'. DON'T HAVE TO and NEEDN'T mean 'it is not necessary'.",
+   "example": "You mustn't talk during the exam."
+  },
+  {
+   "id": "ch06-m05",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "going-to",
+   "prompt": "Look at those dark clouds. It ___ rain before the exam.",
+   "options": [
+    "will to",
+    "goes to",
+    "is going to",
+    "is going"
+   ],
+   "answer": 2,
+   "explanation": "When we see evidence now (dark clouds), use BE GOING TO + base verb for the prediction.",
+   "example": "Look at the score. They are going to win."
+  },
+  {
+   "id": "ch06-m06",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "I ___ finished the syllabus, so I am revising now.",
+   "options": [
+    "has",
+    "have",
+    "am",
+    "had been"
+   ],
+   "answer": 1,
+   "explanation": "Present perfect with I: HAVE + past participle. The result is important now.",
+   "example": "We have covered all the units."
+  },
+  {
+   "id": "ch06-m07",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "___ subject do you find the most difficult?",
+   "options": [
+    "Whose",
+    "Which",
+    "Who",
+    "Where"
+   ],
+   "answer": 1,
+   "explanation": "Use WHICH to ask about one item from a limited set (the subjects you study).",
+   "example": "Which chapter is the longest?"
+  },
+  {
+   "id": "ch06-m08",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "going-to",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: What are your plans for the study holidays?",
+    "You: ___"
+   ],
+   "options": [
+    "I'm go to study at the library with Arun.",
+    "I going to study at the library with Arun.",
+    "I'm going to study at the library with Arun.",
+    "I'm going to studying at the library with Arun."
+   ],
+   "answer": 2,
+   "explanation": "For a plan: I'M GOING TO + base verb.",
+   "example": "I'm going to visit my grandparents."
+  },
+  {
+   "id": "ch06-m09",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "modals-advice",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Junior: What is the best way to prepare for the university exam?",
+    "You: ___"
+   ],
+   "options": [
+    "You should solved the last five years' question papers.",
+    "You should solving the last five years' question papers.",
+    "You should solve the last five years' question papers.",
+    "You should to solve the last five years' question papers."
+   ],
+   "answer": 2,
+   "explanation": "Advice: SHOULD + base verb (solve).",
+   "example": "You should make short notes."
+  },
+  {
+   "id": "ch06-m10",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "polite",
+   "prompt": "You want to ask the teacher about the exam pattern. Choose the best question.",
+   "options": [
+    "Excuse me, sir. Could you told me how many marks each question carries?",
+    "Excuse me, sir. Could you tell me how many marks does each question carry?",
+    "Excuse me, sir. Could you tell me how many marks each question carries?",
+    "Sir, tell me the marks."
+   ],
+   "answer": 2,
+   "explanation": "Inside 'Could you tell me…', use statement order (each question carries). After COULD, use the base verb (tell).",
+   "example": "Could you tell me when the results come out?"
+  },
+  {
+   "id": "ch06-m11",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "future-will",
+   "prompt": "Your friend missed the class before the exam. Choose the best reply.",
+   "context": [
+    "Friend: I missed yesterday's revision class. I'm worried.",
+    "You: ___"
+   ],
+   "options": [
+    "Don't worry. I'll sent you my notes tonight.",
+    "Don't worry. I'll sending you my notes tonight.",
+    "Don't worry. I sending you my notes tonight.",
+    "Don't worry. I'll send you my notes tonight."
+   ],
+   "answer": 3,
+   "explanation": "An offer made now: I'LL (I will) + base verb.",
+   "example": "I'll explain it to you after lunch."
+  },
+  {
+   "id": "ch06-m12",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: does / when / exam / the / Economics / start",
+   "options": [
+    "When does the Economics exam start?",
+    "When the Economics exam does start?",
+    "Does when the Economics exam start?",
+    "When does start the Economics exam?"
+   ],
+   "answer": 0,
+   "explanation": "WH-word + does + subject + base verb?",
+   "example": "When does the bus leave?"
+  },
+  {
+   "id": "ch06-m13",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "going-to",
+   "prompt": "Arrange the words: going / are / to / we / tonight / study / together",
+   "options": [
+    "We are going to study together tonight.",
+    "We going are to study together tonight.",
+    "Are we going to study together tonight.",
+    "We are to going study together tonight."
+   ],
+   "answer": 0,
+   "explanation": "Plan: Subject + are + going to + base verb.",
+   "example": "They are going to practise tomorrow."
+  },
+  {
+   "id": "ch06-m14",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "future-will",
+   "prompt": "I think the paper ___ easy this time.",
+   "options": [
+    "was",
+    "has been",
+    "will be",
+    "is being"
+   ],
+   "answer": 2,
+   "explanation": "After 'I think', use WILL + base verb for a prediction about the future.",
+   "example": "I think it will rain later."
+  },
+  {
+   "id": "ch06-m15",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "present-continuous",
+   "prompt": "I can't come out tonight. I ___ for tomorrow's test.",
+   "options": [
+    "have revise",
+    "revise",
+    "am revising",
+    "revised"
+   ],
+   "answer": 2,
+   "explanation": "An activity happening around now: AM + verb-ing.",
+   "example": "I'm sorry, I'm working on my project."
+  },
+  {
+   "id": "ch06-m16",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "future-will",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "I",
+    "will",
+    "passing",
+    "this exam easily."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "I will pass this exam easily.",
+   "explanation": "After WILL, use the base verb: 'I will pass this exam easily.'",
+   "example": "She will get good marks."
+  },
+  {
+   "id": "ch06-m17",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "questions",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Where",
+    "you are",
+    "going to sit",
+    "for the exam?"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "Where are you going to sit for the exam?",
+   "explanation": "In a question, the helping verb comes before the subject: 'Where are you going to sit for the exam?'",
+   "example": "Where are you going to stay?"
+  },
+  {
+   "id": "ch06-m18",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "modals-advice",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Every student",
+    "have to",
+    "carry",
+    "an ID card."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "Every student has to carry an ID card.",
+   "explanation": "'Every student' is singular, so use HAS TO: 'Every student has to carry an ID card.'",
+   "example": "Each player has to wear a helmet."
+  },
+  {
+   "id": "ch06-m19",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "simple-present",
+   "prompt": "Our professor ___ give marks for diagrams.",
+   "options": [
+    "isn't",
+    "aren't",
+    "doesn't",
+    "don't"
+   ],
+   "answer": 2,
+   "explanation": "Simple present negative with one person: DOESN'T + base verb.",
+   "example": "The library doesn't open on Sundays."
+  },
+  {
+   "id": "ch06-m20",
+   "chapter": "ch06",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "have-has",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "She have two exams on the same day.",
+    "She having two exams on the same day.",
+    "She has two exams on the same day.",
+    "She is have two exams on the same day."
+   ],
+   "answer": 2,
+   "explanation": "Use HAS with she, he and it.",
+   "example": "He has a test after lunch."
+  },
+  {
+   "id": "ch06-h01",
+   "chapter": "ch06",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "future-continuous",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "This time tomorrow, I will writing my Maths exam.",
+    "This time tomorrow, I will be write my Maths exam.",
+    "This time tomorrow, I am writing my Maths exam yesterday.",
+    "This time tomorrow, I will be writing my Maths exam."
+   ],
+   "answer": 3,
+   "explanation": "For an action in progress at a future time (this time tomorrow), use WILL BE + verb-ing.",
+   "example": "At 8 p.m., we will be having dinner."
+  },
+  {
+   "id": "ch06-h02",
+   "chapter": "ch06",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "modals-advice",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "If I were you, I would started revising today.",
+    "If I were you, I would to start revising today.",
+    "If I was you, I will start revising today.",
+    "If I were you, I would start revising today."
+   ],
+   "answer": 3,
+   "explanation": "'If I were you, I would + base verb' gives advice. Use WERE (not was) in this pattern in careful English.",
+   "example": "If I were you, I would ask the teacher."
+  },
+  {
+   "id": "ch06-h03",
+   "chapter": "ch06",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "future-perfect",
+   "prompt": "By the end of this week, I ___ the whole syllabus.",
+   "options": [
+    "will complete",
+    "will have completed",
+    "complete",
+    "am completing"
+   ],
+   "answer": 1,
+   "explanation": "BY + a future time, for an action finished before that time, takes the future perfect: WILL HAVE + past participle.",
+   "example": "By June, she will have finished the course."
+  },
+  {
+   "id": "ch06-h04",
+   "chapter": "ch06",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "modals-advice",
+   "prompt": "You ___ have stayed up so late. Now you are tired in the exam.",
+   "options": [
+    "can't",
+    "mustn't",
+    "don't",
+    "shouldn't"
+   ],
+   "answer": 3,
+   "explanation": "SHOULDN'T HAVE + past participle criticises a past action.",
+   "example": "I shouldn't have skipped breakfast."
+  },
+  {
+   "id": "ch06-h05",
+   "chapter": "ch06",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "future-will",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "I will call you",
+    "as soon as",
+    "the results",
+    "will come out."
+   ],
+   "answer": 3,
+   "shuffle": false,
+   "full": "I will call you as soon as the results come out.",
+   "explanation": "After AS SOON AS, WHEN, BEFORE and AFTER, use the simple present for the future: 'I will call you as soon as the results come out.'",
+   "example": "I'll tell you when I reach home."
+  },
+  {
+   "id": "ch06-h06",
+   "chapter": "ch06",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "questions",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Do you know",
+    "what time",
+    "does the exam",
+    "finish?"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Do you know what time the exam finishes?",
+   "explanation": "After 'Do you know…', use statement order: 'Do you know what time the exam finishes?'",
+   "example": "Do you know where the office is?"
+  },
+  {
+   "id": "ch06-h07",
+   "chapter": "ch06",
+   "difficulty": "hard",
+   "type": "complete_conversation",
+   "topic": "future-perfect",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Can we meet at 4:30 tomorrow?",
+    "You: ___"
+   ],
+   "options": [
+    "Yes. By 4 o'clock, the exam will have finish.",
+    "Yes. By 4 o'clock, the exam will have finished.",
+    "Yes. By 4 o'clock, the exam will has finished.",
+    "Yes. By 4 o'clock, the exam has finished tomorrow."
+   ],
+   "answer": 1,
+   "explanation": "For an action completed before a future time: WILL HAVE + past participle.",
+   "example": "By 9 p.m., we will have reached home."
+  },
+  {
+   "id": "ch06-h08",
+   "chapter": "ch06",
+   "difficulty": "hard",
+   "type": "appropriate_response",
+   "topic": "modals-advice",
+   "prompt": "A classmate asks you to show your answers during the exam. Choose the best reply.",
+   "options": [
+    "Sorry, I can't. We mustn't sharing answers, and we could both be disqualified.",
+    "Sorry, I can't. We don't have to share answers, and we could both be disqualified.",
+    "Sorry, I can't. We mustn't share answers, and we could both disqualified.",
+    "Sorry, I can't. We mustn't share answers, and we could both be disqualified."
+   ],
+   "answer": 3,
+   "explanation": "MUSTN'T + base verb means 'it is not allowed'. 'Be disqualified' is passive: could + be + past participle.",
+   "example": "We mustn't copy assignments."
+  },
+  {
+   "id": "ch06-h09",
+   "chapter": "ch06",
+   "difficulty": "hard",
+   "type": "arrange_words",
+   "topic": "future-continuous",
+   "prompt": "Arrange the words: will / at / we / be / writing / noon / the paper",
+   "options": [
+    "At noon we will be writing the paper.",
+    "At noon we will writing be the paper.",
+    "At noon we be will writing the paper.",
+    "At noon we will be the paper writing."
+   ],
+   "answer": 0,
+   "explanation": "Future continuous: Subject + will + be + verb-ing.",
+   "example": "At 6 p.m. I will be travelling."
+  },
+  {
+   "id": "ch06-h10",
+   "chapter": "ch06",
+   "difficulty": "hard",
+   "type": "choose_tense",
+   "topic": "present-perfect-continuous",
+   "prompt": "I'm exhausted. I ___ since six o'clock this morning.",
+   "options": [
+    "study",
+    "am studying",
+    "have been studying",
+    "studied"
+   ],
+   "answer": 2,
+   "explanation": "SINCE + a start time, and the action continues until now: HAVE BEEN + verb-ing.",
+   "example": "She has been waiting since 9 a.m."
+  }
+ ]
+}

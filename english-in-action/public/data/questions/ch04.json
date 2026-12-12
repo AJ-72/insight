@@ -1,0 +1,894 @@
+{
+ "chapter": "ch04",
+ "title": "Explaining an Incomplete Assignment",
+ "questions": [
+  {
+   "id": "ch04-e01",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "have-has",
+   "prompt": "Our group ___ finished the first part of the project.",
+   "options": [
+    "have",
+    "having",
+    "has",
+    "is"
+   ],
+   "answer": 2,
+   "explanation": "'Our group' is one group, so use HAS + past participle (finished).",
+   "example": "The class has submitted the forms."
+  },
+  {
+   "id": "ch04-e02",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "I have ___ the introduction, but not the conclusion.",
+   "options": [
+    "written",
+    "wrote",
+    "write",
+    "writing"
+   ],
+   "answer": 0,
+   "explanation": "After HAVE/HAS, use the past participle. WRITE is irregular: write – wrote – written.",
+   "example": "She has written three pages."
+  },
+  {
+   "id": "ch04-e03",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "present-continuous",
+   "prompt": "Right now, I ___ on the last chapter of the report.",
+   "options": [
+    "am working",
+    "worked",
+    "work",
+    "works"
+   ],
+   "answer": 0,
+   "explanation": "'Right now' shows an action in progress. Use am/is/are + verb-ing.",
+   "example": "We are checking the references now."
+  },
+  {
+   "id": "ch04-e04",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "modals",
+   "prompt": "Ma'am, ___ I submit the assignment on Monday?",
+   "options": [
+    "does",
+    "may",
+    "is",
+    "am"
+   ],
+   "answer": 1,
+   "explanation": "To ask for permission, use MAY or CAN + I + base verb.",
+   "example": "May I send it by email?"
+  },
+  {
+   "id": "ch04-e05",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "because-since",
+   "prompt": "I need more time ___ my laptop is under repair.",
+   "options": [
+    "but",
+    "because",
+    "so",
+    "or"
+   ],
+   "answer": 1,
+   "explanation": "BECAUSE gives the reason for the first part of the sentence.",
+   "example": "I came late because the bus broke down."
+  },
+  {
+   "id": "ch04-e06",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "have-has",
+   "prompt": "We ___ collected all the survey forms.",
+   "options": [
+    "has",
+    "having",
+    "is",
+    "have"
+   ],
+   "answer": 3,
+   "explanation": "Use HAVE with I, you, we and they. Use HAS with he, she and it.",
+   "example": "They have finished the slides."
+  },
+  {
+   "id": "ch04-e07",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "present-perfect",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I has completed two sections.",
+    "I completed have two sections.",
+    "I have complete two sections.",
+    "I have completed two sections."
+   ],
+   "answer": 3,
+   "explanation": "Present perfect: HAVE/HAS + past participle (completed). With I, use HAVE.",
+   "example": "We have completed the survey."
+  },
+  {
+   "id": "ch04-e08",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "present-continuous",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Arun typing the final draft.",
+    "Arun are typing the final draft.",
+    "Arun is type the final draft.",
+    "Arun is typing the final draft."
+   ],
+   "answer": 3,
+   "explanation": "Present continuous: subject + am/is/are + verb-ing. Arun is one person, so use IS.",
+   "example": "Meena is printing the cover page."
+  },
+  {
+   "id": "ch04-e09",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "modals",
+   "prompt": "Which request is grammatically correct?",
+   "options": [
+    "Could you give me one more day, sir?",
+    "Could you gave me one more day, sir?",
+    "Could you giving me one more day, sir?",
+    "Could you to give me one more day, sir?"
+   ],
+   "answer": 0,
+   "explanation": "After COULD, use the base verb (give).",
+   "example": "Could you check my draft, ma'am?"
+  },
+  {
+   "id": "ch04-e10",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "present-perfect",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Is your project ready?",
+    "Student: ___"
+   ],
+   "options": [
+    "Not yet, ma'am. I has done 70 per cent of it.",
+    "Not yet, ma'am. I done 70 per cent of it.",
+    "Not yet, ma'am. I have did 70 per cent of it.",
+    "Not yet, ma'am. I have done 70 per cent of it."
+   ],
+   "answer": 3,
+   "explanation": "Use HAVE + past participle. DO – did – done, so say 'I have done'.",
+   "example": "I have done the first two questions."
+  },
+  {
+   "id": "ch04-e11",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "modals",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Can you submit the record by tomorrow?",
+    "Student: ___"
+   ],
+   "options": [
+    "Yes, sir. I can bringing it tomorrow morning.",
+    "Yes, sir. I can brings it tomorrow morning.",
+    "Yes, sir. I can brought it tomorrow morning.",
+    "Yes, sir. I can bring it tomorrow morning."
+   ],
+   "answer": 3,
+   "explanation": "After CAN, use the base verb (bring).",
+   "example": "I can send the file tonight."
+  },
+  {
+   "id": "ch04-e12",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "appropriate_response",
+   "topic": "polite",
+   "prompt": "You need more time for your assignment. What do you say to the teacher?",
+   "options": [
+    "Excuse me, ma'am. May I have two more days for the assignment, please?",
+    "Ma'am, give me two more days.",
+    "Excuse me, ma'am. May I has two more days for the assignment, please?",
+    "Excuse me, ma'am. May I having two more days for the assignment, please?"
+   ],
+   "answer": 0,
+   "explanation": "Use MAY I + base verb and PLEASE for a polite request. 'Give me two more days' sounds like an order.",
+   "example": "May I have an extension, please?"
+  },
+  {
+   "id": "ch04-e13",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "present-perfect",
+   "prompt": "Arrange the words: have / I / the / finished / slides",
+   "options": [
+    "Have I the slides finished.",
+    "I finished have the slides.",
+    "I have finished the slides.",
+    "I the slides have finished."
+   ],
+   "answer": 2,
+   "explanation": "Present perfect order: Subject + have/has + past participle + object.",
+   "example": "She has printed the report."
+  },
+  {
+   "id": "ch04-e14",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "present-continuous",
+   "prompt": "Arrange the words: is / Priya / the / references / checking",
+   "options": [
+    "Priya is checking the references.",
+    "Is Priya the references checking.",
+    "Priya the references is checking.",
+    "Priya checking is the references."
+   ],
+   "answer": 0,
+   "explanation": "Present continuous order: Subject + am/is/are + verb-ing + object.",
+   "example": "Rahul is drawing the graphs."
+  },
+  {
+   "id": "ch04-e15",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "simple-past",
+   "prompt": "Last week, I ___ ill for three days.",
+   "options": [
+    "have been",
+    "was",
+    "am",
+    "will be"
+   ],
+   "answer": 1,
+   "explanation": "'Last week' is a finished past time. Use the simple past (was).",
+   "example": "Yesterday, I was at the hospital."
+  },
+  {
+   "id": "ch04-e16",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "present-perfect",
+   "prompt": "I ___ already started the second part.",
+   "options": [
+    "was",
+    "have",
+    "had",
+    "am"
+   ],
+   "answer": 1,
+   "explanation": "ALREADY often goes with the present perfect: have/has + past participle.",
+   "example": "We have already booked the lab."
+  },
+  {
+   "id": "ch04-e17",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "have-has",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "My partner",
+    "have",
+    "not sent",
+    "her part yet."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "My partner has not sent her part yet.",
+   "explanation": "'My partner' is one person, so use HAS: 'My partner has not sent her part yet.'",
+   "example": "He has not replied yet."
+  },
+  {
+   "id": "ch04-e18",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "present-perfect",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "We",
+    "have",
+    "write",
+    "five pages so far."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "We have written five pages so far.",
+   "explanation": "After HAVE, use the past participle: 'We have written five pages so far.'",
+   "example": "I have read two chapters so far."
+  },
+  {
+   "id": "ch04-e19",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "present-continuous",
+   "prompt": "My teammates ___ the data this week.",
+   "options": [
+    "is analysing",
+    "are analysing",
+    "analyses",
+    "analysing"
+   ],
+   "answer": 1,
+   "explanation": "'This week' shows a temporary action in progress. 'My teammates' is plural, so use ARE + verb-ing.",
+   "example": "We are collecting samples this week."
+  },
+  {
+   "id": "ch04-e20",
+   "chapter": "ch04",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "modals",
+   "prompt": "I ___ finish it by Friday if I get the data.",
+   "options": [
+    "can",
+    "does",
+    "cans",
+    "am"
+   ],
+   "answer": 0,
+   "explanation": "CAN shows ability. It never takes -s, and the main verb is the base form.",
+   "example": "We can meet after the class."
+  },
+  {
+   "id": "ch04-m01",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "although",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Although I worked hard, I could not finish the project.",
+    "Although I worked hard, but I could not finish the project.",
+    "Although I worked hard, so I could not finish the project.",
+    "Although of my hard work, I could not finish the project."
+   ],
+   "answer": 0,
+   "explanation": "Use ALTHOUGH or BUT, not both in one sentence. ALTHOUGH goes before a full clause.",
+   "example": "Although it rained, we went to college."
+  },
+  {
+   "id": "ch04-m02",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "present-perfect",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I haven't received the data from the company since two days.",
+    "I haven't receive the data from the company yet.",
+    "I didn't received the data from the company yet.",
+    "I haven't received the data from the company yet."
+   ],
+   "answer": 3,
+   "explanation": "Use HAVEN'T + past participle with YET. Use FOR with a period (for two days), not SINCE.",
+   "example": "We haven't got the results yet."
+  },
+  {
+   "id": "ch04-m03",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "modals",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I should have start the project earlier.",
+    "I should had started the project earlier.",
+    "I should has started the project earlier.",
+    "I should have started the project earlier."
+   ],
+   "answer": 3,
+   "explanation": "To talk about a past mistake, use SHOULD HAVE + past participle.",
+   "example": "We should have checked the deadline."
+  },
+  {
+   "id": "ch04-m04",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "Sir, I ___ on this assignment since Monday.",
+   "options": [
+    "have been working",
+    "am working",
+    "was work",
+    "work"
+   ],
+   "answer": 0,
+   "explanation": "SINCE + a starting point shows an action that started in the past and continues now. Use HAVE BEEN + verb-ing.",
+   "example": "She has been studying since 6 a.m."
+  },
+  {
+   "id": "ch04-m05",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "although",
+   "prompt": "___ I started early, I couldn't complete the survey.",
+   "options": [
+    "Although",
+    "Because",
+    "But",
+    "So"
+   ],
+   "answer": 0,
+   "explanation": "ALTHOUGH shows a surprising contrast: I started early, and still I could not finish.",
+   "example": "Although the test was easy, I made mistakes."
+  },
+  {
+   "id": "ch04-m06",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "have-has",
+   "prompt": "By the deadline, we ___ collected only half of the responses.",
+   "options": [
+    "having",
+    "had",
+    "has",
+    "have"
+   ],
+   "answer": 1,
+   "explanation": "'By the deadline' (in the past) needs the past perfect: HAD + past participle.",
+   "example": "By evening, I had finished the slides."
+  },
+  {
+   "id": "ch04-m07",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "modals",
+   "prompt": "You ___ submit the project by 5 p.m. That is the final deadline.",
+   "options": [
+    "must",
+    "might",
+    "could",
+    "may"
+   ],
+   "answer": 0,
+   "explanation": "MUST shows a strong rule or obligation. A final deadline is a rule.",
+   "example": "Students must wear their ID cards."
+  },
+  {
+   "id": "ch04-m08",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "present-continuous",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Why is your group's report late?",
+    "Student: ___"
+   ],
+   "options": [
+    "We is waiting for the results from the lab, sir.",
+    "We are wait for the results from the lab, sir.",
+    "We waiting for the results from the lab, sir.",
+    "We are waiting for the results from the lab, sir."
+   ],
+   "answer": 3,
+   "explanation": "An action in progress now uses ARE + verb-ing with WE.",
+   "example": "We are waiting for the bus."
+  },
+  {
+   "id": "ch04-m09",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "because-since",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: What happened to the group project?",
+    "Student: ___"
+   ],
+   "options": [
+    "Since two members were absent, we couldn't finish the model.",
+    "Since two members were absent, so we couldn't finish the model.",
+    "Since of two members absent, we couldn't finish the model.",
+    "Since two members was absent, we couldn't finish the model."
+   ],
+   "answer": 0,
+   "explanation": "SINCE gives the reason. Do not add SO. 'Two members' is plural, so use WERE.",
+   "example": "Since the lab was closed, we couldn't test it."
+  },
+  {
+   "id": "ch04-m10",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "polite",
+   "prompt": "Your group member has not done his part. What do you say to the teacher?",
+   "options": [
+    "Ma'am, one member didn't sent his part yet. Could we have one more day?",
+    "Ma'am, one member hasn't sent his part yet. Could we have one more day?",
+    "Ma'am, that boy is useless. He did nothing.",
+    "Ma'am, one member hasn't send his part yet. Could we have one more day?"
+   ],
+   "answer": 1,
+   "explanation": "Explain the fact politely with HASN'T + past participle (sent). Do not insult a classmate.",
+   "example": "Sir, our data hasn't arrived yet. Could we present on Monday?"
+  },
+  {
+   "id": "ch04-m11",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "present-perfect",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: How much of the work have you done?",
+    "Student: ___"
+   ],
+   "options": [
+    "I've finished the analysis, but I haven't written the conclusion yet.",
+    "I've finish the analysis, but I haven't written the conclusion yet.",
+    "I finished the analysis, but I haven't wrote the conclusion yet.",
+    "I've finished the analysis, but I didn't wrote the conclusion yet."
+   ],
+   "answer": 0,
+   "explanation": "Use HAVE + past participle: finished, written. WRITE – wrote – written.",
+   "example": "I've read the article, but I haven't taken notes yet."
+  },
+  {
+   "id": "ch04-m12",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "modals",
+   "prompt": "Arrange the words: submit / I / could / tomorrow / it",
+   "options": [
+    "Could submit I it tomorrow?",
+    "I could it submit tomorrow?",
+    "Could I it submit tomorrow?",
+    "Could I submit it tomorrow?"
+   ],
+   "answer": 3,
+   "explanation": "Permission question: Could + I + base verb + object + time.",
+   "example": "Could I leave early today?"
+  },
+  {
+   "id": "ch04-m13",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "although",
+   "prompt": "Arrange the words: although / tired / I / was / I / finished / it",
+   "options": [
+    "Although I was tired, I finished it.",
+    "Although I tired was, I finished it.",
+    "Although tired I was, I finished it.",
+    "I although was tired, I finished it."
+   ],
+   "answer": 0,
+   "explanation": "ALTHOUGH + subject + verb, then the main clause.",
+   "example": "Although she was ill, she attended the exam."
+  },
+  {
+   "id": "ch04-m14",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "present-perfect",
+   "prompt": "We ___ the questionnaire to 40 students so far.",
+   "options": [
+    "are send",
+    "have sent",
+    "sent",
+    "send"
+   ],
+   "answer": 1,
+   "explanation": "'So far' means 'from the start until now'. Use the present perfect.",
+   "example": "I have met three experts so far."
+  },
+  {
+   "id": "ch04-m15",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "present-continuous",
+   "prompt": "At the moment, the printer in the library ___ working.",
+   "options": [
+    "isn't",
+    "aren't",
+    "didn't",
+    "doesn't"
+   ],
+   "answer": 0,
+   "explanation": "'At the moment' shows now. Use IS NOT (isn't) + verb-ing with one thing.",
+   "example": "The lift isn't working at the moment."
+  },
+  {
+   "id": "ch04-m16",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "because-since",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Because of",
+    "the internet was slow,",
+    "I could not",
+    "upload the file."
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "full": "Because the internet was slow, I could not upload the file.",
+   "explanation": "BECAUSE OF goes before a noun. Before a full clause, use BECAUSE: 'Because the internet was slow, I could not upload the file.'",
+   "example": "Because of the rain, the event was cancelled."
+  },
+  {
+   "id": "ch04-m17",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "modals",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "You",
+    "must to",
+    "send",
+    "the final copy today."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "You must send the final copy today.",
+   "explanation": "After MUST, use the base verb without TO: 'You must send the final copy today.'",
+   "example": "You must sign the form."
+  },
+  {
+   "id": "ch04-m18",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "present-perfect",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "I",
+    "have finished",
+    "the draft",
+    "two days ago."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "I finished the draft two days ago.",
+   "explanation": "Do not use the present perfect with 'ago'. Use the simple past: 'I finished the draft two days ago.'",
+   "example": "I submitted the form three days ago."
+  },
+  {
+   "id": "ch04-m19",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "Ma'am, I ___ the topic, but I haven't started writing.",
+   "options": [
+    "have researched",
+    "have research",
+    "has researched",
+    "researched have"
+   ],
+   "answer": 0,
+   "explanation": "Present perfect with I: HAVE + past participle (researched).",
+   "example": "We have planned the experiment."
+  },
+  {
+   "id": "ch04-m20",
+   "chapter": "ch04",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "present-continuous",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I am still wait for my partner's slides.",
+    "I still waiting for my partner's slides.",
+    "I am still waited for my partner's slides.",
+    "I am still waiting for my partner's slides."
+   ],
+   "answer": 3,
+   "explanation": "Present continuous: AM + verb-ing. STILL goes after AM.",
+   "example": "We are still looking for a sponsor."
+  },
+  {
+   "id": "ch04-h01",
+   "chapter": "ch04",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "although",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Even though the deadline extended, three students haven't submitted their work.",
+    "Even though the deadline was extended, three students haven't submitted their work.",
+    "Even the deadline was extended, three students haven't submitted their work.",
+    "Even though the deadline was extended, but three students haven't submitted their work."
+   ],
+   "answer": 1,
+   "explanation": "EVEN THOUGH works like ALTHOUGH, so do not add BUT. A deadline is extended by someone, so use the passive: was extended.",
+   "example": "Even though the test was postponed, I didn't revise."
+  },
+  {
+   "id": "ch04-h02",
+   "chapter": "ch04",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "have-has",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I finished had the report before the system crashed.",
+    "I had finish the report before the system crashed.",
+    "I have finished the report before the system crashed.",
+    "I had finished the report before the system crashed."
+   ],
+   "answer": 3,
+   "explanation": "The report was finished before another past action (the crash). Use the past perfect: HAD + past participle.",
+   "example": "We had left before the rain started."
+  },
+  {
+   "id": "ch04-h03",
+   "chapter": "ch04",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "modals",
+   "prompt": "If I had known about the change, I ___ the new format.",
+   "options": [
+    "would have used",
+    "will use",
+    "used",
+    "will have used"
+   ],
+   "answer": 0,
+   "explanation": "For an imagined past (it did not happen), use IF + had + past participle, then WOULD HAVE + past participle.",
+   "example": "If I had seen the notice, I would have come."
+  },
+  {
+   "id": "ch04-h04",
+   "chapter": "ch04",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "This is the second time I ___ for an extension this semester.",
+   "options": [
+    "ask",
+    "have asked",
+    "am asking",
+    "asked"
+   ],
+   "answer": 1,
+   "explanation": "After 'This is the first/second time…', use the present perfect.",
+   "example": "This is the first time I have visited this lab."
+  },
+  {
+   "id": "ch04-h05",
+   "chapter": "ch04",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "although",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Despite",
+    "we started early,",
+    "the project",
+    "is still incomplete."
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "full": "Although we started early, the project is still incomplete.",
+   "explanation": "DESPITE goes before a noun or verb-ing (despite starting early). Before a full clause, use ALTHOUGH: 'Although we started early, the project is still incomplete.'",
+   "example": "Despite the delay, we finished on time."
+  },
+  {
+   "id": "ch04-h06",
+   "chapter": "ch04",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "have-has",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Neither of my teammates",
+    "have",
+    "replied to",
+    "my messages."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "Neither of my teammates has replied to my messages.",
+   "explanation": "'Neither of' takes a singular verb in formal English: 'Neither of my teammates has replied to my messages.'",
+   "example": "Neither of the printers has ink."
+  },
+  {
+   "id": "ch04-h07",
+   "chapter": "ch04",
+   "difficulty": "hard",
+   "type": "complete_conversation",
+   "topic": "present-perfect",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Why is your dissertation behind schedule?",
+    "Student: ___"
+   ],
+   "options": [
+    "We've been collecting data for three weeks, but the response rate has been low.",
+    "We are collecting data since three weeks, but the response rate has been low.",
+    "We've been collect data for three weeks, but the response rate has been low.",
+    "We've been collecting data for three weeks, but the response rate have been low."
+   ],
+   "answer": 0,
+   "explanation": "For an action that started in the past and continues now, use HAVE BEEN + verb-ing with FOR + a period. 'The response rate' is singular, so use HAS.",
+   "example": "I've been preparing for two months."
+  },
+  {
+   "id": "ch04-h08",
+   "chapter": "ch04",
+   "difficulty": "hard",
+   "type": "appropriate_response",
+   "topic": "polite",
+   "prompt": "Choose the most professional email line to ask for an extension.",
+   "options": [
+    "Extend my deadline to Friday because I am sick.",
+    "I would be grateful if you could extend my deadline to Friday, as I am unwell since this week.",
+    "I would be grateful if you could extend my deadline to Friday, as I have been unwell this week.",
+    "I would be grateful if you can extending my deadline to Friday, as I have been unwell this week."
+   ],
+   "answer": 2,
+   "explanation": "'I would be grateful if you could + base verb' is a polite formal request. 'Have been unwell this week' is the correct present perfect.",
+   "example": "I would be grateful if you could check my draft."
+  },
+  {
+   "id": "ch04-h09",
+   "chapter": "ch04",
+   "difficulty": "hard",
+   "type": "arrange_words",
+   "topic": "modals",
+   "prompt": "Arrange the words: have / should / we / the / checked / guidelines",
+   "options": [
+    "We should have checked the guidelines.",
+    "We should checked have the guidelines.",
+    "We have should checked the guidelines.",
+    "We should the guidelines have checked."
+   ],
+   "answer": 0,
+   "explanation": "To talk about a past mistake: Subject + should + have + past participle.",
+   "example": "I should have read the instructions."
+  },
+  {
+   "id": "ch04-h10",
+   "chapter": "ch04",
+   "difficulty": "hard",
+   "type": "choose_tense",
+   "topic": "have-has",
+   "prompt": "When the HOD asked for the report, we ___ only the first draft.",
+   "options": [
+    "have prepared",
+    "are preparing",
+    "had prepared",
+    "prepare"
+   ],
+   "answer": 2,
+   "explanation": "The HOD asked in the past. The draft was ready before that, so use the past perfect.",
+   "example": "When I reached the station, the train had left."
+  }
+ ]
+}

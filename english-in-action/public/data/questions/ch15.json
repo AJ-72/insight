@@ -1,0 +1,898 @@
+{
+ "chapter": "ch15",
+ "title": "The Ultimate English Conversation Challenge",
+ "questions": [
+  {
+   "id": "ch15-e01",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "sva",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "My friends and I am planning a trip to Munnar.",
+    "My friends and I is planning a trip to Munnar.",
+    "My friends and me are planning a trip to Munnar.",
+    "My friends and I are planning a trip to Munnar."
+   ],
+   "answer": 3,
+   "explanation": "'My friends and I' = we → ARE. Use I (not me) in the subject.",
+   "example": "My sister and I are cooking dinner."
+  },
+  {
+   "id": "ch15-e02",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "did",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "She didn't reply to my message.",
+    "She didn't replied to my message.",
+    "She not replied to my message.",
+    "She don't replied to my message."
+   ],
+   "answer": 0,
+   "explanation": "For a past negative, use DIDN'T + base verb (reply), not the past form.",
+   "example": "He didn't answer the phone."
+  },
+  {
+   "id": "ch15-e03",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "have-has",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Everyone has received the circular.",
+    "Everyone have received the circular.",
+    "Everyone have receive the circular.",
+    "Everyone has receive the circular."
+   ],
+   "answer": 0,
+   "explanation": "EVERYONE is singular → HAS + past participle.",
+   "example": "Everybody has signed the register."
+  },
+  {
+   "id": "ch15-e04",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "___ did you put my calculator?",
+   "options": [
+    "Where",
+    "Which of",
+    "Who",
+    "Whose"
+   ],
+   "answer": 0,
+   "explanation": "WHERE asks about a place.",
+   "example": "Where did you park the bike?"
+  },
+  {
+   "id": "ch15-e05",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "I ___ never been late for an exam.",
+   "options": [
+    "did",
+    "am",
+    "has",
+    "have"
+   ],
+   "answer": 3,
+   "explanation": "Present perfect with I: HAVE + never + past participle.",
+   "example": "We have never missed a match."
+  },
+  {
+   "id": "ch15-e06",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "future-will",
+   "prompt": "Wait here. I ___ be back in five minutes.",
+   "options": [
+    "am",
+    "did",
+    "was",
+    "will"
+   ],
+   "answer": 3,
+   "explanation": "A promise about the near future: WILL + base verb.",
+   "example": "I'll be ready soon."
+  },
+  {
+   "id": "ch15-e07",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "be-past",
+   "prompt": "There ___ no buses yesterday because of the strike.",
+   "options": [
+    "is",
+    "were",
+    "was",
+    "are"
+   ],
+   "answer": 1,
+   "explanation": "'Buses' is plural and 'yesterday' is past → THERE WERE.",
+   "example": "There were no classes on Monday."
+  },
+  {
+   "id": "ch15-e08",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "articles",
+   "prompt": "Could you lend me ___ pen?",
+   "options": [
+    "a",
+    "some a",
+    "an",
+    "the any"
+   ],
+   "answer": 0,
+   "explanation": "Use A before a consonant sound for one thing that is not specific.",
+   "example": "Can I have a glass of water?"
+  },
+  {
+   "id": "ch15-e09",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "prepositions",
+   "prompt": "We will meet ___ the main gate at 5.",
+   "options": [
+    "on",
+    "in",
+    "at",
+    "into"
+   ],
+   "answer": 2,
+   "explanation": "Use AT for a specific meeting point.",
+   "example": "I'll wait for you at the bus stop."
+  },
+  {
+   "id": "ch15-e10",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "modals-advice",
+   "prompt": "You look sick. You ___ see a doctor.",
+   "options": [
+    "are",
+    "should",
+    "shall",
+    "would"
+   ],
+   "answer": 1,
+   "explanation": "SHOULD + base verb gives advice.",
+   "example": "You should rest today."
+  },
+  {
+   "id": "ch15-e11",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "present-continuous",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Where are you? The bus is leaving!",
+    "You: ___"
+   ],
+   "options": [
+    "I'm on my way. I'm reach the gate now.",
+    "I'm on my way. I reaching the gate now.",
+    "I on my way. I'm reaching the gate now.",
+    "I'm on my way. I'm reaching the gate now."
+   ],
+   "answer": 3,
+   "explanation": "ON MY WAY needs I'M. An action now: I'M + verb-ing.",
+   "example": "I'm on my way. I'm crossing the bridge now."
+  },
+  {
+   "id": "ch15-e12",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "simple-past",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Did you see the new exam schedule?",
+    "You: ___"
+   ],
+   "options": [
+    "Yes, I have saw it on the notice board this morning.",
+    "Yes, I saw it on the notice board this morning.",
+    "Yes, I seen it on the notice board this morning.",
+    "Yes, I see it on the notice board this morning yesterday."
+   ],
+   "answer": 1,
+   "explanation": "SEE – saw – seen. A finished time (this morning, now over) → simple past: saw.",
+   "example": "I saw the email at noon."
+  },
+  {
+   "id": "ch15-e13",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "appropriate_response",
+   "topic": "polite",
+   "prompt": "You bumped into someone in the corridor. Choose the best thing to say.",
+   "options": [
+    "Oh, I'm so sorry! Are you all right?",
+    "Move! Can't you see?",
+    "Oh, I'm so sorry! You are all right?",
+    "Oh, I'm so sorry! Are you alright no?"
+   ],
+   "answer": 0,
+   "explanation": "Apologise and ask a correct question: Are you all right?",
+   "example": "Sorry! Did I hurt you?"
+  },
+  {
+   "id": "ch15-e14",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "appropriate_response",
+   "topic": "polite",
+   "prompt": "A friend thanks you for helping. Choose the best reply.",
+   "context": [
+    "Friend: Thanks a lot for explaining the sums to me.",
+    "You: ___"
+   ],
+   "options": [
+    "Of course you should thank me.",
+    "No problem. I'm happy to help.",
+    "No problem. I'm happy for help.",
+    "No problem. I'm happy helping to."
+   ],
+   "answer": 1,
+   "explanation": "HAPPY TO + base verb. Reply warmly to thanks.",
+   "example": "You're welcome. Any time!"
+  },
+  {
+   "id": "ch15-e15",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: you / did / why / the call / miss",
+   "options": [
+    "Did why you miss the call?",
+    "Why you did miss the call?",
+    "Why did miss you the call?",
+    "Why did you miss the call?"
+   ],
+   "answer": 3,
+   "explanation": "WH-word + did + subject + base verb?",
+   "example": "Why did you leave early?"
+  },
+  {
+   "id": "ch15-e16",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "present-perfect",
+   "prompt": "Arrange the words: has / the / rain / stopped / finally",
+   "options": [
+    "The rain finally stopped has.",
+    "Stopped the rain has finally.",
+    "The has rain finally stopped.",
+    "The rain has finally stopped."
+   ],
+   "answer": 3,
+   "explanation": "Subject + has + adverb + past participle.",
+   "example": "The bus has finally arrived."
+  },
+  {
+   "id": "ch15-e17",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "past-continuous",
+   "prompt": "I ___ dinner when my friend called.",
+   "options": [
+    "was having",
+    "am having",
+    "have",
+    "will have"
+   ],
+   "answer": 0,
+   "explanation": "A longer past action interrupted by a short one → WAS + verb-ing.",
+   "example": "She was sleeping when I knocked."
+  },
+  {
+   "id": "ch15-e18",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "simple-present",
+   "prompt": "My cousin ___ in an IT company in Kochi.",
+   "options": [
+    "work",
+    "works",
+    "working",
+    "is work"
+   ],
+   "answer": 1,
+   "explanation": "A permanent fact about one person → simple present with -S.",
+   "example": "Her father works in a hospital."
+  },
+  {
+   "id": "ch15-e19",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "negatives",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "I",
+    "don't",
+    "knows",
+    "his phone number."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "I don't know his phone number.",
+   "explanation": "After DON'T, use the base verb: 'I don't know his phone number.'",
+   "example": "I don't remember her name."
+  },
+  {
+   "id": "ch15-e20",
+   "chapter": "ch15",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "pronouns",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Me",
+    "and Rahul",
+    "are going",
+    "to the library."
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "full": "Rahul and I are going to the library.",
+   "explanation": "Use I in the subject, and put the other person first: 'Rahul and I are going to the library.'",
+   "example": "Priya and I are classmates."
+  },
+  {
+   "id": "ch15-m01",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "present-perfect",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I was waiting for you since 4 o'clock.",
+    "I have been waiting for you since 4 o'clock.",
+    "I am waiting for you since 4 o'clock.",
+    "I have waited for you since 4 o'clock ago."
+   ],
+   "answer": 1,
+   "explanation": "SINCE + a start time, continuing now → HAVE BEEN + verb-ing.",
+   "example": "We have been sitting here since noon."
+  },
+  {
+   "id": "ch15-m02",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "although",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Although the bus late, we reached the venue on time.",
+    "Although the bus was late, but we reached the venue on time.",
+    "Although the bus was late, we reached the venue on time.",
+    "Despite the bus was late, we reached the venue on time."
+   ],
+   "answer": 2,
+   "explanation": "ALTHOUGH + full clause, without BUT. DESPITE needs a noun (despite the delay).",
+   "example": "Although it was cold, we went swimming."
+  },
+  {
+   "id": "ch15-m03",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Can you tell me what time the canteen closes?",
+    "Can you tell me what time does the canteen close?",
+    "Can you tell me what time is the canteen closes?",
+    "Can you tell me what time the canteen close?"
+   ],
+   "answer": 0,
+   "explanation": "Indirect question: statement order + correct verb (the canteen closes).",
+   "example": "Do you know what time it opens?"
+  },
+  {
+   "id": "ch15-m04",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "past-perfect",
+   "prompt": "By the time the ambulance arrived, the students ___ the injured man to a shady place.",
+   "options": [
+    "move",
+    "have moved",
+    "were move",
+    "had moved"
+   ],
+   "answer": 3,
+   "explanation": "The earlier of two past actions → HAD + past participle.",
+   "example": "By the time we came, they had cleaned the room."
+  },
+  {
+   "id": "ch15-m05",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "future-will",
+   "prompt": "If you ___ early, we can catch the 7 o'clock show.",
+   "options": [
+    "come",
+    "would come",
+    "came",
+    "will come"
+   ],
+   "answer": 0,
+   "explanation": "First conditional: IF + simple present, then a modal/will.",
+   "example": "If it rains, we will stay inside."
+  },
+  {
+   "id": "ch15-m06",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "modals-advice",
+   "prompt": "You ___ bring your laptop tomorrow; the lab computers are working again.",
+   "options": [
+    "have to",
+    "must",
+    "don't have to",
+    "mustn't"
+   ],
+   "answer": 2,
+   "explanation": "DON'T HAVE TO = it is not necessary. MUSTN'T = it is not allowed.",
+   "example": "You don't have to pay; it's free."
+  },
+  {
+   "id": "ch15-m07",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "adjectives",
+   "prompt": "This year's fest was much ___ than last year's.",
+   "options": [
+    "bigger",
+    "biggest",
+    "more big",
+    "big"
+   ],
+   "answer": 0,
+   "explanation": "Short adjective comparative: big → bigger (double the G). MUCH strengthens the comparison.",
+   "example": "The new hall is much larger than the old one."
+  },
+  {
+   "id": "ch15-m08",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "prepositions",
+   "prompt": "She is very good ___ explaining difficult topics.",
+   "options": [
+    "at",
+    "in",
+    "on",
+    "for"
+   ],
+   "answer": 0,
+   "explanation": "GOOD AT + noun or verb-ing.",
+   "example": "He is good at solving puzzles."
+  },
+  {
+   "id": "ch15-m09",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "present-perfect",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Shall we get some lunch?",
+    "You: ___"
+   ],
+   "options": [
+    "I've already ate, thanks. I had lunch at 1.",
+    "I've already eaten, thanks. I had lunch at 1.",
+    "I already have eaten, thanks. I have had lunch at 1.",
+    "I've already eaten, thanks. I have lunch at 1 yesterday."
+   ],
+   "answer": 1,
+   "explanation": "Present perfect with ALREADY (I've eaten). Specific time (at 1) → simple past (had).",
+   "example": "I've already finished. I finished at 3."
+  },
+  {
+   "id": "ch15-m10",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "going-to",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Senior: What are your plans for the summer vacation?",
+    "You: ___"
+   ],
+   "options": [
+    "I'm going apply for an internship at a bank.",
+    "I going to apply for an internship at a bank.",
+    "I'm going to apply for an internship at a bank.",
+    "I'm going to applying for an internship at a bank."
+   ],
+   "answer": 2,
+   "explanation": "A plan: I'M GOING TO + base verb.",
+   "example": "I'm going to learn coding."
+  },
+  {
+   "id": "ch15-m11",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "past-continuous",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Why weren't you at practice yesterday?",
+    "You: ___"
+   ],
+   "options": [
+    "I was helping my father at the shop, so I couldn't come.",
+    "I was help my father at the shop, so I couldn't come.",
+    "I was helping my father at the shop, so I couldn't came.",
+    "I helping my father at the shop, so I couldn't came."
+   ],
+   "answer": 0,
+   "explanation": "Past action in progress: WAS + verb-ing. After COULDN'T, use the base verb.",
+   "example": "I was studying, so I couldn't answer."
+  },
+  {
+   "id": "ch15-m12",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "polite",
+   "prompt": "A teacher asks you to join a committee, but you are very busy. Choose the best reply.",
+   "options": [
+    "Thank you for asking, ma'am. I'd like to help, but I have exams next week. Could I joined after that?",
+    "Thank you for asking, ma'am. I'd like to help, but I have exams next week. Could I join after that?",
+    "Thank you for asking, ma'am. I'd like help, but I have exams next week. Could I join after that?",
+    "I am too busy. Ask someone else."
+   ],
+   "answer": 1,
+   "explanation": "Decline politely: thank, explain, offer another time. I'D LIKE TO + base verb; COULD I + base verb.",
+   "example": "I'd love to come, but I'm busy on Friday."
+  },
+  {
+   "id": "ch15-m13",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "questions",
+   "prompt": "You missed the announcement. Choose the best question for your classmate.",
+   "options": [
+    "What does the HOD say about the industrial visit yesterday?",
+    "What did the HOD said about the industrial visit?",
+    "What the HOD said about the industrial visit?",
+    "What did the HOD say about the industrial visit?"
+   ],
+   "answer": 3,
+   "explanation": "Past WH-question: What + did + subject + base verb?",
+   "example": "What did the coach say?"
+  },
+  {
+   "id": "ch15-m14",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "although",
+   "prompt": "Arrange the words: although / she / was / tired / she / kept studying",
+   "options": [
+    "Although was she tired she kept studying.",
+    "Although she tired was she kept studying.",
+    "She although was tired she kept studying.",
+    "Although she was tired, she kept studying."
+   ],
+   "answer": 3,
+   "explanation": "ALTHOUGH + subject + verb, then the main clause.",
+   "example": "Although he was hungry he waited."
+  },
+  {
+   "id": "ch15-m15",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "future-perfect",
+   "prompt": "Arrange the words: will / have / by / the movie / ended / ten",
+   "options": [
+    "By ten the movie will have ended.",
+    "By ten the movie will ended have.",
+    "By ten the movie ended will have.",
+    "By ten the movie have will ended."
+   ],
+   "answer": 0,
+   "explanation": "Future perfect: Subject + will + have + past participle.",
+   "example": "By eight the shop will have closed."
+  },
+  {
+   "id": "ch15-m16",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "present-perfect",
+   "prompt": "We ___ three tests this week, and there is one more tomorrow.",
+   "options": [
+    "had",
+    "have had",
+    "have",
+    "are having had"
+   ],
+   "answer": 1,
+   "explanation": "'This week' (not finished) with a count → present perfect: have had.",
+   "example": "I have drunk three cups of tea today."
+  },
+  {
+   "id": "ch15-m17",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "future-continuous",
+   "prompt": "Call me after 9. I ___ dinner before that.",
+   "options": [
+    "have had",
+    "had",
+    "will be having",
+    "was having"
+   ],
+   "answer": 2,
+   "explanation": "An action in progress during a future period → WILL BE + verb-ing.",
+   "example": "At six, I'll be travelling."
+  },
+  {
+   "id": "ch15-m18",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "although",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Even though",
+    "I set an alarm,",
+    "but",
+    "I woke up late."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Even though I set an alarm, I woke up late.",
+   "explanation": "Do not use EVEN THOUGH and BUT together: 'Even though I set an alarm, I woke up late.'",
+   "example": "Even though it rained, we played."
+  },
+  {
+   "id": "ch15-m19",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "simple-past",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "When I",
+    "was a child,",
+    "I use to",
+    "play in the rain."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "When I was a child, I used to play in the rain.",
+   "explanation": "The past habit form is USED TO + base verb: 'When I was a child, I used to play in the rain.'",
+   "example": "I used to walk to school."
+  },
+  {
+   "id": "ch15-m20",
+   "chapter": "ch15",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "articles",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "She",
+    "is",
+    "an university",
+    "topper."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "She is a university topper.",
+   "explanation": "'University' starts with a 'yoo' sound → A: 'She is a university topper.'",
+   "example": "He is a European student."
+  },
+  {
+   "id": "ch15-h01",
+   "chapter": "ch15",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "past-perfect-continuous",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "She had been preparing for months, so the interview went well.",
+    "She had been prepare for months, so the interview went well.",
+    "She was preparing since months, so the interview went well.",
+    "She has been preparing for months, so the interview went well yesterday."
+   ],
+   "answer": 0,
+   "explanation": "A long activity before a past event → HAD BEEN + verb-ing. Use FOR (not SINCE) with 'months'.",
+   "example": "He had been practising for weeks before the match."
+  },
+  {
+   "id": "ch15-h02",
+   "chapter": "ch15",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "modals",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "If I had left earlier, I wouldn't have missed the train.",
+    "If I left earlier, I wouldn't have miss the train.",
+    "If I had left earlier, I wouldn't miss the train yesterday.",
+    "If I would have left earlier, I wouldn't have missed the train."
+   ],
+   "answer": 0,
+   "explanation": "Past unreal condition: IF + had + past participle, WOULD (NOT) HAVE + past participle.",
+   "example": "If she had studied, she would have passed."
+  },
+  {
+   "id": "ch15-h03",
+   "chapter": "ch15",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "Hardly ___ I entered the hall when the lights went off.",
+   "options": [
+    "have",
+    "had",
+    "did",
+    "was"
+   ],
+   "answer": 1,
+   "explanation": "HARDLY … WHEN with inversion uses the past perfect: Hardly had I entered…",
+   "example": "Hardly had we started when it rained."
+  },
+  {
+   "id": "ch15-h04",
+   "chapter": "ch15",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "future-perfect-continuous",
+   "prompt": "By the end of this year, my father ___ in the army for twenty-five years.",
+   "options": [
+    "had served",
+    "will serve",
+    "will have been serving",
+    "has been serving"
+   ],
+   "answer": 2,
+   "explanation": "Length of an activity up to a future point → WILL HAVE BEEN + verb-ing.",
+   "example": "By May, I will have been living here for two years."
+  },
+  {
+   "id": "ch15-h05",
+   "chapter": "ch15",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "sva",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "The team captain,",
+    "along with the players,",
+    "have",
+    "met the principal."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "The team captain, along with the players, has met the principal.",
+   "explanation": "'Along with' does not change the subject (the team captain, singular): '…has met the principal.'",
+   "example": "The teacher, with her students, has left."
+  },
+  {
+   "id": "ch15-h06",
+   "chapter": "ch15",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "word-order",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Not only",
+    "he plays",
+    "the guitar,",
+    "but he also sings."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "Not only does he play the guitar, but he also sings.",
+   "explanation": "When NOT ONLY starts the sentence, invert: 'Not only does he play the guitar, but he also sings.'",
+   "example": "Not only does she dance, but she also paints."
+  },
+  {
+   "id": "ch15-h07",
+   "chapter": "ch15",
+   "difficulty": "hard",
+   "type": "complete_conversation",
+   "topic": "modals",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Didn't you read the group message yesterday?",
+    "You: ___"
+   ],
+   "options": [
+    "I wish I have. I would have known about the change in the venue.",
+    "I wish I did. I would had known about the change in the venue.",
+    "I wish I had. I would have known about the change in the venue.",
+    "I wish I had. I would know about the change in the venue yesterday."
+   ],
+   "answer": 2,
+   "explanation": "A regret about the past: I WISH + had (+ past participle). Imagined past result: WOULD HAVE + past participle.",
+   "example": "I wish I had listened."
+  },
+  {
+   "id": "ch15-h08",
+   "chapter": "ch15",
+   "difficulty": "hard",
+   "type": "appropriate_response",
+   "topic": "polite",
+   "prompt": "You disagree with your team leader's plan in a meeting. Choose the most appropriate reply.",
+   "options": [
+    "Your plan is wrong. We will do the survey first.",
+    "I see your point, but would it be not better if we finished the survey first?",
+    "I see your point, but wouldn't it be better if we finish the survey first yesterday?",
+    "I see your point, but wouldn't it be better if we finished the survey first?"
+   ],
+   "answer": 3,
+   "explanation": "Disagree politely: acknowledge, then suggest with 'Wouldn't it be better if + past simple…?'",
+   "example": "That's a good idea, but wouldn't it be better to wait?"
+  },
+  {
+   "id": "ch15-h09",
+   "chapter": "ch15",
+   "difficulty": "hard",
+   "type": "arrange_words",
+   "topic": "past-perfect",
+   "prompt": "Arrange the words: no sooner / had / arrived / we / than / it / started raining",
+   "options": [
+    "No sooner had we than arrived it started raining.",
+    "No sooner had we arrived than it started raining.",
+    "No sooner we had arrived than it started raining.",
+    "No sooner had arrived we than it started raining."
+   ],
+   "answer": 1,
+   "explanation": "NO SOONER + had + subject + past participle + THAN + past clause.",
+   "example": "No sooner had I sat down than the phone rang."
+  },
+  {
+   "id": "ch15-h10",
+   "chapter": "ch15",
+   "difficulty": "hard",
+   "type": "choose_tense",
+   "topic": "present-perfect-continuous",
+   "prompt": "Your eyes are red. ___ you been staring at the screen all day?",
+   "options": [
+    "Did",
+    "Have",
+    "Were",
+    "Do"
+   ],
+   "answer": 1,
+   "explanation": "A recent long activity with a visible result now → HAVE + subject + been + verb-ing?",
+   "example": "Have you been crying?"
+  }
+ ]
+}

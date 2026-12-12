@@ -6,14 +6,14 @@ It runs on **Cloudflare Pages + Pages Functions + D1** (free plan).
 This folder is separate from the "Insight for Innovation" staff tracker in the same repository.
 It does not use or change any staff tracker file.
 
-## What is in Stage 1
+## What is in the game
 
 | Item | Status |
 |---|---|
 | Game screens: welcome, dashboard, chapters, grammar lesson, difficulty, number of questions, quiz, feedback, results, mistake notebook, practice/revision | Done |
-| Chapters 1–3, 50 questions each (150 total), 7 question types, 20 easy / 20 medium / 10 hard | Done |
-| Chapters 4–15 | Shown as "Coming soon" (Stage 2) |
-| Student sign-in: name + roll number + 4-digit PIN | Done |
+| Chapters 1–15, 50 questions each (750 total), 7 question types, 20 easy / 20 medium / 10 hard, a grammar lesson for each chapter | Done |
+| Student sign-in: name + 4-digit PIN; the system gives roll numbers 1, 2, 3 … in order | Done |
+| Forgotten PIN: admin clicks **Reset PIN** in the report | Done |
 | Results saved for each quiz (date in India time) | Done |
 | Admin report: who played each day, score and accuracy; CSV and JSON export | Done (`/admin.html`) |
 | Learn before playing, speak the sentence, daily streak, diagnostic test | Done |
@@ -51,6 +51,9 @@ Columns of the `results` table: `play_date` is the date in India time (YYYY-MM-D
 3. Type the name `english-in-action`. Click **Create**.
 4. Open the database. Go to the **Console** tab.
 5. Copy all the text of `schema.sql`, paste it into the console, and click **Execute**.
+
+To delete all data and start again from roll number 1 (for example, after tests), paste `reset-database.sql` instead.
+It deletes every student and every result. This cannot be undone.
 
 ### 2. Make the Pages project
 
@@ -94,13 +97,18 @@ The limits reset at 05:30 India time (00:00 UTC). If a limit is reached, the gam
 
 ## How student sign-in works
 
-- A student types name, roll number and a 4-digit PIN.
-- The first time, this makes a new profile with that PIN.
-- Later, the same name + roll number needs the same PIN.
+- A student types their full name and a 4-digit PIN. There is no roll number field.
+- The first time, the system makes a profile and gives the next roll number (1, 2, 3 …). The game shows it to the student.
+- Later, the same name (capital letters do not matter) needs the same PIN.
+- Each name can register only one time. A new student with the same name must add a surname or initial.
 - After 5 wrong PINs, the profile is locked for 15 minutes.
-- If a student forgets the PIN, delete that student in the D1 console:
-  `DELETE FROM students WHERE roll_key = 'ROLLNUMBER';`
-  (Their old results stay, but they no longer show in the report. The student then signs in with a new PIN.)
+
+### Forgotten PIN
+
+1. Open `/admin.html` and enter the admin PIN.
+2. Click the student's name, then click **Reset PIN**.
+3. For the next 24 hours, the student signs in with the same name and a new 4-digit PIN. That PIN is saved.
+4. The roll number and all results stay.
 
 ## How to add or change questions
 

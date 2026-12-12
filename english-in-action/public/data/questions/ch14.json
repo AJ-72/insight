@@ -1,0 +1,890 @@
+{
+ "chapter": "ch14",
+ "title": "Asking Questions and Giving Answers",
+ "questions": [
+  {
+   "id": "ch14-e01",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "___ is your favourite teacher?",
+   "options": [
+    "When",
+    "Where",
+    "What",
+    "Who"
+   ],
+   "answer": 3,
+   "explanation": "Use WHO to ask about a person.",
+   "example": "Who is the class representative?"
+  },
+  {
+   "id": "ch14-e02",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "___ is the auditorium? – It's behind the main block.",
+   "options": [
+    "When",
+    "Where",
+    "Who",
+    "Why"
+   ],
+   "answer": 1,
+   "explanation": "Use WHERE to ask about a place.",
+   "example": "Where is the canteen?"
+  },
+  {
+   "id": "ch14-e03",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "___ is the college day? – It's on 20th January.",
+   "options": [
+    "Who",
+    "Where",
+    "Which",
+    "When"
+   ],
+   "answer": 3,
+   "explanation": "Use WHEN to ask about a time or date.",
+   "example": "When is the next holiday?"
+  },
+  {
+   "id": "ch14-e04",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "___ were you absent yesterday? – Because I was sick.",
+   "options": [
+    "How",
+    "Why",
+    "What",
+    "Where"
+   ],
+   "answer": 1,
+   "explanation": "Use WHY to ask for a reason. The answer often starts with BECAUSE.",
+   "example": "Why is the gate closed?"
+  },
+  {
+   "id": "ch14-e05",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "___ do you come to college? – By bus.",
+   "options": [
+    "What",
+    "Which",
+    "How",
+    "Who"
+   ],
+   "answer": 2,
+   "explanation": "Use HOW to ask about the way or method.",
+   "example": "How do you go home?"
+  },
+  {
+   "id": "ch14-e06",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "___ is the name of the new principal?",
+   "options": [
+    "Which one",
+    "Who",
+    "How",
+    "What"
+   ],
+   "answer": 3,
+   "explanation": "Use WHAT to ask for information about a thing, such as a name.",
+   "example": "What is your roll number?"
+  },
+  {
+   "id": "ch14-e07",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "Where you live?",
+    "Where do you live?",
+    "Where does you live?",
+    "Where you do live?"
+   ],
+   "answer": 1,
+   "explanation": "WH-word + do/does + subject + base verb. With YOU, use DO.",
+   "example": "What do you study?"
+  },
+  {
+   "id": "ch14-e08",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "What is name your mother's?",
+    "What your mother's name is?",
+    "What are your mother's name?",
+    "What is your mother's name?"
+   ],
+   "answer": 3,
+   "explanation": "WH-word + is + subject?",
+   "example": "What is your hobby?"
+  },
+  {
+   "id": "ch14-e09",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "be-past",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "You were at the seminar this morning?",
+    "Were you at the seminar this morning?",
+    "Did you at the seminar this morning?",
+    "Was you at the seminar this morning?"
+   ],
+   "answer": 1,
+   "explanation": "Yes/No question with BE in the past: Were + you + place?",
+   "example": "Were they at home?"
+  },
+  {
+   "id": "ch14-e10",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "questions",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Visitor: Excuse me, how do I get to the post office?",
+    "You: ___"
+   ],
+   "options": [
+    "Goes straight and turn left at the bank.",
+    "Go straight and turning left at the bank.",
+    "Go straight and turn left at the bank.",
+    "Going straight and turn left at the bank."
+   ],
+   "answer": 2,
+   "explanation": "To give directions, use the base verb (imperative): go, turn, cross.",
+   "example": "Cross the road and take the first right."
+  },
+  {
+   "id": "ch14-e11",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "do-does",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Does the library open on Saturdays?",
+    "You: ___"
+   ],
+   "options": [
+    "Yes, it do. It opens at 8 a.m.",
+    "Yes, it does. It opens at 8 a.m.",
+    "Yes, it is. It opens at 8 a.m.",
+    "Yes, it does. It open at 8 a.m."
+   ],
+   "answer": 1,
+   "explanation": "'Does it…?' → 'Yes, it does.' With IT, the verb takes -S: opens.",
+   "example": "Does the shop close early? – Yes, it does."
+  },
+  {
+   "id": "ch14-e12",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "appropriate_response",
+   "topic": "polite",
+   "prompt": "You need directions to the exam cell. Choose the most polite question.",
+   "options": [
+    "Excuse me, could you told me where the exam cell is?",
+    "Excuse me, could you tell me where is the exam cell?",
+    "Hey, where exam cell?",
+    "Excuse me, could you tell me where the exam cell is?"
+   ],
+   "answer": 3,
+   "explanation": "Polite indirect question: Could you tell me + where + subject + verb?",
+   "example": "Excuse me, could you tell me where the office is?"
+  },
+  {
+   "id": "ch14-e13",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: your / is / when / birthday",
+   "options": [
+    "When your birthday is?",
+    "Your birthday when is?",
+    "When is your birthday?",
+    "Is when your birthday?"
+   ],
+   "answer": 2,
+   "explanation": "WH-word + is + subject?",
+   "example": "When is the exam?"
+  },
+  {
+   "id": "ch14-e14",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: do / what / you / like / doing",
+   "options": [
+    "What do like you doing?",
+    "What you do like doing?",
+    "What do you like doing?",
+    "Do what you like doing?"
+   ],
+   "answer": 2,
+   "explanation": "WH-word + do + subject + base verb?",
+   "example": "What do you want to eat?"
+  },
+  {
+   "id": "ch14-e15",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "did",
+   "prompt": "What ___ you do last weekend?",
+   "options": [
+    "did",
+    "have",
+    "does",
+    "do"
+   ],
+   "answer": 0,
+   "explanation": "'Last weekend' is past → WHAT + did + subject + base verb?",
+   "example": "Where did you go yesterday?"
+  },
+  {
+   "id": "ch14-e16",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "questions",
+   "prompt": "Where ___ you going now?",
+   "options": [
+    "are",
+    "did",
+    "do",
+    "were"
+   ],
+   "answer": 0,
+   "explanation": "'Now' with verb-ing → present continuous: WHERE + are + you + going?",
+   "example": "What are you reading now?"
+  },
+  {
+   "id": "ch14-e17",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "questions",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Why",
+    "you are",
+    "late",
+    "today?"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "Why are you late today?",
+   "explanation": "In a question, ARE comes before the subject: 'Why are you late today?'",
+   "example": "Why are you sad?"
+  },
+  {
+   "id": "ch14-e18",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "do-does",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "What",
+    "does",
+    "your father",
+    "does?"
+   ],
+   "answer": 3,
+   "shuffle": false,
+   "full": "What does your father do?",
+   "explanation": "After DOES, use the base verb DO: 'What does your father do?'",
+   "example": "What does your sister do?"
+  },
+  {
+   "id": "ch14-e19",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "___ much is the bus fare to Kottayam?",
+   "options": [
+    "What",
+    "Who",
+    "Which",
+    "How"
+   ],
+   "answer": 3,
+   "explanation": "Use HOW MUCH to ask about a price or amount.",
+   "example": "How much is this book?"
+  },
+  {
+   "id": "ch14-e20",
+   "chapter": "ch14",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "___ many students are in your class?",
+   "options": [
+    "What",
+    "How",
+    "Which",
+    "Who"
+   ],
+   "answer": 1,
+   "explanation": "Use HOW MANY with plural countable nouns.",
+   "example": "How many chapters are there?"
+  },
+  {
+   "id": "ch14-m01",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "Who did told you about the change in the timetable?",
+    "Who tell you about the change in the timetable yesterday?",
+    "Who did tell you about the change in the timetable?",
+    "Who told you about the change in the timetable?"
+   ],
+   "answer": 3,
+   "explanation": "When WHO is the subject, do not use DID. Use the past verb directly: Who told…?",
+   "example": "Who broke the window?"
+  },
+  {
+   "id": "ch14-m02",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "Who's bag is this?",
+    "Whose bag is this?",
+    "Who bag is this?",
+    "Whose is bag this?"
+   ],
+   "answer": 1,
+   "explanation": "WHOSE asks about the owner. WHO'S means 'who is'.",
+   "example": "Whose phone is ringing?"
+  },
+  {
+   "id": "ch14-m03",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "have-has",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "Has the teacher check our papers yet?",
+    "Has the teacher checked our papers yet?",
+    "Did the teacher has checked our papers yet?",
+    "Have the teacher checked our papers yet?"
+   ],
+   "answer": 1,
+   "explanation": "Present perfect question: Has/Have + subject + past participle? 'The teacher' → HAS.",
+   "example": "Has the bus arrived yet?"
+  },
+  {
+   "id": "ch14-m04",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "___ of these two pens is yours?",
+   "options": [
+    "Which",
+    "What",
+    "Whose",
+    "Who"
+   ],
+   "answer": 0,
+   "explanation": "Use WHICH to choose from a small, known set (these two pens).",
+   "example": "Which bag is yours, the red one or the blue one?"
+  },
+  {
+   "id": "ch14-m05",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "How ___ does it take to reach Thrissur by train?",
+   "options": [
+    "far time",
+    "many",
+    "long",
+    "much"
+   ],
+   "answer": 2,
+   "explanation": "HOW LONG asks about a length of time.",
+   "example": "How long is the movie?"
+  },
+  {
+   "id": "ch14-m06",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "How ___ is the railway station from here?",
+   "options": [
+    "much",
+    "far",
+    "long time",
+    "many"
+   ],
+   "answer": 1,
+   "explanation": "HOW FAR asks about distance.",
+   "example": "How far is your house from college?"
+  },
+  {
+   "id": "ch14-m07",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "What time ___ the seminar start tomorrow?",
+   "options": [
+    "is",
+    "does",
+    "did",
+    "do"
+   ],
+   "answer": 1,
+   "explanation": "A timetable event → simple present: What time + does + subject + base verb?",
+   "example": "What time does the train leave?"
+  },
+  {
+   "id": "ch14-m08",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "questions",
+   "prompt": "Choose the question that matches the answer.",
+   "context": [
+    "You: ___",
+    "Friend: About three times a week."
+   ],
+   "options": [
+    "How often you go to the gym?",
+    "How much do you go to the gym?",
+    "How often are you go to the gym?",
+    "How often do you go to the gym?"
+   ],
+   "answer": 3,
+   "explanation": "HOW OFTEN asks about frequency. The answer 'three times a week' shows frequency.",
+   "example": "How often does she call you?"
+  },
+  {
+   "id": "ch14-m09",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "questions",
+   "prompt": "Choose the question that matches the answer.",
+   "context": [
+    "You: ___",
+    "Friend: She said we must submit it by Friday."
+   ],
+   "options": [
+    "What did the teacher said about the project?",
+    "What did the teacher say about the project?",
+    "What the teacher said about the project?",
+    "What does the teacher said about the project?"
+   ],
+   "answer": 1,
+   "explanation": "Past WH-question: What + did + subject + base verb (say)?",
+   "example": "What did he say?"
+  },
+  {
+   "id": "ch14-m10",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "questions",
+   "prompt": "You want to know about the assignment format. Choose the best question for the teacher.",
+   "options": [
+    "Ma'am, should we type the assignment or write it by hand?",
+    "Ma'am, should we typing the assignment or write it by hand?",
+    "Ma'am, do we should type the assignment or write it by hand?",
+    "Ma'am, we should type the assignment or write it by hand?"
+   ],
+   "answer": 0,
+   "explanation": "Question with a modal: Should + subject + base verb…?",
+   "example": "Should we bring our textbooks?"
+  },
+  {
+   "id": "ch14-m11",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "questions",
+   "prompt": "A friend says, 'I'm going to Delhi next week.' Choose the best follow-up question.",
+   "options": [
+    "That's great! How long you are going to stay there?",
+    "That's great! How long are you going to staying there?",
+    "That's great! How much long are you going to stay there?",
+    "That's great! How long are you going to stay there?"
+   ],
+   "answer": 3,
+   "explanation": "Question with GOING TO: How long + are + you + going to + base verb?",
+   "example": "What are you going to see there?"
+  },
+  {
+   "id": "ch14-m12",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: did / who / you / meet / at the fest",
+   "options": [
+    "Did who you meet at the fest?",
+    "Who did meet you at the fest?",
+    "Who you did meet at the fest?",
+    "Who did you meet at the fest?"
+   ],
+   "answer": 3,
+   "explanation": "When WHO is the object, use DID + subject + base verb.",
+   "example": "Who did you call?"
+  },
+  {
+   "id": "ch14-m13",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: does / how / it / cost / much",
+   "options": [
+    "How much does it cost?",
+    "Does how much it cost?",
+    "How does much it cost?",
+    "How much it does cost?"
+   ],
+   "answer": 0,
+   "explanation": "How much + does + subject + base verb?",
+   "example": "How much does the course cost?"
+  },
+  {
+   "id": "ch14-m14",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "questions",
+   "prompt": "How long ___ you been learning Hindi?",
+   "options": [
+    "have",
+    "do",
+    "did",
+    "are"
+   ],
+   "answer": 0,
+   "explanation": "HOW LONG + have + subject + been + verb-ing asks about a period up to now.",
+   "example": "How long has she been waiting?"
+  },
+  {
+   "id": "ch14-m15",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "did",
+   "prompt": "Why ___ you call me last night?",
+   "options": [
+    "weren't",
+    "didn't",
+    "don't",
+    "haven't"
+   ],
+   "answer": 1,
+   "explanation": "'Last night' → past negative question: Why + didn't + subject + base verb?",
+   "example": "Why didn't you come?"
+  },
+  {
+   "id": "ch14-m16",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "questions",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Can you",
+    "tell me",
+    "where is",
+    "the nearest ATM?"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Can you tell me where the nearest ATM is?",
+   "explanation": "In an indirect question, use statement order: 'Can you tell me where the nearest ATM is?'",
+   "example": "Do you know where the bank is?"
+  },
+  {
+   "id": "ch14-m17",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "questions",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "How many",
+    "money",
+    "do you need",
+    "for the trip?"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "full": "How much money do you need for the trip?",
+   "explanation": "MONEY is uncountable → HOW MUCH: 'How much money do you need for the trip?'",
+   "example": "How much water do you drink?"
+  },
+  {
+   "id": "ch14-m18",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "sva",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Which",
+    "bus",
+    "go",
+    "to the medical college?"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Which bus goes to the medical college?",
+   "explanation": "When WHICH + noun is the subject, do not use DO/DOES. 'Bus' is singular, so the verb takes -ES: 'Which bus goes to the medical college?'",
+   "example": "Which train goes to Chennai?"
+  },
+  {
+   "id": "ch14-m19",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "___ you mind closing the door, please?",
+   "options": [
+    "Would",
+    "Should",
+    "Are",
+    "Will you"
+   ],
+   "answer": 0,
+   "explanation": "WOULD YOU MIND + verb-ing is a very polite request.",
+   "example": "Would you mind waiting a minute?"
+  },
+  {
+   "id": "ch14-m20",
+   "chapter": "ch14",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "Why don't we start a study group?",
+    "Why we don't start a study group?",
+    "Why don't we starting a study group?",
+    "Why doesn't we start a study group?"
+   ],
+   "answer": 0,
+   "explanation": "WHY DON'T WE + base verb? makes a suggestion.",
+   "example": "Why don't we take a break?"
+  },
+  {
+   "id": "ch14-h01",
+   "chapter": "ch14",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I wonder why the results haven't been announced yet.",
+    "I wonder why didn't the results announce yet.",
+    "I wonder why haven't the results been announced yet.",
+    "I wonder why the results haven't announced yet."
+   ],
+   "answer": 0,
+   "explanation": "After I WONDER, use statement order. Results are announced by someone → passive: haven't been announced.",
+   "example": "I wonder where she has gone."
+  },
+  {
+   "id": "ch14-h02",
+   "chapter": "ch14",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which question tag is correct?",
+   "options": [
+    "You have submitted the form, haven't you?",
+    "You have submitted the form, didn't you?",
+    "You have submitted the form, don't you?",
+    "You have submitted the form, haven't you not?"
+   ],
+   "answer": 0,
+   "explanation": "A question tag repeats the helping verb in the opposite form: have → haven't you?",
+   "example": "She is coming, isn't she?"
+  },
+  {
+   "id": "ch14-h03",
+   "chapter": "ch14",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "You don't eat meat, ___?",
+   "options": [
+    "are you",
+    "don't you",
+    "aren't you",
+    "do you"
+   ],
+   "answer": 3,
+   "explanation": "A negative statement takes a positive tag: don't → do you?",
+   "example": "He didn't call, did he?"
+  },
+  {
+   "id": "ch14-h04",
+   "chapter": "ch14",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "questions",
+   "prompt": "Let's go to the canteen, ___?",
+   "options": [
+    "will we",
+    "let's we",
+    "shall we",
+    "don't we"
+   ],
+   "answer": 2,
+   "explanation": "The tag for LET'S is SHALL WE?",
+   "example": "Let's start, shall we?"
+  },
+  {
+   "id": "ch14-h05",
+   "chapter": "ch14",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "questions",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Nobody",
+    "called",
+    "while I was out,",
+    "didn't they?"
+   ],
+   "answer": 3,
+   "shuffle": false,
+   "full": "Nobody called while I was out, did they?",
+   "explanation": "NOBODY makes the sentence negative, so the tag is positive. Use THEY in the tag: 'Nobody called while I was out, did they?'",
+   "example": "Nothing happened, did it?"
+  },
+  {
+   "id": "ch14-h06",
+   "chapter": "ch14",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "questions",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Do you know",
+    "who",
+    "did win",
+    "the debate?"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Do you know who won the debate?",
+   "explanation": "In an indirect question with WHO as the subject, use the normal past verb: 'Do you know who won the debate?'",
+   "example": "Do you know who called?"
+  },
+  {
+   "id": "ch14-h07",
+   "chapter": "ch14",
+   "difficulty": "hard",
+   "type": "complete_conversation",
+   "topic": "questions",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Enquiry counter: Yes, how can I help you?",
+    "You: ___"
+   ],
+   "options": [
+    "Could you tell me when the next bus to Aluva leave?",
+    "Could you tell me when the next bus to Aluva leaves?",
+    "Could you told me when the next bus to Aluva leaves?",
+    "Could you tell me when does the next bus to Aluva leave?"
+   ],
+   "answer": 1,
+   "explanation": "Indirect question: statement order + correct verb form (the bus leaves).",
+   "example": "Could you tell me what time it is?"
+  },
+  {
+   "id": "ch14-h08",
+   "chapter": "ch14",
+   "difficulty": "hard",
+   "type": "appropriate_response",
+   "topic": "questions",
+   "prompt": "In an interview, the interviewer asks if you have questions. Choose the best question.",
+   "options": [
+    "Tell me your typical day.",
+    "Could you tell me what a typical day in this role look like?",
+    "Could you tell me what a typical day in this role looks like?",
+    "Could you tell me what does a typical day in this role look like?"
+   ],
+   "answer": 2,
+   "explanation": "Indirect question: what + subject + verb (a typical day looks like).",
+   "example": "Could you tell me how the training works?"
+  },
+  {
+   "id": "ch14-h09",
+   "chapter": "ch14",
+   "difficulty": "hard",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: know / you / do / the exam / starts / when",
+   "options": [
+    "Do you know when the exam starts?",
+    "Do you know when starts the exam?",
+    "Do you know the exam when starts?",
+    "Do you when know the exam starts?"
+   ],
+   "answer": 0,
+   "explanation": "Do you know + WH-word + subject + verb?",
+   "example": "Do you know where he lives?"
+  },
+  {
+   "id": "ch14-h10",
+   "chapter": "ch14",
+   "difficulty": "hard",
+   "type": "choose_tense",
+   "topic": "questions",
+   "prompt": "How long ___ the professor been teaching here?",
+   "options": [
+    "is",
+    "did",
+    "has",
+    "have"
+   ],
+   "answer": 2,
+   "explanation": "'The professor' is singular → HAS + been + verb-ing.",
+   "example": "How long has he been working there?"
+  }
+ ]
+}

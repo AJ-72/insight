@@ -1,0 +1,902 @@
+{
+ "chapter": "ch09",
+ "title": "My Daily Routine",
+ "questions": [
+  {
+   "id": "ch09-e01",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "simple-present",
+   "prompt": "I ___ up at 6 o'clock every morning.",
+   "options": [
+    "gets",
+    "got",
+    "get",
+    "getting"
+   ],
+   "answer": 2,
+   "explanation": "For a daily routine, use the simple present. With I, use the base verb (no -s).",
+   "example": "I take a bath before breakfast."
+  },
+  {
+   "id": "ch09-e02",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "simple-present",
+   "prompt": "My mother ___ breakfast for the family.",
+   "options": [
+    "makes",
+    "make",
+    "is make",
+    "making"
+   ],
+   "answer": 0,
+   "explanation": "With he, she, it or one person, add -S in the simple present: make → makes.",
+   "example": "My father reads the newspaper."
+  },
+  {
+   "id": "ch09-e03",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "simple-present",
+   "prompt": "She ___ her teeth twice a day.",
+   "options": [
+    "brush",
+    "brushing",
+    "brushes",
+    "brushs"
+   ],
+   "answer": 2,
+   "explanation": "Verbs ending in -SH, -CH, -SS, -X or -O add -ES: brush → brushes.",
+   "example": "He watches the news at night."
+  },
+  {
+   "id": "ch09-e04",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "simple-present",
+   "prompt": "My brother ___ to college by bike.",
+   "options": [
+    "goes",
+    "go",
+    "going",
+    "gos"
+   ],
+   "answer": 0,
+   "explanation": "GO and DO add -ES with he, she, it: goes, does.",
+   "example": "She does yoga in the morning."
+  },
+  {
+   "id": "ch09-e05",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "do-does",
+   "prompt": "___ you have breakfast at home?",
+   "options": [
+    "Does",
+    "Is",
+    "Do",
+    "Are"
+   ],
+   "answer": 2,
+   "explanation": "Simple present question with YOU: DO + you + base verb?",
+   "example": "Do you walk to college?"
+  },
+  {
+   "id": "ch09-e06",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "do-does",
+   "prompt": "___ your sister work in Kochi?",
+   "options": [
+    "Are",
+    "Does",
+    "Do",
+    "Is"
+   ],
+   "answer": 1,
+   "explanation": "Simple present question with he, she, it: DOES + subject + base verb?",
+   "example": "Does he play the guitar?"
+  },
+  {
+   "id": "ch09-e07",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "frequency",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I drink always tea in the morning.",
+    "Always I drink tea in the morning always.",
+    "I always drinks tea in the morning.",
+    "I always drink tea in the morning."
+   ],
+   "answer": 3,
+   "explanation": "Frequency adverbs (always, usually, often, never) go before the main verb. With I, no -s.",
+   "example": "We usually eat dinner at 8."
+  },
+  {
+   "id": "ch09-e08",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "negatives",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "He doesn't eat meat.",
+    "He not eat meat.",
+    "He doesn't eats meat.",
+    "He don't eat meat."
+   ],
+   "answer": 0,
+   "explanation": "Simple present negative with he, she, it: DOESN'T + base verb.",
+   "example": "She doesn't drink coffee."
+  },
+  {
+   "id": "ch09-e09",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "frequency",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "She never is late for class.",
+    "She is late never for class.",
+    "She is never late for class.",
+    "Never she is late for class."
+   ],
+   "answer": 2,
+   "explanation": "Frequency adverbs go AFTER the verb BE (is, am, are) but BEFORE other main verbs.",
+   "example": "They are usually happy."
+  },
+  {
+   "id": "ch09-e10",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "simple-present",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: What time do you get up?",
+    "You: ___"
+   ],
+   "options": [
+    "I usually wake up at 5:30 and go for a walk.",
+    "I usually wakes up at 5:30 and go for a walk.",
+    "I usually waking up at 5:30 and go for a walk.",
+    "I usually woke up at 5:30 and go for a walk."
+   ],
+   "answer": 0,
+   "explanation": "Routine with I: simple present base verb (wake, go).",
+   "example": "I usually have lunch at one."
+  },
+  {
+   "id": "ch09-e11",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "do-does",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Does your mother work in the city?",
+    "You: ___"
+   ],
+   "options": [
+    "Yes, she does. She travels by train.",
+    "Yes, she does. She travel by train.",
+    "Yes, she is. She travels by train.",
+    "Yes, she do. She travels by train."
+   ],
+   "answer": 0,
+   "explanation": "'Does she…?' → 'Yes, she does.' With she, add -S: travels.",
+   "example": "Does he cook? – Yes, he does."
+  },
+  {
+   "id": "ch09-e12",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "appropriate_response",
+   "topic": "frequency",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Do you exercise regularly?",
+    "You: ___"
+   ],
+   "options": [
+    "Not often. I goes to the gym about twice a month.",
+    "Not often. I go to the gym about twice a month.",
+    "Not often. I go to the gym about two times in month.",
+    "Not often. I going to the gym about twice a month."
+   ],
+   "answer": 1,
+   "explanation": "TWICE A MONTH shows frequency. With I, use the base verb (go).",
+   "example": "I visit my grandparents once a week."
+  },
+  {
+   "id": "ch09-e13",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "frequency",
+   "prompt": "Arrange the words: usually / I / at / have / lunch / one",
+   "options": [
+    "I usually have lunch at one.",
+    "I have usually lunch at one.",
+    "I usually lunch have at one.",
+    "Usually I have at one lunch."
+   ],
+   "answer": 0,
+   "explanation": "The frequency adverb goes before the main verb: I + usually + have.",
+   "example": "We often play cards at night."
+  },
+  {
+   "id": "ch09-e14",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "simple-present",
+   "prompt": "Arrange the words: reads / my / father / the newspaper / daily",
+   "options": [
+    "My father daily the newspaper reads.",
+    "My father the newspaper reads daily.",
+    "My father reads the newspaper daily.",
+    "Reads my father the newspaper daily."
+   ],
+   "answer": 2,
+   "explanation": "Subject + verb + object + time. With one person, add -S (reads).",
+   "example": "My aunt waters the plants daily."
+  },
+  {
+   "id": "ch09-e15",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "simple-present",
+   "prompt": "Every Sunday, we ___ our room.",
+   "options": [
+    "clean",
+    "are cleaned",
+    "cleaning",
+    "cleans"
+   ],
+   "answer": 0,
+   "explanation": "'Every Sunday' shows a routine: simple present. With WE, no -s.",
+   "example": "Every evening, they play badminton."
+  },
+  {
+   "id": "ch09-e16",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "simple-present",
+   "prompt": "The sun ___ in the east.",
+   "options": [
+    "rise",
+    "rises",
+    "rose",
+    "is rise"
+   ],
+   "answer": 1,
+   "explanation": "Facts that are always true use the simple present. With IT (the sun), add -S.",
+   "example": "Water boils at 100 °C."
+  },
+  {
+   "id": "ch09-e17",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "simple-present",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "My roommate",
+    "study",
+    "late",
+    "every night."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "My roommate studies late every night.",
+   "explanation": "With one person, the verb needs -IES here: 'My roommate studies late every night.'",
+   "example": "She studies in the library."
+  },
+  {
+   "id": "ch09-e18",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "do-does",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Do",
+    "your brother",
+    "play",
+    "cricket?"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "full": "Does your brother play cricket?",
+   "explanation": "'Your brother' is one person, so use DOES: 'Does your brother play cricket?'",
+   "example": "Does your friend like music?"
+  },
+  {
+   "id": "ch09-e19",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "negatives",
+   "prompt": "I ___ watch TV on weekdays.",
+   "options": [
+    "doesn't",
+    "isn't",
+    "don't",
+    "am not"
+   ],
+   "answer": 2,
+   "explanation": "With I, the simple present negative is DON'T + base verb.",
+   "example": "We don't eat out often."
+  },
+  {
+   "id": "ch09-e20",
+   "chapter": "ch09",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "simple-present",
+   "prompt": "The canteen ___ at 8 a.m.",
+   "options": [
+    "open",
+    "opens",
+    "is open at",
+    "opening"
+   ],
+   "answer": 1,
+   "explanation": "A regular fact about one place: simple present with -S (opens).",
+   "example": "The library closes at 6 p.m."
+  },
+  {
+   "id": "ch09-m01",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "simple-present",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "My little brother cry when he misses the school bus.",
+    "My little brother cries when he miss the school bus.",
+    "My little brother crys when he misses the school bus.",
+    "My little brother cries when he misses the school bus."
+   ],
+   "answer": 3,
+   "explanation": "Consonant + Y → -IES (cry → cries). Verbs ending in -SS add -ES (miss → misses).",
+   "example": "The baby cries at night."
+  },
+  {
+   "id": "ch09-m02",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "frequency",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "How often do you goes to the library?",
+    "How often does you go to the library?",
+    "How often do you go to the library?",
+    "How often you go to the library?"
+   ],
+   "answer": 2,
+   "explanation": "Use HOW OFTEN + do/does + subject + base verb to ask about frequency.",
+   "example": "How often does she call home?"
+  },
+  {
+   "id": "ch09-m03",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "negatives",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "My parents doesn't let me stay out after 9 p.m.",
+    "My parents don't lets me stay out after 9 p.m.",
+    "My parents don't let me to stay out after 9 p.m.",
+    "My parents don't let me stay out after 9 p.m."
+   ],
+   "answer": 3,
+   "explanation": "'My parents' is plural → DON'T. After LET + person, use the base verb (stay), not TO.",
+   "example": "My teacher doesn't let us use phones."
+  },
+  {
+   "id": "ch09-m04",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "frequency",
+   "prompt": "I ___ skip breakfast. I eat something every morning.",
+   "options": [
+    "usually",
+    "always",
+    "often",
+    "never"
+   ],
+   "answer": 3,
+   "explanation": "The second sentence says you eat every morning, so you NEVER skip breakfast.",
+   "example": "She never misses a class."
+  },
+  {
+   "id": "ch09-m05",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "do-does",
+   "prompt": "What time ___ your classes finish?",
+   "options": [
+    "does",
+    "do",
+    "is",
+    "are"
+   ],
+   "answer": 1,
+   "explanation": "'Your classes' is plural, so use DO + subject + base verb.",
+   "example": "When do the shops open?"
+  },
+  {
+   "id": "ch09-m06",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "do-does",
+   "prompt": "Where ___ your best friend live?",
+   "options": [
+    "does",
+    "do",
+    "is",
+    "are"
+   ],
+   "answer": 0,
+   "explanation": "'Your best friend' is one person, so use DOES + subject + base verb.",
+   "example": "Where does your uncle work?"
+  },
+  {
+   "id": "ch09-m07",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "simple-present",
+   "prompt": "He ___ his homework right after college.",
+   "options": [
+    "doing",
+    "do",
+    "does",
+    "dos"
+   ],
+   "answer": 2,
+   "explanation": "DO + -ES with he, she, it: does.",
+   "example": "She does the dishes after dinner."
+  },
+  {
+   "id": "ch09-m08",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "frequency",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: When do you study best?",
+    "You: ___"
+   ],
+   "options": [
+    "I sometimes study at night, but I usually studying in the morning.",
+    "I sometimes study at night, but I usually study in the morning.",
+    "I study sometimes at night, but usually I am study in the morning.",
+    "I sometimes studies at night, but I usually study in the morning."
+   ],
+   "answer": 1,
+   "explanation": "Frequency adverb + base verb with I: sometimes study, usually study.",
+   "example": "I often cook, but I sometimes order food."
+  },
+  {
+   "id": "ch09-m09",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "negatives",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Does your sister go to an office every day?",
+    "You: ___"
+   ],
+   "options": [
+    "No, she doesn't. She works from home.",
+    "No, she isn't. She works from home.",
+    "No, she don't. She works from home.",
+    "No, she doesn't. She work from home."
+   ],
+   "answer": 0,
+   "explanation": "'Does she…?' → 'No, she doesn't.' With she, the verb takes -S: works.",
+   "example": "Does he drive? – No, he doesn't."
+  },
+  {
+   "id": "ch09-m10",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "simple-present",
+   "prompt": "Your teacher asks you to describe your study habit. Choose the best answer.",
+   "context": [
+    "Teacher: How do you study at home?",
+    "Student: ___"
+   ],
+   "options": [
+    "I revise each day's lessons in the evening and makes short notes.",
+    "I revise each day's lessons in the evening and make short notes.",
+    "I am revise each day's lessons in the evening and make short notes.",
+    "I revises each day's lessons in the evening and make short notes."
+   ],
+   "answer": 1,
+   "explanation": "For habits with I, use the simple present base verb for every verb in the sentence.",
+   "example": "I read for an hour and then practise problems."
+  },
+  {
+   "id": "ch09-m11",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "frequency",
+   "prompt": "Choose the reply that best answers the question.",
+   "context": [
+    "Friend: How often do you play badminton?",
+    "You: ___"
+   ],
+   "options": [
+    "About three times a week, usually in the evening.",
+    "About thrice in week, usually evening time.",
+    "Three times a week usually in evening I play.",
+    "About three times in a week, usually at the evening."
+   ],
+   "answer": 0,
+   "explanation": "Say 'three times A week' and 'IN the evening'.",
+   "example": "I swim twice a week, usually in the morning."
+  },
+  {
+   "id": "ch09-m12",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "do-does",
+   "prompt": "Arrange the words: does / when / your / father / leave / for work",
+   "options": [
+    "When does leave your father for work?",
+    "When does your father leave for work?",
+    "Does when your father leave for work?",
+    "When your father does leave for work?"
+   ],
+   "answer": 1,
+   "explanation": "WH-word + does + subject + base verb?",
+   "example": "When does your mother come home?"
+  },
+  {
+   "id": "ch09-m13",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "frequency",
+   "prompt": "Arrange the words: is / always / she / to / kind / everyone",
+   "options": [
+    "Always she is kind to everyone.",
+    "She is always kind to everyone.",
+    "She always is kind to everyone.",
+    "She is kind always to everyone."
+   ],
+   "answer": 1,
+   "explanation": "With the verb BE, the frequency adverb comes after it: is always.",
+   "example": "He is often tired after work."
+  },
+  {
+   "id": "ch09-m14",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "simple-present",
+   "prompt": "On weekdays, Anil ___ the 7:15 train to college.",
+   "options": [
+    "catch",
+    "catchs",
+    "catches",
+    "is catch"
+   ],
+   "answer": 2,
+   "explanation": "A routine with one person: CATCH + -ES (catches).",
+   "example": "She catches the bus at the corner."
+  },
+  {
+   "id": "ch09-m15",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "present-continuous",
+   "prompt": "I usually walk to college, but this week I ___ by bus because of the rain.",
+   "options": [
+    "goes",
+    "go",
+    "went",
+    "am going"
+   ],
+   "answer": 3,
+   "explanation": "Usual routine → simple present. Temporary change (this week) → present continuous.",
+   "example": "I normally cook, but this month I am eating in the canteen."
+  },
+  {
+   "id": "ch09-m16",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "frequency",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "We",
+    "go often",
+    "to the temple",
+    "on Fridays."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "We often go to the temple on Fridays.",
+   "explanation": "Frequency adverbs go before the main verb: 'We often go to the temple on Fridays.'",
+   "example": "They often visit the park."
+  },
+  {
+   "id": "ch09-m17",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "negatives",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "My grandfather",
+    "doesn't",
+    "uses",
+    "a smartphone."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "My grandfather doesn't use a smartphone.",
+   "explanation": "After DOESN'T, use the base verb: 'My grandfather doesn't use a smartphone.'",
+   "example": "She doesn't use social media."
+  },
+  {
+   "id": "ch09-m18",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "simple-present",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Everyone",
+    "in my family",
+    "wake up",
+    "before six."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Everyone in my family wakes up before six.",
+   "explanation": "EVERYONE is singular: 'Everyone in my family wakes up before six.'",
+   "example": "Everybody in my class likes music."
+  },
+  {
+   "id": "ch09-m19",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "simple-present",
+   "prompt": "My hostel warden ___ the gate at 10 p.m.",
+   "options": [
+    "lock",
+    "locking",
+    "locks",
+    "is lock"
+   ],
+   "answer": 2,
+   "explanation": "A routine of one person: simple present + -S.",
+   "example": "The guard checks our ID cards."
+  },
+  {
+   "id": "ch09-m20",
+   "chapter": "ch09",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "do-does",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "Who cook dinner in your house?",
+    "Who cooks dinner in your house?",
+    "Who do cooks dinner in your house?",
+    "Who does cook dinner in your house?"
+   ],
+   "answer": 1,
+   "explanation": "When WHO is the subject, do not use DO/DOES. Use the verb with -S: Who cooks…?",
+   "example": "Who drives you to college?"
+  },
+  {
+   "id": "ch09-h01",
+   "chapter": "ch09",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "simple-present",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Neither my brother nor my sister enjoys getting up early.",
+    "Neither my brother or my sister enjoys getting up early.",
+    "Neither my brother nor my sister enjoy getting up early.",
+    "Neither my brother nor my sister enjoys to get up early."
+   ],
+   "answer": 0,
+   "explanation": "With NEITHER … NOR, the verb agrees with the nearer subject (my sister → enjoys). After ENJOY, use verb-ing.",
+   "example": "Either my mother or my father picks me up."
+  },
+  {
+   "id": "ch09-h02",
+   "chapter": "ch09",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "frequency",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Hardly ever do I eats junk food.",
+    "Hardly ever do I eat junk food.",
+    "Hardly ever I eat junk food.",
+    "Hardly ever I do eat junk food."
+   ],
+   "answer": 1,
+   "explanation": "When a negative adverb (hardly ever, never, rarely) starts the sentence, put DO/DOES before the subject.",
+   "example": "Rarely does he miss a class."
+  },
+  {
+   "id": "ch09-h03",
+   "chapter": "ch09",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "simple-present",
+   "prompt": "The number of students who ___ to college by bus is increasing.",
+   "options": [
+    "travels",
+    "is travelling",
+    "travel",
+    "travelling"
+   ],
+   "answer": 2,
+   "explanation": "In the clause 'who … to college', WHO refers to 'students' (plural), so use the base verb: travel.",
+   "example": "The girls who live nearby walk to college."
+  },
+  {
+   "id": "ch09-h04",
+   "chapter": "ch09",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "present-perfect-continuous",
+   "prompt": "I ___ up at 5 a.m. since I joined the gym.",
+   "options": [
+    "get",
+    "am getting",
+    "have been getting",
+    "got"
+   ],
+   "answer": 2,
+   "explanation": "A habit that started in the past and continues now, with SINCE: HAVE BEEN + verb-ing.",
+   "example": "She has been jogging every day since January."
+  },
+  {
+   "id": "ch09-h05",
+   "chapter": "ch09",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "do-does",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Does",
+    "anyone",
+    "in your hostel",
+    "cooks?"
+   ],
+   "answer": 3,
+   "shuffle": false,
+   "full": "Does anyone in your hostel cook?",
+   "explanation": "After DOES, use the base verb: 'Does anyone in your hostel cook?'",
+   "example": "Does anyone have a pen?"
+  },
+  {
+   "id": "ch09-h06",
+   "chapter": "ch09",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "simple-present",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Each of my roommates",
+    "have",
+    "a different",
+    "timetable."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "Each of my roommates has a different timetable.",
+   "explanation": "EACH OF + plural noun takes a singular verb: 'Each of my roommates has a different timetable.'",
+   "example": "Each of the rooms has a fan."
+  },
+  {
+   "id": "ch09-h07",
+   "chapter": "ch09",
+   "difficulty": "hard",
+   "type": "complete_conversation",
+   "topic": "frequency",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Are you awake at 5 a.m. every day?",
+    "You: ___"
+   ],
+   "options": [
+    "I'm not usually up that early, but on exam days I always does.",
+    "I usually am not up that early, but on exam days I always be.",
+    "I'm not usually up that early, but on exam days I always am.",
+    "I'm not usually up that early, but on exam days I am always up early always."
+   ],
+   "answer": 2,
+   "explanation": "With BE, the frequency adverb comes after the verb (I'm not usually up). At the end of a short sentence, the adverb comes before the verb: I always am.",
+   "example": "I'm not often late, but today I am."
+  },
+  {
+   "id": "ch09-h08",
+   "chapter": "ch09",
+   "difficulty": "hard",
+   "type": "appropriate_response",
+   "topic": "simple-present",
+   "prompt": "Choose the best sentence for a short paragraph about your routine.",
+   "options": [
+    "After college, I helps my father at his shop, and then I study until dinner.",
+    "After college, I am help my father at his shop, and then I study until dinner.",
+    "After college, I help my father at his shop, and then I study until dinner.",
+    "After college, I help my father at his shop, and then I studies until dinner."
+   ],
+   "answer": 2,
+   "explanation": "In a routine with I, every verb is the base form: help, study.",
+   "example": "In the evening, I water the plants and then cook dinner."
+  },
+  {
+   "id": "ch09-h09",
+   "chapter": "ch09",
+   "difficulty": "hard",
+   "type": "arrange_words",
+   "topic": "frequency",
+   "prompt": "Arrange the words: rarely / my / does / brother / miss / a match",
+   "options": [
+    "Rarely does my brother miss a match.",
+    "Rarely my does brother miss a match.",
+    "Rarely does miss my brother a match.",
+    "Rarely my brother does miss a match."
+   ],
+   "answer": 0,
+   "explanation": "Negative adverb at the start → DOES + subject + base verb.",
+   "example": "Rarely does she complain."
+  },
+  {
+   "id": "ch09-h10",
+   "chapter": "ch09",
+   "difficulty": "hard",
+   "type": "choose_tense",
+   "topic": "simple-present",
+   "prompt": "Whenever it ___, the college road floods.",
+   "options": [
+    "rains",
+    "will rain",
+    "is raining",
+    "rained"
+   ],
+   "answer": 0,
+   "explanation": "WHENEVER for a general habit or fact: simple present in both parts.",
+   "example": "Whenever I feel tired, I drink tea."
+  }
+ ]
+}

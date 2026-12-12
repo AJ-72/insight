@@ -1,0 +1,898 @@
+{
+ "chapter": "ch12",
+ "title": "Building Correct English Sentences",
+ "questions": [
+  {
+   "id": "ch12-e01",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "articles",
+   "prompt": "I saw ___ elephant at the temple festival.",
+   "options": [
+    "a",
+    "the a",
+    "any",
+    "an"
+   ],
+   "answer": 3,
+   "explanation": "Use AN before a vowel SOUND (a, e, i, o, u sounds): an elephant, an apple.",
+   "example": "She ate an orange."
+  },
+  {
+   "id": "ch12-e02",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "articles",
+   "prompt": "My uncle is ___ engineer in Chennai.",
+   "options": [
+    "one an",
+    "an",
+    "a",
+    "the"
+   ],
+   "answer": 1,
+   "explanation": "'Engineer' starts with a vowel sound, so use AN. Use A/AN for a job.",
+   "example": "Her mother is an architect."
+  },
+  {
+   "id": "ch12-e03",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "articles",
+   "prompt": "He waited for ___ hour at the bus stop.",
+   "options": [
+    "the an",
+    "an",
+    "any",
+    "a"
+   ],
+   "answer": 1,
+   "explanation": "The H in 'hour' is silent, so it starts with a vowel sound: AN hour.",
+   "example": "It is an honour to be here."
+  },
+  {
+   "id": "ch12-e04",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "articles",
+   "prompt": "She is studying at ___ university in Bengaluru.",
+   "options": [
+    "an",
+    "the an",
+    "a",
+    "any"
+   ],
+   "answer": 2,
+   "explanation": "'University' starts with a 'yoo' sound (a consonant sound), so use A.",
+   "example": "He wears a uniform."
+  },
+  {
+   "id": "ch12-e05",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "prepositions",
+   "prompt": "The class starts ___ 9 o'clock.",
+   "options": [
+    "in",
+    "on",
+    "at",
+    "by at"
+   ],
+   "answer": 2,
+   "explanation": "Use AT with clock times: at 9 o'clock, at noon.",
+   "example": "The bus comes at 7:30."
+  },
+  {
+   "id": "ch12-e06",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "prepositions",
+   "prompt": "My birthday is ___ 14th August.",
+   "options": [
+    "by",
+    "in",
+    "at",
+    "on"
+   ],
+   "answer": 3,
+   "explanation": "Use ON with dates and days: on Monday, on 14th August.",
+   "example": "The test is on Friday."
+  },
+  {
+   "id": "ch12-e07",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "prepositions",
+   "prompt": "I was born ___ 2006.",
+   "options": [
+    "by",
+    "at",
+    "on",
+    "in"
+   ],
+   "answer": 3,
+   "explanation": "Use IN with years, months and seasons: in 2006, in May.",
+   "example": "College reopens in June."
+  },
+  {
+   "id": "ch12-e08",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "pronouns",
+   "prompt": "Ravi and ___ are in the same class.",
+   "options": [
+    "me",
+    "my",
+    "I",
+    "mine"
+   ],
+   "answer": 2,
+   "explanation": "In the subject of a sentence, use the subject pronoun I: Ravi and I are…",
+   "example": "My sister and I like music."
+  },
+  {
+   "id": "ch12-e09",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "word-order",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "My brother cricket plays every Sunday.",
+    "My brother plays cricket every Sunday.",
+    "Plays my brother cricket every Sunday.",
+    "Every Sunday plays my brother cricket."
+   ],
+   "answer": 1,
+   "explanation": "Basic English order: Subject + Verb + Object + Time.",
+   "example": "She reads novels every night."
+  },
+  {
+   "id": "ch12-e10",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "pronouns",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "The teacher gave him and me a prize.",
+    "The teacher gave he and me a prize.",
+    "The teacher gave him and I a prize.",
+    "The teacher gave he and I a prize."
+   ],
+   "answer": 0,
+   "explanation": "After a verb, use object pronouns: me, him, her, us, them.",
+   "example": "She called us yesterday."
+  },
+  {
+   "id": "ch12-e11",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "articles",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "The moon is very bright tonight.",
+    "A moon is very bright tonight.",
+    "An moon is very bright tonight.",
+    "Moon is very bright tonight."
+   ],
+   "answer": 0,
+   "explanation": "Use THE for something that is the only one of its kind: the sun, the moon, the sky.",
+   "example": "The sun rises in the east."
+  },
+  {
+   "id": "ch12-e12",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "prepositions",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Roommate: Where is my charger?",
+    "You: ___"
+   ],
+   "options": [
+    "It's at the table, next of the laptop.",
+    "It's on the table, next to the laptop.",
+    "It's in the table, next to the laptop.",
+    "It's on the table, next the laptop."
+   ],
+   "answer": 1,
+   "explanation": "Use ON for a surface (on the table). Say NEXT TO.",
+   "example": "The keys are on the shelf."
+  },
+  {
+   "id": "ch12-e13",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "pronouns",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Classmate: Is this your water bottle?",
+    "You: ___"
+   ],
+   "options": [
+    "No, it's not my. I think it's her.",
+    "No, it's not me. I think it's hers.",
+    "No, it's not mine. I think it's her's.",
+    "No, it's not mine. I think it's hers."
+   ],
+   "answer": 3,
+   "explanation": "Use possessive pronouns without a noun: mine, yours, his, hers, ours, theirs. HERS has no apostrophe.",
+   "example": "This bag is mine. That one is yours."
+  },
+  {
+   "id": "ch12-e14",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "appropriate_response",
+   "topic": "word-order",
+   "prompt": "A new student asks for help. Choose the correct reply.",
+   "context": [
+    "New student: Excuse me, where is the library?",
+    "You: ___"
+   ],
+   "options": [
+    "The library on the second floor is, near the staircase.",
+    "The library is on the second floor, near the staircase.",
+    "On the second floor the library, near the staircase.",
+    "The library is on second floor the, near the staircase."
+   ],
+   "answer": 1,
+   "explanation": "Statement order: Subject + is + place.",
+   "example": "The office is on the ground floor."
+  },
+  {
+   "id": "ch12-e15",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "word-order",
+   "prompt": "Arrange the words: a / she / letter / wrote / to / her friend",
+   "options": [
+    "She wrote a letter to her friend.",
+    "She a letter wrote to her friend.",
+    "She wrote to a letter her friend.",
+    "Wrote she a letter to her friend."
+   ],
+   "answer": 0,
+   "explanation": "Subject + Verb + Object + to + person.",
+   "example": "He sent an email to the teacher."
+  },
+  {
+   "id": "ch12-e16",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "articles",
+   "prompt": "Arrange the words: an / is / interesting / this / book",
+   "options": [
+    "This is book an interesting.",
+    "This is an interesting book.",
+    "This an is interesting book.",
+    "An this is interesting book."
+   ],
+   "answer": 1,
+   "explanation": "Article + adjective + noun: an interesting book.",
+   "example": "That is a long story."
+  },
+  {
+   "id": "ch12-e17",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "sva",
+   "prompt": "The boys in my class ___ very helpful.",
+   "options": [
+    "was being",
+    "is",
+    "are",
+    "be"
+   ],
+   "answer": 2,
+   "explanation": "The subject is 'the boys' (plural), not 'my class'. Use ARE.",
+   "example": "The girls in the team are strong."
+  },
+  {
+   "id": "ch12-e18",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "be-present",
+   "prompt": "There ___ a mistake in this sentence.",
+   "options": [
+    "is",
+    "are",
+    "have",
+    "has"
+   ],
+   "answer": 0,
+   "explanation": "One mistake → THERE IS.",
+   "example": "There is a pen on the floor."
+  },
+  {
+   "id": "ch12-e19",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "articles",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "I",
+    "need",
+    "a umbrella",
+    "today."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "I need an umbrella today.",
+   "explanation": "'Umbrella' starts with a vowel sound → AN: 'I need an umbrella today.'",
+   "example": "She bought an umbrella."
+  },
+  {
+   "id": "ch12-e20",
+   "chapter": "ch12",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "pronouns",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Me and my friend",
+    "went",
+    "to the library",
+    "yesterday."
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "full": "My friend and I went to the library yesterday.",
+   "explanation": "In the subject, use I and put the other person first: 'My friend and I went to the library yesterday.'",
+   "example": "My cousin and I live together."
+  },
+  {
+   "id": "ch12-m01",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "word-order",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "She speaks very well English.",
+    "She speaks English very good.",
+    "She very well speaks English.",
+    "She speaks English very well."
+   ],
+   "answer": 3,
+   "explanation": "Do not put an adverb between the verb and its object. Use WELL (adverb), not GOOD (adjective), after a verb.",
+   "example": "He plays the guitar beautifully."
+  },
+  {
+   "id": "ch12-m02",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "articles",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "She plays a guitar and goes to the college by the bus.",
+    "She plays the guitar and goes to the college by an bus.",
+    "She plays guitar the and goes to college by a bus.",
+    "She plays the guitar and goes to college by bus."
+   ],
+   "answer": 3,
+   "explanation": "Use THE with musical instruments (play the guitar). Say 'go to college' (as a student) and 'by bus' with no article.",
+   "example": "He plays the flute and goes to school by train."
+  },
+  {
+   "id": "ch12-m03",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "prepositions",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I am good with Mathematics but weak of English.",
+    "I am good at Mathematics but weak in English.",
+    "I am good on Mathematics but weak on English.",
+    "I am good in Mathematics but weak at English."
+   ],
+   "answer": 1,
+   "explanation": "Say GOOD AT a subject or skill and WEAK IN a subject.",
+   "example": "She is good at drawing."
+  },
+  {
+   "id": "ch12-m04",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "prepositions",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "We discussed the project for an hour.",
+    "We discussed about the project for an hour.",
+    "We discussed on the project for an hour.",
+    "We did discussion about the project for an hour."
+   ],
+   "answer": 0,
+   "explanation": "DISCUSS takes a direct object: discuss the project. Do not add ABOUT or ON.",
+   "example": "We discussed the plan."
+  },
+  {
+   "id": "ch12-m05",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "prepositions",
+   "prompt": "He has been absent ___ Monday.",
+   "options": [
+    "from",
+    "by",
+    "since",
+    "for"
+   ],
+   "answer": 2,
+   "explanation": "SINCE + a starting point (Monday) with the present perfect.",
+   "example": "I have been here since morning."
+  },
+  {
+   "id": "ch12-m06",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "pronouns",
+   "prompt": "Each student must bring ___ own calculator.",
+   "options": [
+    "their",
+    "there",
+    "they're",
+    "them"
+   ],
+   "answer": 0,
+   "explanation": "THEIR is the possessive form. THERE is a place. THEY'RE = they are. In modern English, THEIR is common after 'each student'.",
+   "example": "Every player brought their own bat."
+  },
+  {
+   "id": "ch12-m07",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "pronouns",
+   "prompt": "The dog wagged ___ tail.",
+   "options": [
+    "it is",
+    "it's",
+    "its'",
+    "its"
+   ],
+   "answer": 3,
+   "explanation": "ITS (no apostrophe) means 'belonging to it'. IT'S means 'it is'.",
+   "example": "The company changed its logo."
+  },
+  {
+   "id": "ch12-m08",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "word-order",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Where does Neha live?",
+    "You: ___"
+   ],
+   "options": [
+    "I don't know where she does live lives.",
+    "I don't know where lives she.",
+    "I don't know where she lives.",
+    "I don't know where does she live."
+   ],
+   "answer": 2,
+   "explanation": "Inside a statement (I don't know…), use normal order: where + subject + verb.",
+   "example": "I don't know what he wants."
+  },
+  {
+   "id": "ch12-m09",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "prepositions",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Do you want to join the political science club?",
+    "You: ___"
+   ],
+   "options": [
+    "Sorry, I'm not interested in politics.",
+    "Sorry, I'm not interesting in politics.",
+    "Sorry, I'm not interested for politics.",
+    "Sorry, I'm not interested on politics."
+   ],
+   "answer": 0,
+   "explanation": "Say INTERESTED IN. The person feels it → INTERESTED (not interesting).",
+   "example": "She is interested in photography."
+  },
+  {
+   "id": "ch12-m10",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "prepositions",
+   "prompt": "Choose the correct reply to a teacher.",
+   "context": [
+    "Teacher: You are twenty minutes late.",
+    "Student: ___"
+   ],
+   "options": [
+    "Sorry to late, ma'am. I got stuck in traffic.",
+    "Sorry for be late, ma'am. I got stuck in traffic.",
+    "Sorry for being late, ma'am. I got stuck on traffic.",
+    "Sorry for being late, ma'am. I got stuck in traffic."
+   ],
+   "answer": 3,
+   "explanation": "After a preposition (FOR), use verb-ing: for being late. Say STUCK IN traffic.",
+   "example": "Sorry for interrupting."
+  },
+  {
+   "id": "ch12-m11",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "articles",
+   "prompt": "Choose the best sentence for your self-introduction.",
+   "options": [
+    "I am second-year student of B.Sc. Physics, and I want to become teacher.",
+    "I am a second-year student of B.Sc. Physics, and I want become a teacher.",
+    "I am an second-year student of B.Sc. Physics, and I want to become a teacher.",
+    "I am a second-year student of B.Sc. Physics, and I want to become a teacher."
+   ],
+   "answer": 3,
+   "explanation": "Use A before a singular job or role (a student, a teacher). After WANT, use TO + base verb.",
+   "example": "I am a final-year student, and I want to be a lawyer."
+  },
+  {
+   "id": "ch12-m12",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "word-order",
+   "prompt": "Arrange the words: often / we / the / visit / temple / on Fridays",
+   "options": [
+    "We visit often the temple on Fridays.",
+    "Often we the temple visit on Fridays.",
+    "We visit the often temple on Fridays.",
+    "We often visit the temple on Fridays."
+   ],
+   "answer": 3,
+   "explanation": "Subject + frequency adverb + verb + object + time.",
+   "example": "They often eat out on Saturdays."
+  },
+  {
+   "id": "ch12-m13",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "word-order",
+   "prompt": "Arrange the words: me / the / she / showed / way",
+   "options": [
+    "She showed the way me.",
+    "She me showed the way.",
+    "Showed she me the way.",
+    "She showed me the way."
+   ],
+   "answer": 3,
+   "explanation": "With verbs like show, give, send: Subject + verb + person + thing.",
+   "example": "He gave me a pen."
+  },
+  {
+   "id": "ch12-m14",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "sva",
+   "prompt": "The quality of the canteen's food ___ improved.",
+   "options": [
+    "has",
+    "have",
+    "are",
+    "were"
+   ],
+   "answer": 0,
+   "explanation": "The subject is 'the quality' (singular), not 'food'. Use HAS.",
+   "example": "The price of the books has gone up."
+  },
+  {
+   "id": "ch12-m15",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "sva",
+   "prompt": "Bread and butter ___ my usual breakfast.",
+   "options": [
+    "is",
+    "are",
+    "have",
+    "were"
+   ],
+   "answer": 0,
+   "explanation": "When two nouns form one idea (bread and butter), use a singular verb.",
+   "example": "Rice and curry is my favourite meal."
+  },
+  {
+   "id": "ch12-m16",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "prepositions",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "She",
+    "is married",
+    "with",
+    "a doctor."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "She is married to a doctor.",
+   "explanation": "Say MARRIED TO someone: 'She is married to a doctor.'",
+   "example": "He is married to my cousin."
+  },
+  {
+   "id": "ch12-m17",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "pronouns",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Between you and I,",
+    "the test",
+    "was",
+    "very easy."
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "full": "Between you and me, the test was very easy.",
+   "explanation": "After a preposition (between), use object pronouns: 'Between you and me, the test was very easy.'",
+   "example": "This is between you and me."
+  },
+  {
+   "id": "ch12-m18",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "articles",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "He is",
+    "the best student",
+    "in a",
+    "class."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "He is the best student in the class.",
+   "explanation": "Use THE for a specific, known thing: 'He is the best student in the class.'",
+   "example": "She is the tallest girl in the team."
+  },
+  {
+   "id": "ch12-m19",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "prepositions",
+   "prompt": "I am waiting ___ the results.",
+   "options": [
+    "to",
+    "about",
+    "for",
+    "on"
+   ],
+   "answer": 2,
+   "explanation": "Say WAIT FOR someone or something.",
+   "example": "We are waiting for the bus."
+  },
+  {
+   "id": "ch12-m20",
+   "chapter": "ch12",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "be-present",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I am agreeing to you.",
+    "I am agree with you.",
+    "I agreed with you now.",
+    "I agree with you."
+   ],
+   "answer": 3,
+   "explanation": "AGREE is a verb. Do not add AM before it: I agree with you.",
+   "example": "We agree with the plan."
+  },
+  {
+   "id": "ch12-h01",
+   "chapter": "ch12",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "sva",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Either the students or the teacher is responsible for the keys.",
+    "Either the students or the teacher be responsible for the keys.",
+    "Either the students nor the teacher is responsible for the keys.",
+    "Either the students or the teacher are responsible for the keys."
+   ],
+   "answer": 0,
+   "explanation": "With EITHER … OR, the verb agrees with the nearer subject (the teacher → is).",
+   "example": "Either my parents or my brother is coming."
+  },
+  {
+   "id": "ch12-h02",
+   "chapter": "ch12",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "word-order",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "Not only did she won the debate, but she also got the best speaker award.",
+    "Not only did she win the debate, but she also got the best speaker award.",
+    "Not only she won the debate, but she also got the best speaker award.",
+    "Not only did she win the debate, but also she got the best speaker award also."
+   ],
+   "answer": 1,
+   "explanation": "When NOT ONLY starts the sentence, put DID/DOES/HAS before the subject: Not only did she win…",
+   "example": "Not only did he finish early, but he also helped others."
+  },
+  {
+   "id": "ch12-h03",
+   "chapter": "ch12",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "pronouns",
+   "prompt": "Neither of the boys brought ___ textbook.",
+   "options": [
+    "him",
+    "theirs",
+    "their own both",
+    "his"
+   ],
+   "answer": 3,
+   "explanation": "NEITHER OF + plural noun is singular in formal English, so use HIS (or 'his or her' for mixed groups).",
+   "example": "Each of the girls has her own locker."
+  },
+  {
+   "id": "ch12-h04",
+   "chapter": "ch12",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "articles",
+   "prompt": "___ honest person always tells the truth.",
+   "options": [
+    "An",
+    "Any a",
+    "A",
+    "The an"
+   ],
+   "answer": 0,
+   "explanation": "The H in 'honest' is silent → vowel sound → AN.",
+   "example": "He is an honest man."
+  },
+  {
+   "id": "ch12-h05",
+   "chapter": "ch12",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "word-order",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Could you tell me",
+    "what time",
+    "does the library",
+    "close?"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Could you tell me what time the library closes?",
+   "explanation": "In an indirect question, use statement order: 'Could you tell me what time the library closes?'",
+   "example": "Can you tell me where the bank is?"
+  },
+  {
+   "id": "ch12-h06",
+   "chapter": "ch12",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "sva",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "The list of",
+    "selected candidates",
+    "are",
+    "on the notice board."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "The list of selected candidates is on the notice board.",
+   "explanation": "The subject is 'the list' (singular): 'The list of selected candidates is on the notice board.'",
+   "example": "The box of chocolates is on the table."
+  },
+  {
+   "id": "ch12-h07",
+   "chapter": "ch12",
+   "difficulty": "hard",
+   "type": "complete_conversation",
+   "topic": "pronouns",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Who sent this email to the whole class?",
+    "Student: ___"
+   ],
+   "options": [
+    "It was me who send it, sir. Rahul only forwarded it.",
+    "It was I who sended it, sir. Rahul only forwarded it.",
+    "It was myself who sent it, sir. Rahul only forwarded it.",
+    "It was I who sent it, sir. Rahul only forwarded it."
+   ],
+   "answer": 3,
+   "explanation": "In formal English, 'It was I who…' is correct ('It was me' is common in speech). MYSELF cannot replace I here. SEND – sent.",
+   "example": "It was she who called."
+  },
+  {
+   "id": "ch12-h08",
+   "chapter": "ch12",
+   "difficulty": "hard",
+   "type": "appropriate_response",
+   "topic": "word-order",
+   "prompt": "Choose the best sentence for a formal application.",
+   "options": [
+    "I am writing to applying for the post of student coordinator.",
+    "I am writing for apply to the post of student coordinator.",
+    "I writing to apply for the post of student coordinator.",
+    "I am writing to apply for the post of student coordinator."
+   ],
+   "answer": 3,
+   "explanation": "Formal opening: I am writing to + base verb. APPLY FOR a post.",
+   "example": "I am writing to request a bonafide certificate."
+  },
+  {
+   "id": "ch12-h09",
+   "chapter": "ch12",
+   "difficulty": "hard",
+   "type": "arrange_words",
+   "topic": "word-order",
+   "prompt": "Arrange the words: rarely / have / such / I / a / seen / beautiful / campus",
+   "options": [
+    "Rarely have I seen a such beautiful campus.",
+    "Rarely I have seen such a beautiful campus.",
+    "Rarely have seen I such a beautiful campus.",
+    "Rarely have I seen such a beautiful campus."
+   ],
+   "answer": 3,
+   "explanation": "Negative adverb first → helping verb + subject (have I). Use SUCH A + adjective + noun.",
+   "example": "Never have I heard such a loud noise."
+  },
+  {
+   "id": "ch12-h10",
+   "chapter": "ch12",
+   "difficulty": "hard",
+   "type": "choose_tense",
+   "topic": "sva",
+   "prompt": "Ten kilometres ___ a long distance to walk every day.",
+   "options": [
+    "were",
+    "is",
+    "have",
+    "are"
+   ],
+   "answer": 1,
+   "explanation": "Amounts of distance, money or time as one total take a singular verb.",
+   "example": "Five hundred rupees is too much for a pen."
+  }
+ ]
+}

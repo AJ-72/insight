@@ -1,0 +1,897 @@
+{
+ "chapter": "ch13",
+ "title": "Understanding All Tenses",
+ "questions": [
+  {
+   "id": "ch13-e01",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "simple-present",
+   "prompt": "Our college ___ at 9:15 every day.",
+   "options": [
+    "started",
+    "starts",
+    "is starting",
+    "will have started"
+   ],
+   "answer": 1,
+   "explanation": "SIMPLE PRESENT for routines and timetables: every day → starts.",
+   "example": "The library opens at 8 every morning."
+  },
+  {
+   "id": "ch13-e02",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "present-continuous",
+   "prompt": "Please don't disturb me. I ___ an important email now.",
+   "options": [
+    "had written",
+    "write",
+    "wrote",
+    "am writing"
+   ],
+   "answer": 3,
+   "explanation": "PRESENT CONTINUOUS for an action happening now: am/is/are + verb-ing.",
+   "example": "She is talking to the principal now."
+  },
+  {
+   "id": "ch13-e03",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "simple-past",
+   "prompt": "Yesterday, we ___ a guest lecture on cyber security.",
+   "options": [
+    "attended",
+    "attend",
+    "will attend",
+    "are attending"
+   ],
+   "answer": 0,
+   "explanation": "SIMPLE PAST for a finished action at a past time (yesterday).",
+   "example": "Last week, we visited a factory."
+  },
+  {
+   "id": "ch13-e04",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "past-continuous",
+   "prompt": "At 10 p.m. last night, I ___ my notes.",
+   "options": [
+    "will revise",
+    "am revising",
+    "was revising",
+    "revise"
+   ],
+   "answer": 2,
+   "explanation": "PAST CONTINUOUS for an action in progress at a past time: was/were + verb-ing.",
+   "example": "At noon yesterday, we were eating lunch."
+  },
+  {
+   "id": "ch13-e05",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "future-will",
+   "prompt": "Don't worry. I ___ you the notes tomorrow.",
+   "options": [
+    "will give",
+    "have given",
+    "was giving",
+    "gave"
+   ],
+   "answer": 0,
+   "explanation": "SIMPLE FUTURE: will + base verb, for a promise about tomorrow.",
+   "example": "I will call you tonight."
+  },
+  {
+   "id": "ch13-e06",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "future-continuous",
+   "prompt": "This time tomorrow, we ___ to Kanyakumari.",
+   "options": [
+    "will be travelling",
+    "had travelled",
+    "travelled",
+    "travel"
+   ],
+   "answer": 0,
+   "explanation": "FUTURE CONTINUOUS for an action in progress at a future time: will be + verb-ing.",
+   "example": "At 9 a.m. tomorrow, I will be writing my exam."
+  },
+  {
+   "id": "ch13-e07",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "simple-present",
+   "prompt": "Water ___ at 100 degrees Celsius.",
+   "options": [
+    "boiled",
+    "will boiled",
+    "is boiling now",
+    "boils"
+   ],
+   "answer": 3,
+   "explanation": "SIMPLE PRESENT for scientific facts.",
+   "example": "The earth moves around the sun."
+  },
+  {
+   "id": "ch13-e08",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "present-continuous",
+   "prompt": "Look! It ___ again.",
+   "options": [
+    "is raining",
+    "rains",
+    "has rained since",
+    "rained"
+   ],
+   "answer": 0,
+   "explanation": "'Look!' shows the present moment → PRESENT CONTINUOUS.",
+   "example": "Listen! The bell is ringing."
+  },
+  {
+   "id": "ch13-e09",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "simple-past",
+   "prompt": "Gandhiji ___ born in 1869.",
+   "options": [
+    "has been",
+    "was",
+    "is",
+    "had been being"
+   ],
+   "answer": 1,
+   "explanation": "A finished historical fact → SIMPLE PAST.",
+   "example": "The college was founded in 1950."
+  },
+  {
+   "id": "ch13-e10",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "past-continuous",
+   "prompt": "While I ___ to college, I met my old teacher.",
+   "options": [
+    "walk",
+    "was walking",
+    "am walking",
+    "will walk"
+   ],
+   "answer": 1,
+   "explanation": "PAST CONTINUOUS for the longer background action, with WHILE.",
+   "example": "While we were playing, it started to rain."
+  },
+  {
+   "id": "ch13-e11",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "future-will",
+   "prompt": "I think the exam results ___ out next week.",
+   "options": [
+    "were coming",
+    "came",
+    "will come",
+    "have come"
+   ],
+   "answer": 2,
+   "explanation": "SIMPLE FUTURE after 'I think' for a prediction.",
+   "example": "I think it will be sunny tomorrow."
+  },
+  {
+   "id": "ch13-e12",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "simple-present",
+   "prompt": "Which sentence uses the simple present correctly?",
+   "options": [
+    "She teaching English at our college.",
+    "She is teach English at our college.",
+    "She teaches English at our college.",
+    "She teach English at our college."
+   ],
+   "answer": 2,
+   "explanation": "SIMPLE PRESENT with she: verb + -ES (teaches).",
+   "example": "He works in a bank."
+  },
+  {
+   "id": "ch13-e13",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "past-continuous",
+   "prompt": "Which sentence uses the past continuous correctly?",
+   "options": [
+    "They were practise when the coach arrived.",
+    "They practising when the coach arrived.",
+    "They were practising when the coach arrived.",
+    "They was practising when the coach arrived."
+   ],
+   "answer": 2,
+   "explanation": "PAST CONTINUOUS: were + verb-ing for they.",
+   "example": "We were waiting when the bus came."
+  },
+  {
+   "id": "ch13-e14",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "future-continuous",
+   "prompt": "Which sentence uses the future continuous correctly?",
+   "options": [
+    "At 8 p.m., I will be watch the final match.",
+    "At 8 p.m., I will watching the final match.",
+    "At 8 p.m., I will be watching the final match.",
+    "At 8 p.m., I am be watching the final match."
+   ],
+   "answer": 2,
+   "explanation": "FUTURE CONTINUOUS: will + be + verb-ing.",
+   "example": "Tomorrow evening, she will be studying."
+  },
+  {
+   "id": "ch13-e15",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "present-continuous",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: What are you doing these days? I never see you.",
+    "You: ___"
+   ],
+   "options": [
+    "I preparing for my lab exam.",
+    "I prepare now for my lab exam.",
+    "I'm preparing for my lab exam.",
+    "I'm prepared for my lab exam now ago."
+   ],
+   "answer": 2,
+   "explanation": "What are you doing (now)? → PRESENT CONTINUOUS: I'm + verb-ing.",
+   "example": "I'm making tea."
+  },
+  {
+   "id": "ch13-e16",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "simple-past",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: You weren't in college last week. Where were you?",
+    "You: ___"
+   ],
+   "options": [
+    "I have gone to my native place last week for a wedding.",
+    "I go to my native place for a wedding.",
+    "I was go to my native place for a wedding.",
+    "I went to my native place for a wedding."
+   ],
+   "answer": 3,
+   "explanation": "A finished past trip → SIMPLE PAST (went).",
+   "example": "I went to Chennai last week."
+  },
+  {
+   "id": "ch13-e17",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "appropriate_response",
+   "topic": "future-will",
+   "prompt": "Your friend is worried about a presentation. Choose the best reply.",
+   "context": [
+    "Friend: I'm so nervous about tomorrow's presentation.",
+    "You: ___"
+   ],
+   "options": [
+    "Relax. I'll practise with you this evening.",
+    "Relax. I practised with you this evening tomorrow.",
+    "Relax. I was practising with you this evening.",
+    "Relax. I'll practising with you this evening."
+   ],
+   "answer": 0,
+   "explanation": "An offer → I'LL + base verb.",
+   "example": "Don't worry. I'll help you."
+  },
+  {
+   "id": "ch13-e18",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "present-continuous",
+   "prompt": "Arrange the words: are / the / students / a / play / rehearsing",
+   "options": [
+    "The students are rehearsing a play.",
+    "Are the students a play rehearsing.",
+    "The students rehearsing are a play.",
+    "The students are a play rehearsing."
+   ],
+   "answer": 0,
+   "explanation": "PRESENT CONTINUOUS: Subject + are + verb-ing + object.",
+   "example": "The workers are building a wall."
+  },
+  {
+   "id": "ch13-e19",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "simple-past",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Last year,",
+    "our college",
+    "win",
+    "the football trophy."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Last year, our college won the football trophy.",
+   "explanation": "'Last year' → SIMPLE PAST: 'Last year, our college won the football trophy.'",
+   "example": "Last year, she won a scholarship."
+  },
+  {
+   "id": "ch13-e20",
+   "chapter": "ch13",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "future-will",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "Tomorrow",
+    "the principal",
+    "will announces",
+    "the results."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "Tomorrow the principal will announce the results.",
+   "explanation": "After WILL, use the base verb: 'Tomorrow the principal will announce the results.'",
+   "example": "The HOD will speak tomorrow."
+  },
+  {
+   "id": "ch13-m01",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "present-perfect",
+   "prompt": "I ___ my project report. Here it is.",
+   "options": [
+    "completed yesterday",
+    "am completing",
+    "have completed",
+    "will complete"
+   ],
+   "answer": 2,
+   "explanation": "PRESENT PERFECT (have/has + past participle) for a past action with a result now (here it is).",
+   "example": "I have lost my ID card. Can you help me?"
+  },
+  {
+   "id": "ch13-m02",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "past-perfect",
+   "prompt": "When I reached the bus stop, the bus ___ already ___.",
+   "options": [
+    "was / leaving",
+    "has / left",
+    "had / left",
+    "will / leave"
+   ],
+   "answer": 2,
+   "full": "When I reached the bus stop, the bus had already left.",
+   "explanation": "PAST PERFECT (had + past participle) for the earlier of two past actions.",
+   "example": "When we arrived, the show had already started."
+  },
+  {
+   "id": "ch13-m03",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "future-perfect",
+   "prompt": "By next May, I ___ my degree.",
+   "options": [
+    "will have completed",
+    "am completing",
+    "completed",
+    "complete"
+   ],
+   "answer": 0,
+   "explanation": "FUTURE PERFECT (will have + past participle) for an action finished before a future time.",
+   "example": "By 2030, they will have built the new campus."
+  },
+  {
+   "id": "ch13-m04",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "present-perfect",
+   "prompt": "She ___ in this college since 2015.",
+   "options": [
+    "taught",
+    "is teaching",
+    "teaches",
+    "has taught"
+   ],
+   "answer": 3,
+   "explanation": "SINCE + starting point, and it continues now → PRESENT PERFECT.",
+   "example": "He has worked here since 2010."
+  },
+  {
+   "id": "ch13-m05",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "We ___ just finished the practical exam.",
+   "options": [
+    "are",
+    "will",
+    "had been",
+    "have"
+   ],
+   "answer": 3,
+   "explanation": "JUST with the present perfect shows a very recent action: have just finished.",
+   "example": "She has just left."
+  },
+  {
+   "id": "ch13-m06",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "past-perfect",
+   "prompt": "I didn't watch the movie because I ___ seen it before.",
+   "options": [
+    "will have",
+    "have",
+    "had",
+    "was"
+   ],
+   "answer": 2,
+   "explanation": "Seeing it happened before the past decision → PAST PERFECT: had seen.",
+   "example": "She didn't come because she had eaten."
+  },
+  {
+   "id": "ch13-m07",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "future-perfect",
+   "prompt": "By the time you arrive, we ___ the hall.",
+   "options": [
+    "will have decorated",
+    "decorated",
+    "had decorated",
+    "decorate"
+   ],
+   "answer": 0,
+   "explanation": "Before a future moment (you arrive) → FUTURE PERFECT.",
+   "example": "By the time she comes, I will have cooked."
+  },
+  {
+   "id": "ch13-m08",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "past-perfect",
+   "prompt": "After the students ___ the paper, the invigilator collected it.",
+   "options": [
+    "will write",
+    "are writing",
+    "have written",
+    "had written"
+   ],
+   "answer": 3,
+   "explanation": "The earlier past action (writing) → PAST PERFECT.",
+   "example": "After he had eaten, he went to bed."
+  },
+  {
+   "id": "ch13-m09",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "present-perfect",
+   "prompt": "Which sentence uses the present perfect correctly?",
+   "options": [
+    "I have already paid the fees yesterday.",
+    "I have already pay the fees.",
+    "I have already paid the fees.",
+    "I already have pay the fees."
+   ],
+   "answer": 2,
+   "explanation": "PRESENT PERFECT: have + past participle (paid). Do not use it with 'yesterday'.",
+   "example": "We have already booked the tickets."
+  },
+  {
+   "id": "ch13-m10",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "past-perfect",
+   "prompt": "Which sentence uses the past perfect correctly?",
+   "options": [
+    "She told me that she had lose her phone.",
+    "She told me that she had lost her phone.",
+    "She told me that she was lost her phone.",
+    "She told me that she has lost her phone yesterday."
+   ],
+   "answer": 1,
+   "explanation": "In reported speech about an earlier past action, use HAD + past participle.",
+   "example": "He said that he had finished the work."
+  },
+  {
+   "id": "ch13-m11",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "future-perfect",
+   "prompt": "Which sentence uses the future perfect correctly?",
+   "options": [
+    "By December, we will have finished the syllabus.",
+    "By December, we have will finished the syllabus.",
+    "By December, we will have finish the syllabus.",
+    "By December, we will finished the syllabus."
+   ],
+   "answer": 0,
+   "explanation": "FUTURE PERFECT: will + have + past participle.",
+   "example": "By evening, I will have reached home."
+  },
+  {
+   "id": "ch13-m12",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "present-perfect",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Teacher: Have you got my email with the instructions?",
+    "Student: ___"
+   ],
+   "options": [
+    "Yes, I just have received it yesterday. Thank you!",
+    "Yes, I'm just received it. Thank you!",
+    "Yes, I've just received it. Thank you!",
+    "Yes, I've just receive it. Thank you!"
+   ],
+   "answer": 2,
+   "explanation": "PRESENT PERFECT with JUST: I've just + past participle.",
+   "example": "I've just seen your message."
+  },
+  {
+   "id": "ch13-m13",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "past-perfect",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Did you attend the online session?",
+    "You: ___"
+   ],
+   "options": [
+    "No, by the time I logged in, the session had end.",
+    "No, by the time I had log in, the session ended.",
+    "No, by the time I logged in, the session had ended.",
+    "No, by the time I logged in, the session has ended."
+   ],
+   "answer": 2,
+   "explanation": "The session ended before I logged in → PAST PERFECT for the earlier action: had ended.",
+   "example": "By the time I called, he had left."
+  },
+  {
+   "id": "ch13-m14",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "future-perfect",
+   "prompt": "Your teacher asks about your project timeline. Choose the best reply.",
+   "context": [
+    "Teacher: When will your survey be complete?",
+    "Student: ___"
+   ],
+   "options": [
+    "By Friday, we will collected all the data, ma'am.",
+    "By Friday, we have collected all the data, ma'am.",
+    "By Friday, we will have collected all the data, ma'am.",
+    "By Friday, we will have collect all the data, ma'am."
+   ],
+   "answer": 2,
+   "explanation": "BY + future time → FUTURE PERFECT: will have + past participle.",
+   "example": "By Monday, I will have finished the slides."
+  },
+  {
+   "id": "ch13-m15",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "past-perfect",
+   "prompt": "Arrange the words: had / I / before / the class / finished / homework / my",
+   "options": [
+    "I had finished my homework before the class.",
+    "I had my finished homework before the class.",
+    "I finished had my homework before the class.",
+    "Finished I had my homework before the class."
+   ],
+   "answer": 0,
+   "explanation": "PAST PERFECT: Subject + had + past participle + object.",
+   "example": "She had cooked dinner before we came."
+  },
+  {
+   "id": "ch13-m16",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "present-perfect",
+   "prompt": "Arrange the words: just / has / the bus / left",
+   "options": [
+    "Has just the bus left.",
+    "The bus has just left.",
+    "Just the bus has left.",
+    "The bus has left just."
+   ],
+   "answer": 1,
+   "explanation": "JUST goes between HAS and the past participle.",
+   "example": "The teacher has just arrived."
+  },
+  {
+   "id": "ch13-m17",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "past-perfect",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "The film",
+    "has started",
+    "when we",
+    "reached the theatre."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "The film had started when we reached the theatre.",
+   "explanation": "The film started before we reached (past) → PAST PERFECT: 'The film had started when we reached the theatre.'",
+   "example": "The class had begun when I entered."
+  },
+  {
+   "id": "ch13-m18",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "future-perfect",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "By next week,",
+    "the workers",
+    "will finished",
+    "the new lab."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "By next week, the workers will have finished the new lab.",
+   "explanation": "BY + future time → FUTURE PERFECT: will + HAVE + past participle. Correct: 'By next week, the workers will have finished the new lab.'",
+   "example": "By June, they will have finished the road."
+  },
+  {
+   "id": "ch13-m19",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "present-perfect",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "I",
+    "have seen",
+    "him",
+    "two days ago."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "I saw him two days ago.",
+   "explanation": "AGO needs the SIMPLE PAST: 'I saw him two days ago.'",
+   "example": "I saw her a week ago."
+  },
+  {
+   "id": "ch13-m20",
+   "chapter": "ch13",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "present-perfect",
+   "prompt": "___ you ever been to a national-level seminar?",
+   "options": [
+    "Did",
+    "Had been",
+    "Have",
+    "Were"
+   ],
+   "answer": 2,
+   "explanation": "Life experience question → PRESENT PERFECT: Have you ever been…?",
+   "example": "Have you ever met a famous writer?"
+  },
+  {
+   "id": "ch13-h01",
+   "chapter": "ch13",
+   "difficulty": "hard",
+   "type": "choose_tense",
+   "topic": "present-perfect-continuous",
+   "prompt": "I ___ for the bus for forty minutes, and it still hasn't come.",
+   "options": [
+    "waited",
+    "have been waiting",
+    "had waited",
+    "will wait"
+   ],
+   "answer": 1,
+   "explanation": "PRESENT PERFECT CONTINUOUS (have/has been + verb-ing) for an action that started in the past and is still continuing.",
+   "example": "She has been studying for three hours."
+  },
+  {
+   "id": "ch13-h02",
+   "chapter": "ch13",
+   "difficulty": "hard",
+   "type": "choose_tense",
+   "topic": "past-perfect-continuous",
+   "prompt": "The ground was wet because it ___ all night.",
+   "options": [
+    "had been raining",
+    "has been raining",
+    "will be raining",
+    "is raining"
+   ],
+   "answer": 0,
+   "explanation": "PAST PERFECT CONTINUOUS (had been + verb-ing) for a long action before a past moment, with a visible result then.",
+   "example": "His eyes were red because he had been crying."
+  },
+  {
+   "id": "ch13-h03",
+   "chapter": "ch13",
+   "difficulty": "hard",
+   "type": "choose_tense",
+   "topic": "future-perfect-continuous",
+   "prompt": "By next June, Ms Rao ___ at this college for twenty years.",
+   "options": [
+    "has been teaching",
+    "had taught",
+    "will teach",
+    "will have been teaching"
+   ],
+   "answer": 3,
+   "explanation": "FUTURE PERFECT CONTINUOUS (will have been + verb-ing) for the length of an activity up to a future point.",
+   "example": "By 2027, he will have been working here for ten years."
+  },
+  {
+   "id": "ch13-h04",
+   "chapter": "ch13",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "present-perfect-continuous",
+   "prompt": "You look tired. ___ you been working on your project all night?",
+   "options": [
+    "Were",
+    "Have",
+    "Did",
+    "Are"
+   ],
+   "answer": 1,
+   "explanation": "A recent long activity with a result now (you look tired) → PRESENT PERFECT CONTINUOUS: Have you been + verb-ing?",
+   "example": "Have you been running? You're out of breath."
+  },
+  {
+   "id": "ch13-h05",
+   "chapter": "ch13",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "past-perfect-continuous",
+   "prompt": "We ___ for two hours when the power came back.",
+   "options": [
+    "have been studying by candlelight",
+    "had been studying by candlelight",
+    "are studying by candlelight",
+    "will have studied by candlelight"
+   ],
+   "answer": 1,
+   "explanation": "A long action up to a moment in the past (the power came back) → PAST PERFECT CONTINUOUS.",
+   "example": "They had been playing for an hour when it started to rain."
+  },
+  {
+   "id": "ch13-h06",
+   "chapter": "ch13",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "future-perfect-continuous",
+   "prompt": "Which sentence uses the future perfect continuous correctly?",
+   "options": [
+    "By 6 p.m., I will have been drive for eight hours.",
+    "By 6 p.m., I will been driving for eight hours.",
+    "By 6 p.m., I will have been driving for eight hours.",
+    "By 6 p.m., I have been driving for eight hours tomorrow."
+   ],
+   "answer": 2,
+   "explanation": "FUTURE PERFECT CONTINUOUS: will + have + been + verb-ing.",
+   "example": "By noon, she will have been waiting for three hours."
+  },
+  {
+   "id": "ch13-h07",
+   "chapter": "ch13",
+   "difficulty": "hard",
+   "type": "complete_conversation",
+   "topic": "present-perfect-continuous",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: How long have you been learning Japanese?",
+    "You: ___"
+   ],
+   "options": [
+    "I've been learning it for six months, and I've finish two levels.",
+    "I'm learning it since six months, and I've finished two levels.",
+    "I've been learn it for six months, and I've finished two levels.",
+    "I've been learning it for six months, and I've finished two levels."
+   ],
+   "answer": 3,
+   "explanation": "Ongoing activity → have been + verb-ing + FOR. Completed amount → have + past participle (finished).",
+   "example": "I've been saving for a year, and I've saved ten thousand rupees."
+  },
+  {
+   "id": "ch13-h08",
+   "chapter": "ch13",
+   "difficulty": "hard",
+   "type": "appropriate_response",
+   "topic": "past-perfect-continuous",
+   "prompt": "Choose the best explanation for being late to the interview.",
+   "options": [
+    "I'm sorry. I had been wait at the wrong gate for twenty minutes before someone helped me.",
+    "I'm sorry. I had been waiting at the wrong gate for twenty minutes before someone helped me.",
+    "I'm sorry. I have been waiting at the wrong gate for twenty minutes before someone helped me.",
+    "I'm sorry. I was waited at the wrong gate for twenty minutes before someone helped me."
+   ],
+   "answer": 1,
+   "explanation": "A long past action before another past action (someone helped me) → HAD BEEN + verb-ing.",
+   "example": "I had been walking for an hour before I found the shop."
+  },
+  {
+   "id": "ch13-h09",
+   "chapter": "ch13",
+   "difficulty": "hard",
+   "type": "arrange_words",
+   "topic": "present-perfect-continuous",
+   "prompt": "Arrange the words: been / has / she / since / morning / practising",
+   "options": [
+    "She has been practising since morning.",
+    "She been has practising since morning.",
+    "She has practising been since morning.",
+    "Since she has been morning practising."
+   ],
+   "answer": 0,
+   "explanation": "PRESENT PERFECT CONTINUOUS: Subject + has + been + verb-ing + since…",
+   "example": "He has been typing since noon."
+  },
+  {
+   "id": "ch13-h10",
+   "chapter": "ch13",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "present-perfect-continuous",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "My sister",
+    "has been worked",
+    "in Dubai",
+    "for three years."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "My sister has been working in Dubai for three years.",
+   "explanation": "PRESENT PERFECT CONTINUOUS needs verb-ING: 'My sister has been working in Dubai for three years.'",
+   "example": "My uncle has been living in Pune for years."
+  }
+ ]
+}

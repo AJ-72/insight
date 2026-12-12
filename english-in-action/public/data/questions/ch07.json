@@ -1,0 +1,902 @@
+{
+ "chapter": "ch07",
+ "title": "What Did You Do Yesterday?",
+ "questions": [
+  {
+   "id": "ch07-e01",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "simple-past",
+   "prompt": "Yesterday, I ___ up at 6 a.m.",
+   "options": [
+    "wake",
+    "woke",
+    "waked",
+    "woken"
+   ],
+   "answer": 1,
+   "explanation": "WAKE is irregular: wake – woke – woken. Use WOKE for the simple past.",
+   "example": "I woke up late on Sunday."
+  },
+  {
+   "id": "ch07-e02",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "irregular-verbs",
+   "prompt": "We ___ dosas for breakfast.",
+   "options": [
+    "eated",
+    "eat",
+    "ate",
+    "eaten"
+   ],
+   "answer": 2,
+   "explanation": "EAT is irregular: eat – ate – eaten. Use ATE for the simple past.",
+   "example": "She ate an apple after class."
+  },
+  {
+   "id": "ch07-e03",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "simple-past",
+   "prompt": "I ___ my grandmother in the evening.",
+   "options": [
+    "visits",
+    "visit",
+    "visited",
+    "visiting"
+   ],
+   "answer": 2,
+   "explanation": "Regular verbs add -ED in the simple past: visit → visited.",
+   "example": "We visited the museum last week."
+  },
+  {
+   "id": "ch07-e04",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "be-past",
+   "prompt": "The college fest ___ really fun.",
+   "options": [
+    "were",
+    "was",
+    "is",
+    "be"
+   ],
+   "answer": 1,
+   "explanation": "We talk about a finished event. 'The college fest' is one event, so use WAS.",
+   "example": "The match was exciting."
+  },
+  {
+   "id": "ch07-e05",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "be-past",
+   "prompt": "My friends ___ at the beach on Sunday.",
+   "options": [
+    "were",
+    "was",
+    "be",
+    "are"
+   ],
+   "answer": 0,
+   "explanation": "'My friends' is plural, and Sunday is in the past. Use WERE.",
+   "example": "The children were in the park."
+  },
+  {
+   "id": "ch07-e06",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "irregular-verbs",
+   "prompt": "I ___ to the market with my father.",
+   "options": [
+    "goed",
+    "go",
+    "went",
+    "gone"
+   ],
+   "answer": 2,
+   "explanation": "GO is irregular: go – went – gone. Use WENT for the simple past.",
+   "example": "They went home early."
+  },
+  {
+   "id": "ch07-e07",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "irregular-verbs",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I bought a new pair of shoes tomorrow.",
+    "I bought a new pair of shoes yesterday.",
+    "I have bought a new pair of shoes yesterday.",
+    "I buyed a new pair of shoes yesterday."
+   ],
+   "answer": 1,
+   "explanation": "BUY is irregular: buy – bought – bought. Use the simple past, not the present perfect, with yesterday.",
+   "example": "She bought a book online."
+  },
+  {
+   "id": "ch07-e08",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "did",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I didn't went out last night.",
+    "I didn't go out last night.",
+    "I not go out last night.",
+    "I don't went out last night."
+   ],
+   "answer": 1,
+   "explanation": "Past negative: DIDN'T + base verb (go).",
+   "example": "We didn't watch TV yesterday."
+  },
+  {
+   "id": "ch07-e09",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "choose_sentence",
+   "topic": "simple-past",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "She stoped at the bakery on the way home.",
+    "She stopped at the bakery on the way home.",
+    "She stop at the bakery on the way home yesterday.",
+    "She stopping at the bakery on the way home."
+   ],
+   "answer": 1,
+   "explanation": "For short verbs that end in consonant-vowel-consonant, double the last letter: stop → stopped.",
+   "example": "The bus stopped near the gate."
+  },
+  {
+   "id": "ch07-e10",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "simple-past",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: What did you do yesterday evening?",
+    "You: ___"
+   ],
+   "options": [
+    "I was stay at home and watched a movie.",
+    "I stay at home and watched a movie.",
+    "I stayed at home and watch a movie.",
+    "I stayed at home and watched a movie."
+   ],
+   "answer": 3,
+   "explanation": "Both actions are in the past. Use the simple past for both: stayed, watched.",
+   "example": "I cleaned my room and read a book."
+  },
+  {
+   "id": "ch07-e11",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "complete_conversation",
+   "topic": "did",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Did you go to the gym yesterday?",
+    "You: ___"
+   ],
+   "options": [
+    "No, I wasn't. I was very tired.",
+    "No, I don't. I was very tired.",
+    "No, I didn't. I were very tired.",
+    "No, I didn't. I was very tired."
+   ],
+   "answer": 3,
+   "explanation": "'Did you…?' → 'No, I didn't.' With I, use WAS.",
+   "example": "Did you call her? – No, I didn't."
+  },
+  {
+   "id": "ch07-e12",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "appropriate_response",
+   "topic": "simple-past",
+   "prompt": "Choose the most natural reply.",
+   "context": [
+    "Friend: How was your weekend at your cousin's place?",
+    "You: ___"
+   ],
+   "options": [
+    "It was great! We played cricket and haved lunch together.",
+    "It was great! We play cricket and have lunch together.",
+    "It was great! We played cricket and had lunch together.",
+    "It was great! We playing cricket and had lunch together."
+   ],
+   "answer": 2,
+   "explanation": "Tell a past story with simple past verbs. HAVE – had – had.",
+   "example": "We sang songs and danced."
+  },
+  {
+   "id": "ch07-e13",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "simple-past",
+   "prompt": "Arrange the words: the / I / cleaned / room / yesterday",
+   "options": [
+    "Cleaned I the room yesterday.",
+    "I cleaned yesterday room the.",
+    "I the room cleaned yesterday.",
+    "I cleaned the room yesterday."
+   ],
+   "answer": 3,
+   "explanation": "Statement order: Subject + Verb + Object + Time.",
+   "example": "She washed the dishes yesterday."
+  },
+  {
+   "id": "ch07-e14",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "arrange_words",
+   "topic": "irregular-verbs",
+   "prompt": "Arrange the words: a / we / bus / took / to / Munnar",
+   "options": [
+    "Took we a bus to Munnar.",
+    "We took a bus to Munnar.",
+    "We took to a bus Munnar.",
+    "We a bus took to Munnar."
+   ],
+   "answer": 1,
+   "explanation": "Subject + Verb + Object + Place. TAKE – took – taken.",
+   "example": "They took a train to Chennai."
+  },
+  {
+   "id": "ch07-e15",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "simple-past",
+   "prompt": "Last Saturday, our class ___ a trip to the zoo.",
+   "options": [
+    "has",
+    "had",
+    "will have",
+    "have"
+   ],
+   "answer": 1,
+   "explanation": "'Last Saturday' is a finished past time. Use HAD.",
+   "example": "Last year, we had a picnic."
+  },
+  {
+   "id": "ch07-e16",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "choose_tense",
+   "topic": "irregular-verbs",
+   "prompt": "This morning, I ___ my phone on the bus.",
+   "options": [
+    "leave",
+    "left",
+    "will leave",
+    "leaved"
+   ],
+   "answer": 1,
+   "explanation": "'This morning' is finished. LEAVE – left – left.",
+   "example": "I left my umbrella at college."
+  },
+  {
+   "id": "ch07-e17",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "irregular-verbs",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "I",
+    "catched",
+    "the last bus",
+    "at 9 p.m."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "I caught the last bus at 9 p.m.",
+   "explanation": "CATCH is irregular: catch – caught – caught. Correct: 'I caught the last bus at 9 p.m.'",
+   "example": "He caught a cold."
+  },
+  {
+   "id": "ch07-e18",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "find_error",
+   "topic": "be-past",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "The roads",
+    "was",
+    "very crowded",
+    "yesterday."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "The roads were very crowded yesterday.",
+   "explanation": "'The roads' is plural, so use WERE: 'The roads were very crowded yesterday.'",
+   "example": "The shops were closed."
+  },
+  {
+   "id": "ch07-e19",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "did",
+   "prompt": "___ you finish your project yesterday?",
+   "options": [
+    "Have",
+    "Do",
+    "Did",
+    "Were"
+   ],
+   "answer": 2,
+   "explanation": "A past question with an action verb (finish): DID + subject + base verb.",
+   "example": "Did you pay the fees?"
+  },
+  {
+   "id": "ch07-e20",
+   "chapter": "ch07",
+   "difficulty": "easy",
+   "type": "fill_blank",
+   "topic": "irregular-verbs",
+   "prompt": "My brother ___ me a gift for my birthday.",
+   "options": [
+    "given",
+    "gave",
+    "gived",
+    "give"
+   ],
+   "answer": 1,
+   "explanation": "GIVE is irregular: give – gave – given. Use GAVE for the simple past.",
+   "example": "She gave me her notes."
+  },
+  {
+   "id": "ch07-m01",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "questions",
+   "prompt": "Which question is grammatically correct?",
+   "options": [
+    "Where did go you after the class?",
+    "Where did you went after the class?",
+    "Where you went after the class?",
+    "Where did you go after the class?"
+   ],
+   "answer": 3,
+   "explanation": "Past WH-question: WH-word + did + subject + base verb?",
+   "example": "What did you eat for lunch?"
+  },
+  {
+   "id": "ch07-m02",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "irregular-verbs",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "We sat in the front row and taken a lot of photos.",
+    "We sitted in the front row and taked a lot of photos.",
+    "We sat in the front row and took a lot of photos.",
+    "We sat in the front row and took a lot of photo."
+   ],
+   "answer": 2,
+   "explanation": "SIT – sat – sat. TAKE – took – taken. 'A lot of' + plural countable noun (photos).",
+   "example": "They sat near the window."
+  },
+  {
+   "id": "ch07-m03",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "past-continuous",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I was reading when the power went off.",
+    "I reading when the power went off.",
+    "I was read when the power went off.",
+    "I were reading when the power went off."
+   ],
+   "answer": 0,
+   "explanation": "For a longer past action interrupted by a short one, use WAS/WERE + verb-ing for the long action.",
+   "example": "She was cooking when the phone rang."
+  },
+  {
+   "id": "ch07-m04",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "past-continuous",
+   "prompt": "What ___ you doing at 8 o'clock last night?",
+   "options": [
+    "did",
+    "were",
+    "was",
+    "are"
+   ],
+   "answer": 1,
+   "explanation": "Past continuous question: WHAT + were + you + verb-ing?",
+   "example": "What were they doing at noon?"
+  },
+  {
+   "id": "ch07-m05",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "irregular-verbs",
+   "prompt": "I ___ my old school friend at the mall.",
+   "options": [
+    "meted",
+    "met",
+    "meet",
+    "meeted"
+   ],
+   "answer": 1,
+   "explanation": "MEET is irregular: meet – met – met.",
+   "example": "We met our teacher at the station."
+  },
+  {
+   "id": "ch07-m06",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "simple-past",
+   "prompt": "We ___ for the bus for forty minutes.",
+   "options": [
+    "waited",
+    "waits",
+    "wait",
+    "waiting"
+   ],
+   "answer": 0,
+   "explanation": "A finished past action: regular verb + ED (waited).",
+   "example": "I waited for my friend outside."
+  },
+  {
+   "id": "ch07-m07",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "did",
+   "prompt": "How ___ you get home after the event?",
+   "options": [
+    "do",
+    "did",
+    "was",
+    "were"
+   ],
+   "answer": 1,
+   "explanation": "Past WH-question with an action verb (get): HOW + did + subject + base verb?",
+   "example": "How did you travel to Bengaluru?"
+  },
+  {
+   "id": "ch07-m08",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "irregular-verbs",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: What happened at the farewell party?",
+    "You: ___"
+   ],
+   "options": [
+    "We sung, danced and eaten till midnight.",
+    "We sang, danced and eat till midnight.",
+    "We singed, danced and ate till midnight.",
+    "We sang, danced and ate till midnight."
+   ],
+   "answer": 3,
+   "explanation": "SING – sang – sung. EAT – ate – eaten. Use the simple past forms: sang, ate.",
+   "example": "We sang the college song."
+  },
+  {
+   "id": "ch07-m09",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "complete_conversation",
+   "topic": "past-continuous",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: I called you three times yesterday!",
+    "You: ___"
+   ],
+   "options": [
+    "Sorry, I was drive, so I couldn't answer.",
+    "Sorry, I driving, so I couldn't answer.",
+    "Sorry, I was driving, so I couldn't answer.",
+    "Sorry, I was driving, so I couldn't answered."
+   ],
+   "answer": 2,
+   "explanation": "An action in progress at a past moment: WAS + verb-ing. After COULDN'T, use the base verb.",
+   "example": "I was cooking, so I didn't hear the bell."
+  },
+  {
+   "id": "ch07-m10",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "questions",
+   "prompt": "You want to know about your friend's trip. Choose the best question.",
+   "context": [
+    "Friend: I just came back from Kodaikanal.",
+    "You: ___"
+   ],
+   "options": [
+    "How was the trip? What did you see there?",
+    "How was the trip? What did you saw there?",
+    "How was the trip? What you saw there?",
+    "How were the trip? What did you see there?"
+   ],
+   "answer": 0,
+   "explanation": "'The trip' is singular → WAS. Past WH-question: What + did + you + base verb (see)?",
+   "example": "How was the concert? Who did you go with?"
+  },
+  {
+   "id": "ch07-m11",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "appropriate_response",
+   "topic": "simple-past",
+   "prompt": "Your teacher asks about the college event. Choose the best reply.",
+   "context": [
+    "Teacher: How was the cultural event yesterday?",
+    "Student: ___"
+   ],
+   "options": [
+    "It goed very well, ma'am. More than 300 students took part.",
+    "It went very well, ma'am. More than 300 students take part yesterday.",
+    "It went very well, ma'am. More than 300 students taked part.",
+    "It went very well, ma'am. More than 300 students took part."
+   ],
+   "answer": 3,
+   "explanation": "GO – went. TAKE – took. Use simple past verbs for a finished event.",
+   "example": "The workshop went well."
+  },
+  {
+   "id": "ch07-m12",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "questions",
+   "prompt": "Arrange the words: did / what / you / time / reach / home",
+   "options": [
+    "Did what time you reach home?",
+    "What time did you reach home?",
+    "What did time you reach home?",
+    "What time you did reach home?"
+   ],
+   "answer": 1,
+   "explanation": "WH-question: What time + did + subject + base verb?",
+   "example": "What time did the class end?"
+  },
+  {
+   "id": "ch07-m13",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "arrange_words",
+   "topic": "past-continuous",
+   "prompt": "Arrange the words: was / it / when / raining / left / we",
+   "options": [
+    "When it was we left raining.",
+    "It was when raining we left.",
+    "It was raining when we left.",
+    "It raining was when we left."
+   ],
+   "answer": 2,
+   "explanation": "Long past action (was raining) + WHEN + short past action (we left).",
+   "example": "It was snowing when we arrived."
+  },
+  {
+   "id": "ch07-m14",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "past-continuous",
+   "prompt": "While I ___ to college, I saw an accident.",
+   "options": [
+    "walked",
+    "was walking",
+    "am walking",
+    "walk"
+   ],
+   "answer": 1,
+   "explanation": "WHILE + past continuous shows a longer action in progress when another action happened.",
+   "example": "While she was talking, the bell rang."
+  },
+  {
+   "id": "ch07-m15",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "choose_tense",
+   "topic": "simple-past",
+   "prompt": "I ___ the whole novel in two days last month.",
+   "options": [
+    "read",
+    "am reading",
+    "reads",
+    "have read"
+   ],
+   "answer": 0,
+   "explanation": "'Last month' is a finished time. READ is irregular: read – read – read (same spelling, different sound).",
+   "example": "She read the newspaper this morning."
+  },
+  {
+   "id": "ch07-m16",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "did",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "What",
+    "did you",
+    "bought",
+    "at the mall?"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "What did you buy at the mall?",
+   "explanation": "After DID, use the base verb: 'What did you buy at the mall?'",
+   "example": "What did you order?"
+  },
+  {
+   "id": "ch07-m17",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "irregular-verbs",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "My cousin",
+    "teached me",
+    "how to swim",
+    "last summer."
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "full": "My cousin taught me how to swim last summer.",
+   "explanation": "TEACH is irregular: teach – taught – taught. Correct: 'My cousin taught me how to swim last summer.'",
+   "example": "Our coach taught us a new game."
+  },
+  {
+   "id": "ch07-m18",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "find_error",
+   "topic": "past-continuous",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "When I called her,",
+    "she",
+    "was study",
+    "in the library."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "When I called her, she was studying in the library.",
+   "explanation": "Past continuous: WAS + verb-ing. Correct: 'When I called her, she was studying in the library.'",
+   "example": "When I arrived, they were eating."
+  },
+  {
+   "id": "ch07-m19",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "fill_blank",
+   "topic": "irregular-verbs",
+   "prompt": "The bus ___ late because of the traffic.",
+   "options": [
+    "comed",
+    "comes",
+    "come",
+    "came"
+   ],
+   "answer": 3,
+   "explanation": "COME is irregular: come – came – come. Use CAME for the simple past.",
+   "example": "The postman came at noon."
+  },
+  {
+   "id": "ch07-m20",
+   "chapter": "ch07",
+   "difficulty": "medium",
+   "type": "choose_sentence",
+   "topic": "simple-past",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "I studied for two hours and then went to bed.",
+    "I studied for two hours and then gone to bed.",
+    "I studyed for two hours and then went to bed.",
+    "I studied for two hours and then goes to bed."
+   ],
+   "answer": 0,
+   "explanation": "Consonant + Y becomes -IED: study → studied. GO → went.",
+   "example": "He tried hard and then rested."
+  },
+  {
+   "id": "ch07-h01",
+   "chapter": "ch07",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "past-continuous",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "While we were waiting for the bus, it was started to rain.",
+    "While we were wait for the bus, it started to rain.",
+    "While we were waiting for the bus, it started to rain.",
+    "While we waited for the bus, it was start to rain."
+   ],
+   "answer": 2,
+   "explanation": "WHILE + past continuous (were waiting) for the long action. Simple past (started) for the short action.",
+   "example": "While I was sleeping, someone knocked."
+  },
+  {
+   "id": "ch07-h02",
+   "chapter": "ch07",
+   "difficulty": "hard",
+   "type": "choose_sentence",
+   "topic": "past-perfect",
+   "prompt": "Which sentence is grammatically correct?",
+   "options": [
+    "When we reached the hall, the function had already begun.",
+    "When we reached the hall, the function has already begun.",
+    "When we reached the hall, the function had already began.",
+    "When we had reach the hall, the function already began."
+   ],
+   "answer": 0,
+   "explanation": "The function began before we reached. Use HAD + past participle (begun). BEGIN – began – begun.",
+   "example": "When I got there, the shop had closed."
+  },
+  {
+   "id": "ch07-h03",
+   "chapter": "ch07",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "irregular-verbs",
+   "prompt": "I ___ my phone on the floor, and the screen broke.",
+   "options": [
+    "droped",
+    "dropped",
+    "drop",
+    "dropping"
+   ],
+   "answer": 1,
+   "explanation": "DROP ends in consonant-vowel-consonant, so double the P: dropped.",
+   "example": "She dropped her keys."
+  },
+  {
+   "id": "ch07-h04",
+   "chapter": "ch07",
+   "difficulty": "hard",
+   "type": "fill_blank",
+   "topic": "past-continuous",
+   "prompt": "The students ___ when the principal walked in.",
+   "options": [
+    "are chatting",
+    "were chatting",
+    "chatted",
+    "chat"
+   ],
+   "answer": 1,
+   "explanation": "A longer action in progress (were chatting) was interrupted by a short action (walked in).",
+   "example": "We were laughing when the teacher entered."
+  },
+  {
+   "id": "ch07-h05",
+   "chapter": "ch07",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "irregular-verbs",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "We",
+    "had",
+    "a lot of fun and",
+    "spended all our money."
+   ],
+   "answer": 3,
+   "shuffle": false,
+   "full": "We had a lot of fun and spent all our money.",
+   "explanation": "SPEND is irregular: spend – spent – spent. Correct: 'We had a lot of fun and spent all our money.'",
+   "example": "I spent the evening with friends."
+  },
+  {
+   "id": "ch07-h06",
+   "chapter": "ch07",
+   "difficulty": "hard",
+   "type": "find_error",
+   "topic": "past-perfect",
+   "prompt": "Find the incorrect part of the sentence.",
+   "options": [
+    "I couldn't enter",
+    "the hostel because",
+    "I have forgotten",
+    "my key."
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "full": "I couldn't enter the hostel because I had forgotten my key.",
+   "explanation": "Forgetting the key happened before 'couldn't enter' (past). Use the past perfect: 'I couldn't enter the hostel because I had forgotten my key.'",
+   "example": "I missed the bus because I had overslept."
+  },
+  {
+   "id": "ch07-h07",
+   "chapter": "ch07",
+   "difficulty": "hard",
+   "type": "complete_conversation",
+   "topic": "past-continuous",
+   "prompt": "Choose the correct reply.",
+   "context": [
+    "Friend: Why didn't you reply to my messages last night?",
+    "You: ___"
+   ],
+   "options": [
+    "I watched the match with my roommates when the power was going off.",
+    "I watching the match with my roommates when the power went off.",
+    "I was watching the match with my roommates when the power went off.",
+    "I was watching the match with my roommates when the power was go off."
+   ],
+   "answer": 2,
+   "explanation": "Long action: WAS + verb-ing. Short action that interrupts: simple past (went off).",
+   "example": "I was cooking when the gas ran out."
+  },
+  {
+   "id": "ch07-h08",
+   "chapter": "ch07",
+   "difficulty": "hard",
+   "type": "appropriate_response",
+   "topic": "simple-past",
+   "prompt": "Choose the best summary of your day for your teacher's diary task.",
+   "options": [
+    "I attended three lectures, finish my lab record and practised for the debate.",
+    "I attend three lectures, finished my lab record and practise for the debate.",
+    "I attended three lectures, finished my lab record and practicing for the debate.",
+    "I attended three lectures, finished my lab record and practised for the debate."
+   ],
+   "answer": 3,
+   "explanation": "In a list of past actions, keep every verb in the simple past: attended, finished, practised.",
+   "example": "I woke early, revised Physics and went for a walk."
+  },
+  {
+   "id": "ch07-h09",
+   "chapter": "ch07",
+   "difficulty": "hard",
+   "type": "arrange_words",
+   "topic": "past-perfect",
+   "prompt": "Arrange the words: had / the / left / train / when / arrived / we",
+   "options": [
+    "The train left had when we arrived.",
+    "When the train had we arrived left.",
+    "The train had when left we arrived.",
+    "The train had left when we arrived."
+   ],
+   "answer": 3,
+   "explanation": "Earlier past action: had + past participle. Later past action: simple past.",
+   "example": "The film had started when we arrived."
+  },
+  {
+   "id": "ch07-h10",
+   "chapter": "ch07",
+   "difficulty": "hard",
+   "type": "choose_tense",
+   "topic": "past-continuous",
+   "prompt": "At this time yesterday, I ___ in a queue at the bank.",
+   "options": [
+    "have stood",
+    "stood",
+    "am standing",
+    "was standing"
+   ],
+   "answer": 3,
+   "explanation": "'At this time yesterday' is a point in the past. An action in progress at that point: WAS + verb-ing.",
+   "example": "At 7 p.m. yesterday, we were having dinner."
+  }
+ ]
+}

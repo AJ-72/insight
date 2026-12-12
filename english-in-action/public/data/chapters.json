@@ -22,7 +22,24 @@
   "because-since": "Because / Since / So",
   "pronouns": "Pronouns",
   "nouns": "Singular and plural nouns",
-  "word-order": "Word order"
+  "word-order": "Word order",
+  "past-continuous": "Past continuous",
+  "present-perfect-continuous": "Present perfect continuous",
+  "past-perfect-continuous": "Past perfect continuous",
+  "future-will": "Will / Shall",
+  "going-to": "Going to",
+  "future-forms": "Present continuous for future plans",
+  "future-continuous": "Future continuous",
+  "future-perfect": "Future perfect",
+  "future-perfect-continuous": "Future perfect continuous",
+  "ever-never": "Ever / Never / Already / Yet",
+  "irregular-verbs": "Irregular verbs",
+  "modals-advice": "Should / Must / Have to",
+  "adjectives": "Adjectives and comparison",
+  "frequency": "Frequency adverbs",
+  "articles": "Articles (a / an / the)",
+  "prepositions": "Prepositions",
+  "although": "Although / But / However"
  },
  "types": {
   "choose_sentence": "Choose the correct sentence",
@@ -293,14 +310,67 @@
    "number": 4,
    "title": "Explaining an Incomplete Assignment",
    "icon": "📂",
-   "status": "soon",
+   "status": "ready",
    "summary": "Ask for an extension and explain project delays.",
    "grammar": [
     "Has / Have / Had",
     "Present perfect",
     "Modal verbs",
     "Because / Although / Since"
-   ]
+   ],
+   "lesson": [
+    {
+     "title": "Has / Have + past participle",
+     "rule": "Use the present perfect for work done up to now: have/has + past participle. Use HAS with he, she, it and one group.",
+     "examples": [
+      "I have written the introduction.",
+      "Our group has finished part one."
+     ],
+     "mistake": [
+      "My partner have not sent it.",
+      "My partner has not sent it."
+     ]
+    },
+    {
+     "title": "Present continuous for work in progress",
+     "rule": "For work happening now or this week, use am/is/are + verb-ing.",
+     "examples": [
+      "I am working on the last chapter.",
+      "We are waiting for the lab results."
+     ],
+     "mistake": [
+      "I working on it now.",
+      "I am working on it now."
+     ]
+    },
+    {
+     "title": "Modals for requests and duties",
+     "rule": "Use MAY/COULD + base verb to ask politely. Use MUST for a firm rule. Use SHOULD HAVE + past participle for a past mistake.",
+     "examples": [
+      "Could I submit it on Monday?",
+      "You must submit it by 5 p.m.",
+      "I should have started earlier."
+     ],
+     "mistake": [
+      "You must to send it.",
+      "You must send it."
+     ]
+    },
+    {
+     "title": "Because / Since / Although",
+     "rule": "BECAUSE and SINCE give a reason. ALTHOUGH shows a surprising contrast. Never add SO or BUT to the same sentence. Use BECAUSE OF / DESPITE before a noun.",
+     "examples": [
+      "Although I started early, I couldn't finish.",
+      "Because of the rain, the event was cancelled."
+     ],
+     "mistake": [
+      "Although I tried, but I failed.",
+      "Although I tried, I failed."
+     ]
+    }
+   ],
+   "questionCount": 50,
+   "file": "data/questions/ch04.json"
   },
   {
    "id": "ch05",
@@ -308,14 +378,66 @@
    "number": 5,
    "title": "Talking to Friends About a Movie",
    "icon": "🎬",
-   "status": "soon",
+   "status": "ready",
    "summary": "Discuss films, actors and give recommendations.",
    "grammar": [
     "Simple past",
     "Present perfect",
     "Adjectives",
     "Opinion sentences"
-   ]
+   ],
+   "lesson": [
+    {
+     "title": "Talking about a film you saw",
+     "rule": "Use the simple past for a film you saw at a past time: watched, saw, went, liked.",
+     "examples": [
+      "We watched it last night.",
+      "I didn't understand the ending."
+     ],
+     "mistake": [
+      "Did you liked it?",
+      "Did you like it?"
+     ]
+    },
+    {
+     "title": "Have you seen…?",
+     "rule": "Use the present perfect (have + past participle) for experience with no time given. Use EVER in questions and NEVER for 'not at any time'.",
+     "examples": [
+      "Have you seen the new film?",
+      "I have never seen a 3D movie."
+     ],
+     "mistake": [
+      "I have watched it last week.",
+      "I watched it last week."
+     ]
+    },
+    {
+     "title": "-ED and -ING adjectives",
+     "rule": "-ING describes the thing (a boring film). -ED describes the person's feeling (I was bored).",
+     "examples": [
+      "The climax was exciting.",
+      "Everyone was excited."
+     ],
+     "mistake": [
+      "I was very interesting in the story.",
+      "I was very interested in the story."
+     ]
+    },
+    {
+     "title": "Comparing and giving opinions",
+     "rule": "Use -ER/MORE + THAN for two things, THE -EST/THE MOST for the top one. Give opinions with 'I think…', 'Personally, I found…'.",
+     "examples": [
+      "The book is better than the movie.",
+      "It was the most exciting film I have ever seen."
+     ],
+     "mistake": [
+      "It was more better than the first.",
+      "It was better than the first."
+     ]
+    }
+   ],
+   "questionCount": 50,
+   "file": "data/questions/ch05.json"
   },
   {
    "id": "ch06",
@@ -323,13 +445,66 @@
    "number": 6,
    "title": "Talking About Exams",
    "icon": "📚",
-   "status": "soon",
+   "status": "ready",
    "summary": "Talk about preparation, schedules and results.",
    "grammar": [
     "Present continuous",
     "Future tense",
     "Can / Should / Must"
-   ]
+   ],
+   "lesson": [
+    {
+     "title": "Present tenses for preparation",
+     "rule": "Simple present for timetables (the exam starts at 10). Present continuous for what you are doing these days (I am revising).",
+     "examples": [
+      "The exams start on 5th March.",
+      "I am preparing for my semester exams."
+     ],
+     "mistake": [
+      "The exam begin at ten.",
+      "The exam begins at ten."
+     ]
+    },
+    {
+     "title": "Will and going to",
+     "rule": "WILL for offers, promises and predictions after 'I think'. GOING TO for plans and for predictions from evidence.",
+     "examples": [
+      "I'll lend you my notes.",
+      "I'm going to revise this evening."
+     ],
+     "mistake": [
+      "I will passing the exam.",
+      "I will pass the exam."
+     ]
+    },
+    {
+     "title": "Should / Must / Don't have to",
+     "rule": "SHOULD = advice. MUST = strong rule. MUSTN'T = not allowed. DON'T HAVE TO = not necessary.",
+     "examples": [
+      "You should sleep well.",
+      "You mustn't use your phone.",
+      "You don't have to bring a calculator."
+     ],
+     "mistake": [
+      "You should to read it.",
+      "You should read it."
+     ]
+    },
+    {
+     "title": "Exam questions",
+     "rule": "Put the helping verb before the subject: When does the exam start? Inside 'Do you know…?', use statement order.",
+     "examples": [
+      "How many questions do we have to answer?",
+      "Do you know what time the exam finishes?"
+     ],
+     "mistake": [
+      "Where you are going to sit?",
+      "Where are you going to sit?"
+     ]
+    }
+   ],
+   "questionCount": 50,
+   "file": "data/questions/ch06.json"
   },
   {
    "id": "ch07",
@@ -337,13 +512,65 @@
    "number": 7,
    "title": "What Did You Do Yesterday?",
    "icon": "📅",
-   "status": "soon",
+   "status": "ready",
    "summary": "Describe yesterday, events and trips.",
    "grammar": [
     "Simple past",
     "Irregular verbs",
     "Did / Didn't"
-   ]
+   ],
+   "lesson": [
+    {
+     "title": "Regular past verbs",
+     "rule": "Add -ED: visit → visited. Double a final consonant after a short vowel: stop → stopped. Consonant + Y → -IED: study → studied.",
+     "examples": [
+      "I visited my grandmother.",
+      "The bus stopped at the gate."
+     ],
+     "mistake": [
+      "She stoped the car.",
+      "She stopped the car."
+     ]
+    },
+    {
+     "title": "Irregular past verbs",
+     "rule": "Learn the common ones: go–went, eat–ate, buy–bought, take–took, meet–met, catch–caught, teach–taught, spend–spent.",
+     "examples": [
+      "We went to the beach.",
+      "I bought a new bag."
+     ],
+     "mistake": [
+      "I catched the last bus.",
+      "I caught the last bus."
+     ]
+    },
+    {
+     "title": "Did / Didn't + base verb",
+     "rule": "Questions and negatives in the past use DID/DIDN'T + base verb.",
+     "examples": [
+      "What did you do yesterday?",
+      "I didn't go out."
+     ],
+     "mistake": [
+      "What did you bought?",
+      "What did you buy?"
+     ]
+    },
+    {
+     "title": "Past continuous",
+     "rule": "For an action in progress at a past moment, use was/were + verb-ing. With WHEN, the short action is simple past.",
+     "examples": [
+      "I was reading when the power went off.",
+      "At 8 p.m., we were having dinner."
+     ],
+     "mistake": [
+      "She was study in the library.",
+      "She was studying in the library."
+     ]
+    }
+   ],
+   "questionCount": 50,
+   "file": "data/questions/ch07.json"
   },
   {
    "id": "ch08",
@@ -351,13 +578,66 @@
    "number": 8,
    "title": "What Are You Going to Do This Weekend?",
    "icon": "🎒",
-   "status": "soon",
+   "status": "ready",
    "summary": "Make plans and arrangements.",
    "grammar": [
     "Will / Shall",
     "Going to",
     "Present continuous for future"
-   ]
+   ],
+   "lesson": [
+    {
+     "title": "Going to for plans",
+     "rule": "Use am/is/are + GOING TO + base verb for a plan you already made.",
+     "examples": [
+      "I'm going to visit my grandparents.",
+      "We aren't going to travel this weekend."
+     ],
+     "mistake": [
+      "We are going to watching a match.",
+      "We are going to watch a match."
+     ]
+    },
+    {
+     "title": "Will / Shall",
+     "rule": "WILL for decisions at the moment, promises and offers. SHALL I/WE…? for suggestions and offers.",
+     "examples": [
+      "I'll get the door.",
+      "Shall we go to the beach?",
+      "I won't be late."
+     ],
+     "mistake": [
+      "My friends will comes at five.",
+      "My friends will come at five."
+     ]
+    },
+    {
+     "title": "Present continuous for arrangements",
+     "rule": "For a fixed arrangement with a time, use the present continuous. For timetables, use the simple present.",
+     "examples": [
+      "I'm meeting Divya at 4 tomorrow.",
+      "The bus leaves at 7:30."
+     ],
+     "mistake": [
+      "I meeting her tomorrow.",
+      "I'm meeting her tomorrow."
+     ]
+    },
+    {
+     "title": "Future clauses",
+     "rule": "After IF, WHEN, AS SOON AS and UNLESS about the future, use the simple present.",
+     "examples": [
+      "If it rains, we will cancel the picnic.",
+      "I'll call you when I reach home."
+     ],
+     "mistake": [
+      "I'll tell you when I will reach.",
+      "I'll tell you when I reach."
+     ]
+    }
+   ],
+   "questionCount": 50,
+   "file": "data/questions/ch08.json"
   },
   {
    "id": "ch09",
@@ -365,14 +645,55 @@
    "number": 9,
    "title": "My Daily Routine",
    "icon": "⏰",
-   "status": "soon",
+   "status": "ready",
    "summary": "Describe your day, habits and hobbies.",
    "grammar": [
     "Simple present",
     "Do / Does",
     "S / ES rules",
     "Frequency adverbs"
-   ]
+   ],
+   "lesson": [
+    {
+     "title": "Simple present for routines",
+     "rule": "Use the simple present for habits. With he, she, it, add -S or -ES: works, goes, watches, studies.",
+     "examples": [
+      "I get up at six.",
+      "My mother makes breakfast.",
+      "She brushes her teeth twice a day."
+     ],
+     "mistake": [
+      "My roommate study late.",
+      "My roommate studies late."
+     ]
+    },
+    {
+     "title": "Do / Does",
+     "rule": "Questions: Do/Does + subject + base verb. Negatives: don't/doesn't + base verb.",
+     "examples": [
+      "Does your sister work in Kochi?",
+      "He doesn't eat meat."
+     ],
+     "mistake": [
+      "He doesn't eats meat.",
+      "He doesn't eat meat."
+     ]
+    },
+    {
+     "title": "Frequency adverbs",
+     "rule": "Always, usually, often, sometimes, rarely and never go before the main verb but after BE.",
+     "examples": [
+      "I always drink tea in the morning.",
+      "She is never late."
+     ],
+     "mistake": [
+      "We go often to the temple.",
+      "We often go to the temple."
+     ]
+    }
+   ],
+   "questionCount": 50,
+   "file": "data/questions/ch09.json"
   },
   {
    "id": "ch10",
@@ -380,13 +701,65 @@
    "number": 10,
    "title": "What Is Happening Right Now?",
    "icon": "👀",
-   "status": "soon",
+   "status": "ready",
    "summary": "Describe actions happening now.",
    "grammar": [
     "Present continuous",
     "Negatives",
     "Questions"
-   ]
+   ],
+   "lesson": [
+    {
+     "title": "Am / Is / Are + verb-ing",
+     "rule": "For actions happening now, use am/is/are + verb-ing. Look!, Listen!, now and at the moment are clues.",
+     "examples": [
+      "Look! The teacher is writing on the board.",
+      "I am listening to music."
+     ],
+     "mistake": [
+      "We are wait for the bus.",
+      "We are waiting for the bus."
+     ]
+    },
+    {
+     "title": "Spelling of -ing",
+     "rule": "Drop silent E (make → making). Double the last letter of short CVC verbs (run → running, sit → sitting). -IE → -YING (lie → lying).",
+     "examples": [
+      "He is making tea.",
+      "The children are sitting on the floor."
+     ],
+     "mistake": [
+      "She is writeing.",
+      "She is writing."
+     ]
+    },
+    {
+     "title": "Negatives and questions",
+     "rule": "Negative: isn't/aren't + verb-ing. Question: (WH-word) + am/is/are + subject + verb-ing?",
+     "examples": [
+      "What are you doing?",
+      "It isn't working."
+     ],
+     "mistake": [
+      "Who you are talking to?",
+      "Who are you talking to?"
+     ]
+    },
+    {
+     "title": "State verbs",
+     "rule": "Verbs for states (know, want, like, believe, belong, understand) are not normally continuous.",
+     "examples": [
+      "I know the answer.",
+      "This bag belongs to Ravi."
+     ],
+     "mistake": [
+      "I am wanting some water.",
+      "I want some water."
+     ]
+    }
+   ],
+   "questionCount": 50,
+   "file": "data/questions/ch10.json"
   },
   {
    "id": "ch11",
@@ -394,13 +767,65 @@
    "number": 11,
    "title": "Talking About Past Experiences",
    "icon": "🏆",
-   "status": "soon",
+   "status": "ready",
    "summary": "School memories, achievements and experiences.",
    "grammar": [
     "Present perfect",
     "Ever / Never / Already / Yet",
     "Past participles"
-   ]
+   ],
+   "lesson": [
+    {
+     "title": "Ever / Never / Already / Yet",
+     "rule": "EVER in questions, NEVER for 'not at any time', ALREADY in positive sentences, YET in questions and negatives.",
+     "examples": [
+      "Have you ever been to Hyderabad?",
+      "I haven't finished it yet."
+     ],
+     "mistake": [
+      "I haven't finished it already.",
+      "I haven't finished it yet."
+     ]
+    },
+    {
+     "title": "Present perfect or simple past?",
+     "rule": "Present perfect for experience with no time given. Simple past when you say WHEN it happened (in 2022, last year, ago).",
+     "examples": [
+      "I have visited the Taj Mahal twice.",
+      "I visited it in 2022."
+     ],
+     "mistake": [
+      "I have met him in 2023.",
+      "I met him in 2023."
+     ]
+    },
+    {
+     "title": "For and since",
+     "rule": "FOR + a length of time (for three years). SINCE + a starting point (since 2019). Both use the present perfect.",
+     "examples": [
+      "I have known Rahul since 2019.",
+      "She has worked here for three years."
+     ],
+     "mistake": [
+      "She has lived here since five years.",
+      "She has lived here for five years."
+     ]
+    },
+    {
+     "title": "Past participles",
+     "rule": "Learn them: seen, written, taken, won, run, forgotten, been, done, eaten.",
+     "examples": [
+      "She has written two stories.",
+      "We have taken many photos."
+     ],
+     "mistake": [
+      "We have took photos.",
+      "We have taken photos."
+     ]
+    }
+   ],
+   "questionCount": 50,
+   "file": "data/questions/ch11.json"
   },
   {
    "id": "ch12",
@@ -408,14 +833,68 @@
    "number": 12,
    "title": "Building Correct English Sentences",
    "icon": "🧱",
-   "status": "soon",
+   "status": "ready",
    "summary": "Word order, articles, prepositions and pronouns.",
    "grammar": [
     "S + V + O",
     "Articles",
     "Prepositions",
     "Pronouns"
-   ]
+   ],
+   "lesson": [
+    {
+     "title": "Word order",
+     "rule": "English order is Subject + Verb + Object + Place + Time. Do not put an adverb between a verb and its object.",
+     "examples": [
+      "My brother plays cricket every Sunday.",
+      "She speaks English very well."
+     ],
+     "mistake": [
+      "She speaks very well English.",
+      "She speaks English very well."
+     ]
+    },
+    {
+     "title": "Articles",
+     "rule": "A before a consonant SOUND, AN before a vowel SOUND (an hour, a university). THE for specific or unique things.",
+     "examples": [
+      "I saw an elephant.",
+      "She studies at a university.",
+      "The moon is bright."
+     ],
+     "mistake": [
+      "I need a umbrella.",
+      "I need an umbrella."
+     ]
+    },
+    {
+     "title": "Prepositions",
+     "rule": "AT + time, ON + day/date, IN + month/year. Learn pairs: good at, interested in, wait for, married to.",
+     "examples": [
+      "The class starts at 9.",
+      "I was born in 2006.",
+      "She is interested in music."
+     ],
+     "mistake": [
+      "She is married with a doctor.",
+      "She is married to a doctor."
+     ]
+    },
+    {
+     "title": "Pronouns",
+     "rule": "Subject: I, he, she, we, they. Object: me, him, her, us, them. Possessive: mine, yours, hers. ITS = belonging to it.",
+     "examples": [
+      "Ravi and I are in the same class.",
+      "Between you and me, it was easy."
+     ],
+     "mistake": [
+      "Me and my friend went.",
+      "My friend and I went."
+     ]
+    }
+   ],
+   "questionCount": 50,
+   "file": "data/questions/ch12.json"
   },
   {
    "id": "ch13",
@@ -423,11 +902,57 @@
    "number": 13,
    "title": "Understanding All Tenses",
    "icon": "⏳",
-   "status": "soon",
+   "status": "ready",
    "summary": "All 12 tenses, one by one and then mixed.",
    "grammar": [
     "12 tenses"
-   ]
+   ],
+   "lesson": [
+    {
+     "title": "Present tenses",
+     "rule": "Simple present: habits and facts. Present continuous: now. Present perfect: past with a result now. Present perfect continuous: started in the past and still going on.",
+     "examples": [
+      "She teaches English.",
+      "It is raining.",
+      "I have completed my report.",
+      "I have been waiting for forty minutes."
+     ],
+     "mistake": [
+      "I am waiting since 4 o'clock.",
+      "I have been waiting since 4 o'clock."
+     ]
+    },
+    {
+     "title": "Past tenses",
+     "rule": "Simple past: finished action. Past continuous: in progress at a past time. Past perfect: the earlier of two past actions. Past perfect continuous: a long action before a past moment.",
+     "examples": [
+      "We attended a lecture yesterday.",
+      "I was revising at 10 p.m.",
+      "The bus had left when I arrived.",
+      "The ground was wet because it had been raining."
+     ],
+     "mistake": [
+      "The film has started when we reached.",
+      "The film had started when we reached."
+     ]
+    },
+    {
+     "title": "Future tenses",
+     "rule": "Simple future: will + base verb. Future continuous: will be + verb-ing. Future perfect: will have + past participle. Future perfect continuous: will have been + verb-ing.",
+     "examples": [
+      "I will give you the notes.",
+      "This time tomorrow, we will be travelling.",
+      "By May, I will have completed my degree.",
+      "By June, she will have been teaching for 20 years."
+     ],
+     "mistake": [
+      "By next week, they will finished.",
+      "By next week, they will have finished."
+     ]
+    }
+   ],
+   "questionCount": 50,
+   "file": "data/questions/ch13.json"
   },
   {
    "id": "ch14",
@@ -435,12 +960,64 @@
    "number": 14,
    "title": "Asking Questions and Giving Answers",
    "icon": "❓",
-   "status": "soon",
+   "status": "ready",
    "summary": "WH-questions for plans, directions and events.",
    "grammar": [
     "Who / What / Where / When / Why / How",
     "Question word order"
-   ]
+   ],
+   "lesson": [
+    {
+     "title": "WH-words",
+     "rule": "WHO = person, WHAT = thing, WHERE = place, WHEN = time, WHY = reason, HOW = way. HOW MUCH (uncountable), HOW MANY (countable), HOW LONG (time), HOW FAR (distance).",
+     "examples": [
+      "Where is the auditorium?",
+      "How much is the bus fare?"
+     ],
+     "mistake": [
+      "How many money do you need?",
+      "How much money do you need?"
+     ]
+    },
+    {
+     "title": "Question word order",
+     "rule": "WH-word + helping verb (do/does/did/is/are/have) + subject + main verb. If WHO is the subject, no DO/DID: Who told you?",
+     "examples": [
+      "What does your father do?",
+      "Who told you about the change?"
+     ],
+     "mistake": [
+      "Why you are late?",
+      "Why are you late?"
+     ]
+    },
+    {
+     "title": "Polite indirect questions",
+     "rule": "After 'Could you tell me…' and 'Do you know…', use statement order.",
+     "examples": [
+      "Could you tell me where the exam cell is?",
+      "Do you know when the exam starts?"
+     ],
+     "mistake": [
+      "Can you tell me where is the ATM?",
+      "Can you tell me where the ATM is?"
+     ]
+    },
+    {
+     "title": "Question tags",
+     "rule": "Repeat the helping verb in the opposite form: You have submitted it, haven't you? Let's go, shall we?",
+     "examples": [
+      "You don't eat meat, do you?",
+      "She is coming, isn't she?"
+     ],
+     "mistake": [
+      "You have done it, didn't you?",
+      "You have done it, haven't you?"
+     ]
+    }
+   ],
+   "questionCount": 50,
+   "file": "data/questions/ch14.json"
   },
   {
    "id": "ch15",
@@ -448,11 +1025,62 @@
    "number": 15,
    "title": "The Ultimate English Conversation Challenge",
    "icon": "🚀",
-   "status": "soon",
+   "status": "ready",
    "summary": "Everything mixed. The hardest chapter.",
    "grammar": [
     "All topics"
-   ]
+   ],
+   "lesson": [
+    {
+     "title": "Check the subject",
+     "rule": "Find the real subject before you choose the verb: 'The captain, along with the players, has…', 'Everyone has…', 'My friends and I are…'.",
+     "examples": [
+      "Everyone has received the circular.",
+      "The list of names is on the board."
+     ],
+     "mistake": [
+      "The captain, with the players, have left.",
+      "The captain, with the players, has left."
+     ]
+    },
+    {
+     "title": "Check the time",
+     "rule": "Time words decide the tense: yesterday/ago → simple past; since/for → present perfect; by + future → future perfect.",
+     "examples": [
+      "I have been waiting since 4.",
+      "By ten, the movie will have ended."
+     ],
+     "mistake": [
+      "I am waiting for you since 4.",
+      "I have been waiting for you since 4."
+     ]
+    },
+    {
+     "title": "Check the linking words",
+     "rule": "Use ALTHOUGH or BUT, not both. Use BECAUSE or SO, not both. DESPITE + noun.",
+     "examples": [
+      "Although the bus was late, we reached on time."
+     ],
+     "mistake": [
+      "Even though I set an alarm, but I woke up late.",
+      "Even though I set an alarm, I woke up late."
+     ]
+    },
+    {
+     "title": "Advanced patterns",
+     "rule": "Inversion after negative starters (Not only did…, Hardly had…, No sooner had… than). Past regret: If I had…, I would have…; I wish I had….",
+     "examples": [
+      "No sooner had we arrived than it started raining.",
+      "If I had left earlier, I wouldn't have missed the train."
+     ],
+     "mistake": [
+      "Not only he plays the guitar…",
+      "Not only does he play the guitar…"
+     ]
+    }
+   ],
+   "questionCount": 50,
+   "file": "data/questions/ch15.json"
   }
  ]
 }
