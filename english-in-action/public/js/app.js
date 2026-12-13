@@ -306,23 +306,34 @@ function viewWelcome() {
     </section>
     <section class="card">
       <h2>Start practising</h2>
-      <p class="muted small">First time? Type your full name and choose any 4-digit PIN. The game gives you a roll number. Next time, use the same name and PIN.</p>
+      <div class="tabs" role="tablist" style="margin-top:8px">
+        <button type="button" data-mode="returning" class="active">Returning student</button>
+        <button type="button" data-mode="new">New student</button>
+      </div>
+      <p class="muted small" id="modeNote"></p>
       <form id="loginForm" autocomplete="on">
-        <label class="field"><span>Full name</span><input name="name" required minlength="2" maxlength="60" autocomplete="name" placeholder="e.g. Anjali Nair"></label>
-        <label class="field"><span>4-digit PIN</span><input name="pin" class="pin-input" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" placeholder="••••"></label>
+        <label class="field" id="nameField"><span>Full name</span><input name="name" maxlength="60" autocomplete="name" placeholder="e.g. Anjali Nair"></label>
+        <div class="field"><span>Sign in with</span>
+          <div class="tabs" style="margin:0">
+            <button type="button" data-type="mobile" class="active">📱 Mobile number</button>
+            <button type="button" data-type="email">✉️ Email</button>
+          </div>
+        </div>
+        <label class="field"><span id="idLabel">Mobile number</span><input name="id" required autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number"></label>
+        <label class="field"><span id="pinLabel">4-digit PIN</span><input name="pin" class="pin-input" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" placeholder="••••"></label>
         <div id="loginMsg"></div>
-        <button class="btn block" type="submit" id="loginBtn">Start</button>
+        <button class="btn block" type="submit" id="loginBtn">Sign in</button>
       </form>
       <p style="text-align:center;margin:14px 0 0"><a href="#" id="forgotLink">Forgot your PIN?</a></p>
       <div id="forgotBox" class="hidden" style="margin-top:12px">
         <div class="alert info">
           <b>Forgot your PIN?</b><br>
-          1. Type your full name below, as you registered it, and click <b>Request PIN reset</b>.<br>
+          1. Type the mobile number or email that you registered with, and click <b>Request PIN reset</b>.<br>
           2. Your teacher sees the request and resets your PIN.<br>
-          3. Then sign in with the same name and a <b>new</b> 4-digit PIN. Your roll number and results stay.
+          3. Then choose <b>Returning student</b> and sign in with a <b>new</b> 4-digit PIN. Your ID and results stay.
         </div>
         <form id="forgotForm" style="margin-top:10px">
-          <label class="field"><span>Full name</span><input name="name" required minlength="2" maxlength="60" placeholder="e.g. Anjali Nair"></label>
+          <label class="field"><span>Registered mobile number or email</span><input name="id" required maxlength="100" placeholder="Mobile number or email"></label>
           <div id="forgotMsg"></div>
           <button class="btn secondary block" type="submit" id="forgotBtn">Request PIN reset</button>
         </form>
@@ -338,46 +349,71 @@ function viewWelcome() {
   </div>
   <p class="footer"><a href="admin.html">Admin report</a></p>`, null);
 
-  $("#forgotLink").onclick = (ev) => {
-    ev.preventDefault();
-    $("#forgotBox").classList.toggle("hidden");
-    const typed = $("#loginForm input[name=name]").value;
-    if (typed) $("#forgotForm input[name=name]").value = typed;
+  const login = { mode: "returning", type: "mobile" };
+  const drawLogin = () => {
+    $$("[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === login.mode));
+    $$("[data-type]").forEach((b) => b.classList.toggle("active", b.dataset.type === login.type));
+    const isNew = login.mode === "new", isMobile = login.type === "mobile";
+    $("#nameField").classList.toggle("hidden", !isNew);
+    $("#loginForm input[name=name]").required = isNew;
+    $("#modeNote").textContent = isNew
+      ? "First time? Type your full name, your mobile number or email, and choose a 4-digit PIN. Do not use an easy PIN like 1234 or 0000."
+      : "Sign in with the mobile number or email that you registered with, and your PIN.";
+    $("#idLabel").textContent = isMobile ? "Mobile number" : "Email";
+    const idInput = $("#loginForm input[name=id]");
+    idInput.placeholder = isMobile ? "10-digit mobile number" : "you@example.com";
+    idInput.inputMode = isMobile ? "tel" : "email";
+    idInput.autocomplete = isMobile ? "tel" : "email";
+    idInput.type = isMobile ? "tel" : "email";
+    $("#pinLabel").textContent = isNew ? "Choose a 4-digit PIN" : "4-digit PIN";
+    $("#loginBtn").textContent = isNew ? "Register and start" : "Sign in";
+    $("#loginMsg").innerHTML = "";
   };
-  $("#forgotForm").addEventListener("submit", async (ev) => {
-    ev.preventDefault();
-    const name = new FormData(ev.target).get("name");
-    const msg = $("#forgotMsg"), btn = $("#forgotBtn");
-    btn.disabled = true;
-    try {
-      const r = await api("/forgot-pin", { method: "POST", body: JSON.stringify({ name }) });
-      msg.innerHTML = r.found
-        ? `<div class="alert ok">Request sent. Ask your teacher to reset your PIN. Then sign in with your name and a new PIN.</div><br>`
-        : `<div class="alert error">No student with this name is registered. Check the spelling, or sign in as a new student.</div><br>`;
-    } catch (e) {
-      msg.innerHTML = `<div class="alert error">${esc(e.status ? e.message : "Cannot connect. Check your internet and try again.")}</div><br>`;
-    }
-    btn.disabled = false;
-  });
+  $$("[data-mode]").forEach((b) => b.onclick = () => { login.mode = b.dataset.mode; drawLogin(); });
+  $$("[data-type]").forEach((b) => b.onclick = () => { login.type = b.dataset.type; $("#loginForm input[name=id]").value = ""; drawLogin(); });
+  drawLogin();
 
   $("#loginForm").addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const f = new FormData(ev.target);
-    const msg = $("#loginMsg"), btn = $("#loginBtn");
+    const msg = $("#loginMsg"), btn = $("#loginBtn"), label = btn.textContent;
     msg.innerHTML = ""; btn.disabled = true; btn.textContent = "Please wait…";
     try {
-      const data = await api("/login", { method: "POST", body: JSON.stringify({ name: f.get("name"), pin: f.get("pin") }) });
+      const data = await api("/login", { method: "POST", body: JSON.stringify({ mode: login.mode, type: login.type, id: f.get("id"), name: f.get("name"), pin: f.get("pin") }) });
       state.session = { token: data.token, student: data.student };
       store.set("eia.session", state.session);
       loadProfile();
-      if (data.created) state.notice = { kind: "ok", html: `🎉 Welcome, ${esc(data.student.name)}! Your roll number is <b>${esc(data.student.roll)}</b>. Write it down. Next time, sign in with the same name and PIN.` };
+      if (data.created) state.notice = { kind: "ok", html: `🎉 Welcome, ${esc(data.student.name)}! You are student number <b>${esc(data.student.roll)}</b>. Next time, choose <b>Returning student</b> and sign in with the same ${login.type === "mobile" ? "mobile number" : "email"} and PIN.` };
       else if (data.pinReset) state.notice = { kind: "ok", html: `🔑 Your new PIN is saved. Use it next time.` };
       else toast(`Welcome back, ${data.student.name}!`);
       await afterSignIn();
     } catch (e) {
       msg.innerHTML = `<div class="alert error">${esc(e.status ? e.message : "Cannot connect. Check your internet and try again.")}</div><br>`;
-      btn.disabled = false; btn.textContent = "Start";
+      btn.disabled = false; btn.textContent = label;
     }
+  });
+
+  $("#forgotLink").onclick = (ev) => {
+    ev.preventDefault();
+    $("#forgotBox").classList.toggle("hidden");
+    const typed = $("#loginForm input[name=id]").value;
+    if (typed) $("#forgotForm input[name=id]").value = typed;
+  };
+  $("#forgotForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const raw = String(new FormData(ev.target).get("id") || "").trim();
+    const type = raw.includes("@") ? "email" : "mobile";
+    const msg = $("#forgotMsg"), btn = $("#forgotBtn");
+    btn.disabled = true;
+    try {
+      const r = await api("/forgot-pin", { method: "POST", body: JSON.stringify({ type, id: raw }) });
+      msg.innerHTML = r.found
+        ? `<div class="alert ok">Request sent. Ask your teacher to reset your PIN. Then choose Returning student and sign in with a new PIN.</div><br>`
+        : `<div class="alert error">No student is registered with this ${esc(r.label)}. Check it, or register as a new student.</div><br>`;
+    } catch (e) {
+      msg.innerHTML = `<div class="alert error">${esc(e.status ? e.message : "Cannot connect. Check your internet and try again.")}</div><br>`;
+    }
+    btn.disabled = false;
   });
 }
 async function afterSignIn() {
@@ -427,7 +463,7 @@ function viewHome() {
   ${notice ? `<div class="alert ${notice.kind}" style="margin-bottom:14px">${notice.html}</div>` : ""}
   <div class="row" style="margin-bottom:14px">
     <div><h1>Hello, ${esc(p && state.session.student.name.split(" ")[0])} 👋</h1>
-    <p class="muted" style="margin:0">Roll no. ${esc(state.session.student.roll)} · Level: ${lvl.icon} ${lvl.name}</p></div>
+    <p class="muted" style="margin:0">Student no. ${esc(state.session.student.roll)} · Level: ${lvl.icon} ${lvl.name}</p></div>
     <span class="spacer"></span>
     <button class="btn ghost sm" id="signOut">Sign out</button>
   </div>

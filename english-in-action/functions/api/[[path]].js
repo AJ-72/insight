@@ -123,48 +123,77 @@ function dateRange(url) {
 }
 
 // ---------- student endpoints ----------
+// ---------- identity helpers ----------
+function normaliseLogin(type, raw) {
+  const v = String(raw || "").trim();
+  if (type === "mobile") {
+    let d = v.replace(/\D/g, "");
+    if (d.length === 12 && d.startsWith("91")) d = d.slice(2);
+    else if (d.length === 11 && d.startsWith("0")) d = d.slice(1);
+    if (!/^[6-9]\d{9}$/.test(d)) return { error: "Please enter a valid 10-digit Indian mobile number." };
+    return { key: `m:${d}`, contact: d, label: "mobile number" };
+  }
+  if (type === "email") {
+    const e = v.toLowerCase();
+    if (e.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) return { error: "Please enter a valid email address." };
+    return { key: `e:${e}`, contact: e, label: "email" };
+  }
+  return { error: "Choose mobile number or email." };
+}
+function weakPin(pin) {
+  if (/^(\d)\1{3}$/.test(pin)) return true;                       // 0000, 1111 …
+  if ("0123456789".includes(pin) || "9876543210".includes(pin)) return true; // 1234, 4321 …
+  return ["1212", "2580", "1004", "2000", "6969", "1122", "1313", "0852"].includes(pin);
+}
+
 async function login(request, env) {
   const b = await body(request);
-  const name = cleanName(b.name);
+  const mode = b.mode === "new" ? "new" : "returning";
+  const id = normaliseLogin(b.type, b.id);
+  if (id.error) return json({ error: id.error }, 400);
   const pin = String(b.pin || "");
-  if (name.length < 2 || name.length > 60) return json({ error: "Please enter your full name (2 to 60 letters)." }, 400);
   if (!/^\d{4}$/.test(pin)) return json({ error: "The PIN must be exactly 4 digits." }, 400);
 
-  const nameKey = name.toLowerCase();
-  const lockKey = `student:${nameKey}`;
+  const lockKey = `student:${id.key}`;
   const st = await lockState(env, lockKey);
   if (st.locked_until > Date.now()) {
-    return json({ error: `Too many wrong PINs. Try again after ${Math.ceil((st.locked_until - Date.now()) / 60000)} minutes, or ask your teacher to reset your PIN.` }, 429);
+    return json({ error: `Too many wrong PINs. Try again after ${Math.ceil((st.locked_until - Date.now()) / 60000)} minutes, or use "Forgot your PIN?".` }, 429);
   }
-
   const findStudent = () => env.DB.prepare(
-    "SELECT id, roll_no, name, pin_salt, pin_hash, pin_reset_until FROM students WHERE name_key = ?"
-  ).bind(nameKey).first();
+    "SELECT id, roll_no, name, pin_salt, pin_hash, pin_reset_until FROM students WHERE login_key = ?"
+  ).bind(id.key).first();
   let student = await findStudent();
   let created = false, pinReset = false;
 
-  if (!student) {
+  if (mode === "new") {
+    const name = cleanName(b.name);
+    if (name.length < 2 || name.length > 60) return json({ error: "Please enter your full name (2 to 60 letters)." }, 400);
+    if (student) return json({ error: `This ${id.label} is already registered. Choose "Returning student" and sign in with your PIN.` }, 409);
+    if (weakPin(pin)) return json({ error: "This PIN is too easy to guess (for example 1234 or 0000). Please choose a different 4-digit PIN." }, 400);
     const salt = randomHex(16);
     const hash = await hashPin(pin, salt);
-    // The next roll number is given in the same statement, so two new students never get the same number.
+    // The next ID number is given in the same statement, so two new students never get the same number.
     const res = await env.DB.prepare(
-      `INSERT INTO students (roll_no, name, name_key, pin_salt, pin_hash, created_at)
-       SELECT COALESCE(MAX(roll_no), 0) + 1, ?, ?, ?, ?, ? FROM students WHERE true
-       ON CONFLICT(name_key) DO NOTHING`
-    ).bind(name, nameKey, salt, hash, new Date().toISOString()).run();
+      `INSERT INTO students (roll_no, name, login_type, login_key, contact, pin_salt, pin_hash, created_at)
+       SELECT COALESCE(MAX(roll_no), 0) + 1, ?, ?, ?, ?, ?, ?, ? FROM students WHERE true
+       ON CONFLICT(login_key) DO NOTHING`
+    ).bind(name, b.type, id.key, id.contact, salt, hash, new Date().toISOString()).run();
+    if (!(res.meta && res.meta.changes === 1)) {
+      return json({ error: `This ${id.label} is already registered. Choose "Returning student" and sign in with your PIN.` }, 409);
+    }
     student = await findStudent();
-    created = !!(res.meta && res.meta.changes === 1);
-  }
-  if (!created) {
+    created = true;
+  } else {
+    if (!student) return json({ error: `No student is registered with this ${id.label}. Check it, or choose "New student".` }, 404);
     if (student.pin_reset_until > Date.now()) {
-      // The admin reset this PIN: the PIN typed now becomes the new PIN.
+      if (weakPin(pin)) return json({ error: "Your PIN reset is open. Please choose a new PIN that is not easy to guess (not 1234, 0000 …)." }, 400);
       const salt = randomHex(16);
       const hash = await hashPin(pin, salt);
       await env.DB.prepare("UPDATE students SET pin_salt = ?, pin_hash = ?, pin_reset_until = 0 WHERE id = ?")
         .bind(salt, hash, student.id).run();
       await clearFails(env, lockKey);
       await ensureRequests(env);
-      await env.DB.prepare("DELETE FROM pin_requests WHERE name_key = ?").bind(nameKey).run();
+      await env.DB.prepare("DELETE FROM pin_requests WHERE login_key = ?").bind(id.key).run();
       pinReset = true;
     } else {
       const hash = await hashPin(pin, student.pin_salt);
@@ -172,8 +201,8 @@ async function login(request, env) {
         const r = await registerFail(env, lockKey, STUDENT_MAX_FAILS);
         return json({
           error: r.locked
-            ? `Wrong PIN. This profile is locked for ${LOCK_MINUTES} minutes. If you forgot your PIN, ask your teacher to reset it.`
-            : `The name "${student.name}" is already registered and this PIN does not match. ${r.left} ${r.left === 1 ? "try" : "tries"} left. If you are a new student with the same name, add your surname or initial. If you forgot your PIN, ask your teacher to reset it.`,
+            ? `Wrong PIN. This profile is locked for ${LOCK_MINUTES} minutes. If you forgot your PIN, use "Forgot your PIN?".`
+            : `Wrong PIN. ${r.left} ${r.left === 1 ? "try" : "tries"} left. If you forgot your PIN, use "Forgot your PIN?".`,
         }, 401);
       }
       if (st.failed) await clearFails(env, lockKey);
@@ -252,20 +281,19 @@ async function myResults(request, env) {
 
 // A student who forgot the PIN asks for a reset. The admin sees the request in the report.
 async function ensureRequests(env) {
-  await env.DB.prepare("CREATE TABLE IF NOT EXISTS pin_requests (name_key TEXT PRIMARY KEY, requested_at INTEGER NOT NULL)").run();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS pin_requests (login_key TEXT PRIMARY KEY, requested_at INTEGER NOT NULL)").run();
 }
 async function forgotPin(request, env) {
   const b = await body(request);
-  const name = cleanName(b.name);
-  if (name.length < 2 || name.length > 60) return json({ error: "Please type your full name, as you registered it." }, 400);
-  const nameKey = name.toLowerCase();
+  const id = normaliseLogin(b.type, b.id);
+  if (id.error) return json({ error: id.error }, 400);
   await ensureRequests(env);
-  const s = await env.DB.prepare("SELECT id FROM students WHERE name_key = ?").bind(nameKey).first();
+  const s = await env.DB.prepare("SELECT id FROM students WHERE login_key = ?").bind(id.key).first();
   if (s) {
-    await env.DB.prepare("INSERT INTO pin_requests (name_key, requested_at) VALUES (?, ?) ON CONFLICT(name_key) DO UPDATE SET requested_at = excluded.requested_at")
-      .bind(nameKey, Date.now()).run();
+    await env.DB.prepare("INSERT INTO pin_requests (login_key, requested_at) VALUES (?, ?) ON CONFLICT(login_key) DO UPDATE SET requested_at = excluded.requested_at")
+      .bind(id.key, Date.now()).run();
   }
-  return json({ ok: true, found: !!s });
+  return json({ ok: true, found: !!s, label: id.label });
 }
 
 // ---------- admin endpoints ----------
@@ -276,8 +304,9 @@ async function adminReport(request, env) {
   const { from, to } = dateRange(url);
   await ensureRequests(env);
   const students = (await env.DB.prepare(
-    `SELECT s.id, s.roll_no AS roll, s.name, s.created_at AS createdAt, s.pin_reset_until AS pinResetUntil, p.requested_at AS resetRequestedAt
-     FROM students s LEFT JOIN pin_requests p ON p.name_key = s.name_key ORDER BY s.roll_no`
+    `SELECT s.id, s.roll_no AS roll, s.name, s.login_type AS loginType, s.contact, s.created_at AS createdAt,
+            s.pin_reset_until AS pinResetUntil, p.requested_at AS resetRequestedAt
+     FROM students s LEFT JOIN pin_requests p ON p.login_key = s.login_key ORDER BY s.roll_no`
   ).all()).results;
   const days = (await env.DB.prepare(
     `SELECT student_id AS studentId, play_date AS date, COUNT(*) AS quizzes, SUM(total) AS questions, SUM(correct) AS correct,
@@ -294,7 +323,7 @@ async function adminExport(request, env) {
   const { from, to } = dateRange(url);
   const format = url.searchParams.get("format") === "csv" ? "csv" : "json";
   const rows = (await env.DB.prepare(
-    `SELECT r.play_date AS date, s.roll_no AS roll, s.name, r.created_at AS finishedAt, r.mode, r.chapter, r.difficulty,
+    `SELECT r.play_date AS date, s.roll_no AS studentId, s.name, s.contact, r.created_at AS finishedAt, r.mode, r.chapter, r.difficulty,
             r.total, r.correct, r.accuracy, r.score, r.max_score AS maxScore, r.duration_sec AS durationSec, r.topics
      FROM results r JOIN students s ON s.id = r.student_id
      WHERE r.play_date BETWEEN ? AND ? ORDER BY r.play_date, s.roll_no, r.created_at`
@@ -306,7 +335,7 @@ async function adminExport(request, env) {
       headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...disp },
     });
   }
-  const cols = ["date", "roll", "name", "finishedAt", "mode", "chapter", "difficulty", "total", "correct", "accuracy", "score", "maxScore", "durationSec"];
+  const cols = ["date", "studentId", "name", "contact", "finishedAt", "mode", "chapter", "difficulty", "total", "correct", "accuracy", "score", "maxScore", "durationSec"];
   const esc = (v) => {
     let s = v == null ? "" : String(v);
     if (/^[=+\-@]/.test(s)) s = "'" + s; // stop spreadsheet formulas
@@ -324,10 +353,10 @@ async function adminResetPin(request, env) {
   const until = Date.now() + RESET_HOURS * 3600000;
   const res = await env.DB.prepare("UPDATE students SET pin_reset_until = ? WHERE id = ?").bind(until, id).run();
   if (!res.meta || res.meta.changes !== 1) return json({ error: "Student not found." }, 404);
-  const s = await env.DB.prepare("SELECT name, name_key, roll_no FROM students WHERE id = ?").bind(id).first();
-  await clearFails(env, `student:${s.name_key}`);
+  const s = await env.DB.prepare("SELECT name, login_key, roll_no FROM students WHERE id = ?").bind(id).first();
+  await clearFails(env, `student:${s.login_key}`);
   await env.DB.prepare("DELETE FROM sessions WHERE student_id = ?").bind(id).run();
   await ensureRequests(env);
-  await env.DB.prepare("DELETE FROM pin_requests WHERE name_key = ?").bind(s.name_key).run();
+  await env.DB.prepare("DELETE FROM pin_requests WHERE login_key = ?").bind(s.login_key).run();
   return json({ ok: true, name: s.name, roll: s.roll_no, until });
 }

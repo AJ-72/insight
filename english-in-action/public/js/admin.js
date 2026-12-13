@@ -74,7 +74,9 @@ function render() {
   });
   if (search) {
     const q = search.trim().toLowerCase();
-    rows = rows.filter((r) => r.s.name.toLowerCase().includes(q) || String(r.s.roll) === q);
+    const digits = q.replace(/\D/g, "");
+    rows = rows.filter((r) => r.s.name.toLowerCase().includes(q) || String(r.s.roll) === q
+      || (r.s.contact || "").toLowerCase().includes(q) || (digits.length >= 4 && (r.s.contact || "").includes(digits)));
   }
   const sorters = {
     roll: (a, b) => a.s.roll - b.s.roll,
@@ -94,7 +96,7 @@ function render() {
 
   const requests = data.students.filter((s) => s.resetRequestedAt && !(s.pinResetUntil > Date.now()));
   root.innerHTML = `
-    ${requests.length ? `<div class="alert error" style="margin-bottom:12px">🔑 ${requests.length} student${requests.length === 1 ? " asks" : "s ask"} for a PIN reset: ${requests.map((s) => `<button class="btn ghost sm" data-student="${s.id}" style="min-height:0;padding:2px 6px">Roll ${esc(s.roll)} · ${esc(s.name)}</button>`).join(" ")}</div>` : ""}
+    ${requests.length ? `<div class="alert error" style="margin-bottom:12px">🔑 ${requests.length} student${requests.length === 1 ? " asks" : "s ask"} for a PIN reset: ${requests.map((s) => `<button class="btn ghost sm" data-student="${s.id}" style="min-height:0;padding:2px 6px">ID ${esc(s.roll)} · ${esc(s.name)} · ${esc(s.contact)}</button>`).join(" ")}</div>` : ""}
     <div class="row" style="margin-bottom:12px">
       <h1 style="margin:0">Daily practice report</h1><span class="spacer"></span>
       <button class="btn secondary sm" id="csvBtn">⬇ CSV</button>
@@ -110,9 +112,9 @@ function render() {
       <form class="row" id="filters">
         <label class="field" style="margin:0"><span>From</span><input type="date" name="from" value="${range.from}"></label>
         <label class="field" style="margin:0"><span>To</span><input type="date" name="to" value="${range.to}"></label>
-        <label class="field" style="margin:0;flex:1;min-width:180px"><span>Search name or roll no.</span><input name="q" value="${esc(search)}" placeholder="Type to filter"></label>
+        <label class="field" style="margin:0;flex:1;min-width:180px"><span>Search name, ID, mobile or email</span><input name="q" value="${esc(search)}" placeholder="Type to filter"></label>
         <label class="field" style="margin:0"><span>Sort by</span><select name="sort">
-          <option value="roll" ${sortBy === "roll" ? "selected" : ""}>Roll number</option>
+          <option value="roll" ${sortBy === "roll" ? "selected" : ""}>Student ID</option>
           <option value="name" ${sortBy === "name" ? "selected" : ""}>Name</option>
           <option value="days" ${sortBy === "days" ? "selected" : ""}>Days played</option>
           <option value="accuracy" ${sortBy === "accuracy" ? "selected" : ""}>Accuracy</option>
@@ -124,11 +126,11 @@ function render() {
     </div>
     <div class="table-wrap" style="margin-top:14px">
       <table class="report">
-        <thead><tr><th>Roll<br>no.</th><th class="name">Student</th><th>Days<br>played</th><th>Quizzes</th><th>Accuracy</th><th>Score</th>${dates.map((d) => `<th${d === today ? ' style="color:var(--brand)"' : ""}>${label(d)}</th>`).join("")}</tr></thead>
+        <thead><tr><th>ID</th><th class="name">Student</th><th>Days<br>played</th><th>Quizzes</th><th>Accuracy</th><th>Score</th>${dates.map((d) => `<th${d === today ? ' style="color:var(--brand)"' : ""}>${label(d)}</th>`).join("")}</tr></thead>
         <tbody>
           ${rows.length ? rows.map((r) => `<tr>
             <td><b>${esc(r.s.roll)}</b></td>
-            <td class="name"><button class="btn ghost sm" data-student="${r.s.id}" style="padding:4px 6px;min-height:0;font-weight:700;color:var(--ink)">${esc(r.s.name)}</button>${r.s.pinResetUntil > Date.now() ? `<br><span class="pill medium">PIN reset open</span>` : r.s.resetRequestedAt ? `<br><span class="pill hard">Asks for PIN reset</span>` : ""}</td>
+            <td class="name"><button class="btn ghost sm" data-student="${r.s.id}" style="padding:4px 6px;min-height:0;font-weight:700;color:var(--ink)">${esc(r.s.name)}</button><br><span class="small muted">${r.s.loginType === "email" ? "✉️" : "📱"} ${esc(r.s.contact)}</span>${r.s.pinResetUntil > Date.now() ? `<br><span class="pill medium">PIN reset open</span>` : r.s.resetRequestedAt ? `<br><span class="pill hard">Asks for PIN reset</span>` : ""}</td>
             <td>${r.daysPlayed}/${dates.length}</td><td>${r.quizzes}</td><td>${r.questions ? r.accuracy + "%" : "—"}</td><td>${r.score}</td>
             ${dates.map((d) => {
               const c = cell[`${r.s.id}|${d}`];
@@ -155,7 +157,7 @@ function render() {
     const s = data.students.find((x) => x.id === +td.dataset.s);
     const c = cell[`${td.dataset.s}|${td.dataset.d}`];
     document.getElementById("detail").innerHTML = `<div class="card" style="margin-top:14px">
-      <h3>Roll no. ${esc(s.roll)} · ${esc(s.name)} · ${esc(td.dataset.d)}</h3>
+      <h3>ID ${esc(s.roll)} · ${esc(s.name)} · ${esc(td.dataset.d)}</h3>
       <p>Quizzes: <b>${c.quizzes}</b> · Questions: <b>${c.questions}</b> · Correct: <b>${c.correct}</b> (${pct(c.correct, c.questions)}%)<br>
       Total score: <b>${c.score}</b> of ${c.maxScore} · Best quiz score: <b>${c.bestScore}</b> · Time: <b>${Math.round(c.seconds / 60)} min</b></p>
       <p class="small muted">Download the CSV for each quiz: chapter, mode, difficulty and time.</p></div>`;
@@ -168,16 +170,16 @@ function studentPanel(id) {
   const open = s.pinResetUntil > Date.now();
   const box = document.getElementById("detail");
   box.innerHTML = `<div class="card" style="margin-top:14px">
-    <h3>Roll no. ${esc(s.roll)} · ${esc(s.name)}</h3>
-    <p class="small muted">Registered on ${esc(String(s.createdAt).slice(0, 10))}.</p>
+    <h3>ID ${esc(s.roll)} · ${esc(s.name)}</h3>
+    <p class="small muted">${s.loginType === "email" ? "Email" : "Mobile"}: <b>${esc(s.contact)}</b> · Registered on ${esc(String(s.createdAt).slice(0, 10))}.</p>
     ${s.resetRequestedAt && !open ? `<div class="alert error">This student asked for a PIN reset on ${esc(new Date(s.resetRequestedAt).toLocaleString("en-IN"))}.</div><br>` : ""}
-    ${open ? `<div class="alert info">PIN reset is open until ${esc(new Date(s.pinResetUntil).toLocaleString("en-IN"))}. Tell the student to sign in with the name <b>${esc(s.name)}</b> and a new 4-digit PIN.</div>` : ""}
-    <p class="small">Forgot PIN? Click <b>Reset PIN</b>. For the next 24 hours, the student signs in with the same name and a new PIN, and that PIN is saved. The roll number and all results stay.</p>
+    ${open ? `<div class="alert info">PIN reset is open until ${esc(new Date(s.pinResetUntil).toLocaleString("en-IN"))}. Tell the student to choose <b>Returning student</b> and sign in with <b>${esc(s.contact)}</b> and a new 4-digit PIN.</div>` : ""}
+    <p class="small">Forgot PIN? Click <b>Reset PIN</b>. For the next 24 hours, the student signs in with the same mobile number or email and a new PIN, and that PIN is saved. The ID and all results stay.</p>
     <button class="btn accent sm" id="resetBtn">${open ? "Reset PIN again" : "Reset PIN"}</button>
     <span id="resetMsg" class="small" style="margin-left:8px"></span>
   </div>`;
   document.getElementById("resetBtn").onclick = async () => {
-    if (!confirm(`Reset the PIN for roll no. ${s.roll}, ${s.name}?`)) return;
+    if (!confirm(`Reset the PIN for ID ${s.roll}, ${s.name} (${s.contact})?`)) return;
     try {
       const res = await call("/api/admin/reset-pin", { method: "POST", body: JSON.stringify({ studentId: s.id }) });
       const out = await res.json();

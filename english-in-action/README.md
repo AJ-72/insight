@@ -52,7 +52,7 @@ Columns of the `results` table: `play_date` is the date in India time (YYYY-MM-D
 4. Open the database. Go to the **Console** tab.
 5. Copy all the text of `schema.sql`, paste it into the console, and click **Execute**.
 
-To delete all data and start again from roll number 1 (for example, after tests), paste `reset-database.sql` instead.
+To delete all data and start again from Student ID 1 (for example, after tests), paste `reset-database.sql` instead.
 It deletes every student and every result. This cannot be undone.
 
 ### 2. Make the Pages project
@@ -97,20 +97,22 @@ The limits reset at 05:30 India time (00:00 UTC). If a limit is reached, the gam
 
 ## How student sign-in works
 
-- A student types their full name and a 4-digit PIN. There is no roll number field.
-- The first time, the system makes a profile and gives the next roll number (1, 2, 3 …). The game shows it to the student.
-- Later, the same name (capital letters do not matter) needs the same PIN.
-- Each name can register only one time. A new student with the same name must add a surname or initial.
+- The sign-in page has two choices: **Returning student** and **New student**.
+- **New student:** full name + mobile number OR email + a 4-digit PIN. Easy PINs (0000, 1111, 1234, 4321 …) are refused.
+- **Returning student:** mobile number OR email + PIN.
+- Each mobile number and each email can register only one time. Names can repeat.
+- Mobile numbers must be Indian 10-digit numbers starting with 6–9. `+91`, a leading 0 and spaces are removed.
+  Email addresses are stored in small letters.
+- Each new student gets a **Student ID** (1, 2, 3 …). It counts how many students registered.
 - After 5 wrong PINs, the profile is locked for 15 minutes.
 
 ### Forgotten PIN
 
-1. The student clicks **Forgot your PIN?** on the sign-in page, types their name and clicks **Request PIN reset**.
-   The report shows a red line: "student asks for a PIN reset". (A student can also tell you directly.)
-1. Open `/admin.html` and enter the admin PIN.
-2. Click the student's name, then click **Reset PIN**.
-3. For the next 24 hours, the student signs in with the same name and a new 4-digit PIN. That PIN is saved.
-4. The roll number and all results stay.
+1. The student clicks **Forgot your PIN?**, types the registered mobile number or email and clicks **Request PIN reset**.
+   The report shows a red line at the top with the request.
+2. Open `/admin.html`, enter the admin PIN, click the student's name and click **Reset PIN**.
+3. For the next 24 hours, the student chooses **Returning student** and signs in with the same mobile number or email
+   and a new PIN. That PIN is saved. The Student ID and all results stay.
 
 ## How to add or change questions
 
