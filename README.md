@@ -69,6 +69,25 @@ Email and WhatsApp are only *recorded* there until you connect them (section 3).
 | 6 | Open the app, sign in as the CEO, add people under **People**, holidays under **Settings** | Ready for the team |
 | 7 | Connect email, WhatsApp and phone alerts (section 3.3–3.5) | Real reminders |
 
+### 2a. Copy your real staff from a local test database (optional)
+
+If you already entered real staff in a local copy of the app (`./data`), you can copy them to Supabase instead of typing them again.
+Only **active** people are copied, and the sample people from `npm run seed` (emails ending in `@example.org`) are skipped.
+Only the people are copied (name, email, role, designation, department, contacts, reporting line), not tasks or other records.
+Anyone whose manager is not copied reports to the `CEO_EMAIL` account; change it later under **People**.
+
+Do this after the app has started once on Render. Stop the local app first. In the app folder, set `DATABASE_URL` (the Supabase string)
+and `CEO_EMAIL` (the same value as on Render), then:
+
+```bash
+npm run copy-staff
+```
+This only shows the list and writes nothing. If the list is right, copy:
+```bash
+npm run copy-staff -- --apply
+```
+Running it again updates the same people; it never makes duplicates.
+
 ### 2b. Optional: Cloudflare Containers (paid) instead of Render
 
 Use this only if you want Cloudflare hosting and accept the cost: Cloudflare Containers need the **Workers Paid** plan
