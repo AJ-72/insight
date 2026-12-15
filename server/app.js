@@ -35,6 +35,8 @@ export function createApp({ db, cfg, now = () => new Date(), log = console }) {
   app.use(helmet({
     contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], scriptSrc: ["'self'", 'https://accounts.google.com'], styleSrc: ["'self'", "'unsafe-inline'", 'https://accounts.google.com'], imgSrc: ["'self'", 'data:', 'blob:', 'https://*.googleusercontent.com'], connectSrc: ["'self'", 'https://accounts.google.com'], frameSrc: ['https://accounts.google.com'], objectSrc: ["'none'"], frameAncestors: ["'none'"], baseUri: ["'self'"], formAction: ["'self'"] } },
     crossOriginEmbedderPolicy: false,
+    // Google sign-in opens a popup that must post the result back to this page; 'same-origin' leaves that popup blank.
+    crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
   }));
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());

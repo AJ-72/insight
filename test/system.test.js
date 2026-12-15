@@ -79,3 +79,13 @@ describe('first-time setup and production safety', () => {
     assert.equal((await fetch(a.base + '/api/health')).status, 200); await a.close();
   });
 });
+
+describe('Google sign-in popup', () => {
+  test('the page allows the Google sign-in popup to report back', async () => {
+    const app = await startApp({ seed: false });
+    try {
+      const res = await fetch(app.base + '/');
+      assert.equal(res.headers.get('cross-origin-opener-policy'), 'same-origin-allow-popups');
+    } finally { await app.close(); }
+  });
+});
