@@ -5,12 +5,13 @@ import crypto from 'node:crypto';
 import { requireAuth, requireAdmin, requireCeo } from '../lib/auth.js';
 import { bad, conflict, forbidden, HttpError } from '../lib/errors.js';
 import { parse, textReq, textOpt, date, time, id as idSchema } from '../lib/validate.js';
-import { getSettings, saveSettings, DEFAULTS } from '../lib/settings.js';
+import { getSettings, saveSettings, DEFAULTS, calendar } from '../lib/settings.js';
 import { reportList, runReport, dashboard } from '../services/reports.js';
 import { toXlsx, toPdf } from '../services/export.js';
 import { runTick } from '../services/reminders.js';
 import { audit } from '../lib/audit.js';
-import { pretty } from '../lib/dates.js';
+import { pretty, dow } from '../lib/dates.js';
+import { PUBLIC_HOLIDAYS, publicHolidayYears } from '../lib/publicHolidays.js';
 
 export const BACKUP_TABLES = ['settings', 'holidays', 'departments', 'employees', 'programmes', 'projects', 'tasks', 'task_assignees', 'task_dependencies', 'task_comments', 'deadline_changes', 'daily_plans', 'daily_plan_items', 'daily_reports', 'daily_report_tasks', 'leave_types', 'leave_balances', 'leave_requests', 'wfh_requests', 'weekend_work', 'approvals', 'approval_history', 'meetings', 'meeting_participants', 'meeting_actions', 'stories', 'notifications', 'push_subscriptions', 'audit_log'];
 
@@ -98,6 +99,24 @@ export default function adminRoutes(ctx) {
   r.post('/holidays', requireAdmin, async (req, res) => {
     const b = parse(z.object({ date, name: textReq(120) }), req.body);
     try { res.status(201).json(await db.one('INSERT INTO holidays(date, name) VALUES ($1,$2) RETURNING *', [b.date, b.name])); } catch (e) { if (e.code === '23505') throw conflict('A holiday already exists on this date.'); throw e; }
+  });
+  // Built-in Kerala state and national holiday lists: the CEO reviews a year, then adds the chosen days.
+  r.get('/holidays/presets', requireAdmin, async (req, res) => {
+    const years = publicHolidayYears();
+    const year = req.query.year ? Number(req.query.year) : years.find((y) => y >= Number(ctx.today().slice(0, 4))) ?? years[years.length - 1];
+    const preset = PUBLIC_HOLIDAYS[year];
+    if (!preset) throw bad(`No built-in holiday list for ${year}. Available years: ${years.join(', ')}.`);
+    const cal = await calendar(db, await getSettings(db));
+    res.json({ year, years, source: preset.source, items: preset.items.map((h) => ({ ...h, national: !!h.national, moon: !!h.moon, existing: cal.holidays.get(h.date) || null, weekly_off: !cal.workDays.has(dow(h.date)) })) });
+  });
+  r.post('/holidays/bulk', requireAdmin, async (req, res) => {
+    const b = parse(z.object({ holidays: z.array(z.object({ date, name: textReq(120) })).min(1).max(100) }), req.body);
+    const added = [];
+    await db.tx(async (t) => {
+      for (const h of b.holidays) { const row = await t.one('INSERT INTO holidays(date, name) VALUES ($1,$2) ON CONFLICT (date) DO NOTHING RETURNING *', [h.date, h.name]); if (row) added.push(row); }
+      await audit(t, 'settings', null, 'holidays_bulk', req.user.id, { added: added.length, skipped: b.holidays.length - added.length });
+    });
+    res.status(201).json({ added: added.length, skipped: b.holidays.length - added.length });
   });
   r.delete('/holidays/:id', requireAdmin, async (req, res) => { await db.query('DELETE FROM holidays WHERE id = $1', [parse(idSchema, req.params.id)]); res.json({ ok: true }); });
 

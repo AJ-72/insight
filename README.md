@@ -212,7 +212,8 @@ the critical-alert ringtone, hostile text, creating a task with dependency, and 
   The code paths are tested with mocks and the exact request format follows the providers’ documents. Do the “first live test” below after deploying.
 * “Attendance” is derived (working days − approved leave); there is no punch-in device or location check.
 * The free tier sleeps: the first page open after a quiet period can take about a minute. The 15-minute scheduler keeps it awake during the day only if you let it run all day; you can limit the cron hours in `reminders.yml`.
-* Dates and times use Indian time (`APP_TZ`). Public holidays must be entered once a year by the CEO.
+* Dates and times use Indian time (`APP_TZ`). Public holidays are added once a year by the CEO: **Settings → Work week & holidays → Pull Kerala & national holidays** shows the built-in list for a year (2026 and 2027 today), the CEO unticks any days the office stays open, then adds the rest. Dates marked *Moon date* can move by a day; correct them by hand if the government changes them. To add a new year, append it to `server/lib/publicHolidays.js` once the Kerala government publishes its list (usually in October).
+* **Leave → Calendar** shows a month view of holidays, approved leave and pending leave. Employees see their own leave, managers see their team, and the CEO and designated managers see everyone.
 * Leave balances are not pro-rated for part-year joiners; use **Leave → Team → Adjust balances**. Unused leave is not carried over automatically.
 
 ### First live test (15 minutes)

@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { S, html, mount, $, $$, on, icon, toast, modal, confirmBox, field, formHtml, fmtDate, fmtDateTime, empty, cap, downloadUrl, readForm, raw } from '../ui.js';
+import { S, html, mount, $, $$, on, icon, toast, modal, confirmBox, field, formHtml, fmtDate, fmtDateTime, empty, cap, downloadUrl, readForm, raw, todayStr } from '../ui.js';
 import { ring, unlockAudio } from '../alerts.js';
 
 const DAYS = [[1, 'Mon'], [2, 'Tue'], [3, 'Wed'], [4, 'Thu'], [5, 'Fri'], [6, 'Sat'], [0, 'Sun']];
@@ -18,15 +18,52 @@ export default async function render(el, ctx) {
 // ---------------------------------------------------------------- work week + holidays
 async function work(body, ctx) {
   const [s, hol] = await Promise.all([api.get('/settings'), api.get('/holidays')]); const w = s.work;
+  const thisYear = todayStr().slice(0, 4);
+  const hyears = [...new Set([thisYear, String(Number(thisYear) + 1), ...hol.map((h) => String(h.date).slice(0, 4))])].sort();
+  const hyear = ctx.query.get('year') && hyears.includes(ctx.query.get('year')) ? ctx.query.get('year') : thisYear;
+  const shown = hol.filter((h) => String(h.date).startsWith(hyear));
   mount(body, html`<div class="grid g2" style="align-items:start"><form id="wf" class="card stack"><h2>Working week</h2>
     <div><div class="label">Working days</div><div class="checks">${DAYS.map(([v, l]) => html`<label class="check"><input type="checkbox" name="days" value="${v}" ${w.days.includes(v) ? 'checked' : ''}> ${l}</label>`)}</div></div>
     <div class="form-grid two">${field({ name: 'start', label: 'Office starts', type: 'time' }, w.start)}${field({ name: 'end', label: 'Office ends', type: 'time' }, w.end)}${field({ name: 'backfill_days', label: 'Days allowed to add a late report', type: 'number', min: 0, max: 14 }, w.backfill_days)}${field({ name: 'window_hours', label: 'Send a reminder up to … hours late', type: 'number', min: 1, max: 8, help: 'If the scheduler is late, reminders still go out within this window.' }, w.window_hours)}</div>
     <div id="werr" class="banner bad hide"></div><button class="btn primary" type="submit">Save working week</button><div class="small muted">Reminders, leave calculation and compliance use these days. Times are Indian Standard Time.</div></form>
-  <div class="card"><h2>Holidays</h2><form id="hf" class="row" style="align-items:flex-end;margin-bottom:.8rem"><div>${field({ name: 'date', label: 'Date', type: 'date', required: true })}</div><div class="grow">${field({ name: 'name', label: 'Holiday name', required: true })}</div><div class="field"><button class="btn primary" type="submit">Add</button></div></form>
-    ${hol.length ? html`<div class="list" style="margin:0 -1rem">${hol.map((h) => html`<div class="item" style="align-items:center"><div class="grow"><b>${h.name}</b></div><span class="muted">${fmtDate(h.date)}</span><button class="btn sm danger" data-del="${h.id}" aria-label="Delete holiday">✕</button></div>`)}</div>` : empty('No holidays added', 'Add public holidays so they are not counted as working days.')}</div></div>`);
+  <div class="card"><div class="card-head"><h2 style="margin:0">Holidays</h2><button class="btn sm" id="pull">${icon('download')} Pull Kerala & national holidays</button></div>
+    <div class="toolbar"><label class="small muted" for="hy">Year</label><select id="hy">${hyears.map((y) => html`<option value="${y}" ${y === hyear ? 'selected' : ''}>${y}</option>`)}</select><span class="small muted">${shown.length} holiday${shown.length === 1 ? '' : 's'}</span></div>
+    <form id="hf" class="row" style="align-items:flex-end;margin-bottom:.8rem"><div>${field({ name: 'date', label: 'Date', type: 'date', required: true })}</div><div class="grow">${field({ name: 'name', label: 'Holiday name', required: true })}</div><div class="field"><button class="btn primary" type="submit">Add</button></div></form>
+    ${shown.length ? html`<div class="list" style="margin:0 -1rem">${shown.map((h) => html`<div class="item" style="align-items:center"><div class="grow"><b>${h.name}</b></div><span class="muted">${fmtDate(h.date)}</span><button class="btn sm danger" data-del="${h.id}" aria-label="Delete holiday">✕</button></div>`)}</div>` : empty('No holidays added', 'Add public holidays so they are not counted as working days.')}</div></div>`);
   $('#wf', body).onsubmit = async (e) => { e.preventDefault(); const d = readForm(e.target); try { await api.put('/settings/work', { days: (d.days || []).map(Number), start: d.start, end: d.end, backfill_days: d.backfill_days, window_hours: d.window_hours }); toast('Saved', 'ok'); window.dispatchEvent(new Event('insight:refresh-boot')); } catch (ex) { const b = $('#werr', body); b.textContent = ex.message; b.classList.remove('hide'); } };
   $('#hf', body).onsubmit = async (e) => { e.preventDefault(); try { await api.post('/holidays', readForm(e.target)); toast('Holiday added', 'ok'); window.dispatchEvent(new Event('insight:refresh-boot')); ctx.refresh(); } catch (ex) { toast(ex.message, 'bad'); } };
+  $('#hy', body).onchange = (e) => { ctx.go(`#/settings?tab=work&year=${e.target.value}`); };
+  $('#pull', body).onclick = () => pullHolidays(ctx, Number(hyear));
   on(body, 'click', '[data-del]', async (_e, b) => { await api.del(`/holidays/${b.dataset.del}`); window.dispatchEvent(new Event('insight:refresh-boot')); ctx.refresh(); });
+}
+
+/** Review the built-in Kerala state and national holiday list for one year, then add the ticked days. */
+async function pullHolidays(ctx, startYear) {
+  let data;
+  try { data = await api.get('/holidays/presets' + (startYear ? '?year=' + startYear : '')); }
+  catch { data = await api.get('/holidays/presets'); }
+  const listHtml = (d) => html`<p class="small muted" style="margin:0 0 .5rem">Source: ${d.source}. Untick the days your office does not close. Days already added are skipped.</p>
+    <div class="row" style="margin-bottom:.5rem"><button type="button" class="btn sm" data-all="1">Tick all</button><button type="button" class="btn sm" data-all="0">Untick all</button><span class="small muted" id="pcount" aria-live="polite"></span></div>
+    <div class="preset-list">${d.items.map((h, i) => html`<label class="${h.existing ? 'done' : ''}"><input type="checkbox" name="pick" value="${i}" ${h.existing ? 'disabled' : !h.weekly_off ? 'checked' : ''}>
+      <span class="grow"><b>${h.name}</b>${h.national ? html` <span class="chip primary">National</span>` : html` <span class="chip">Kerala</span>`}${h.moon ? html` <span class="chip warn" title="The date can change depending on the appearance of the moon">Moon date</span>` : ''}
+      <br><span class="small muted">${fmtDate(h.date)} · ${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(h.date + 'T00:00:00Z').getUTCDay()]}${h.existing ? ` · Already added${h.existing !== h.name ? ' as “' + h.existing + '”' : ''}` : h.weekly_off ? ' · Already a weekly off day' : ''}${h.note ? ' · ' + h.note : ''}</span></span></label>`)}</div>`;
+  const m = modal({ title: 'Pull Kerala & national holidays', wide: true, submit: 'Add ticked holidays',
+    body: html`<div class="field"><label for="pyear">Year</label><select id="pyear">${data.years.map((y) => html`<option value="${y}" ${y === data.year ? 'selected' : ''}>${y}</option>`)}</select></div><div id="plist">${listHtml(data)}</div>`,
+    onSubmit: async (d, _f, close) => {
+      const items = (d.pick || []).map((i) => data.items[Number(i)]).map((h) => ({ date: h.date, name: h.name }));
+      if (!items.length) throw new Error('Tick at least one holiday.');
+      const r = await api.post('/holidays/bulk', { holidays: items });
+      close(); toast(`${r.added} holiday${r.added === 1 ? '' : 's'} added${r.skipped ? `, ${r.skipped} skipped (date already used)` : ''}.`, 'ok');
+      window.dispatchEvent(new Event('insight:refresh-boot'));
+      const h = `#/settings?tab=work&year=${data.year}`; if (location.hash === h) ctx.refresh(); else ctx.go(h);
+    } });
+  const count = () => { const n = $$('input[name=pick]:checked', m.el).length; $('#pcount', m.el).textContent = `${n} ticked`; };
+  m.el.addEventListener('change', async (e) => {
+    if (e.target.id === 'pyear') { try { data = await api.get('/holidays/presets?year=' + e.target.value); mount($('#plist', m.el), listHtml(data)); count(); } catch (ex) { toast(ex.message, 'bad'); } }
+    else count();
+  });
+  m.el.addEventListener('click', (e) => { const b = e.target.closest('[data-all]'); if (!b) return; $$('input[name=pick]:not(:disabled)', m.el).forEach((c) => { c.checked = b.dataset.all === '1'; }); count(); });
+  count();
 }
 
 // ---------------------------------------------------------------- reminders

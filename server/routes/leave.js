@@ -7,7 +7,7 @@ import { parse, textReq, textOpt, date, dateOpt, idOpt, id as idSchema } from '.
 import { getSettings, calendar } from '../lib/settings.js';
 import { leaveDays, assertNoOverlap, assertBalance, leaveBalances } from '../services/leaveRules.js';
 import { createApproval, announceApproval, decide, cancelRequest } from '../services/approvals.js';
-import { pretty, eachDate } from '../lib/dates.js';
+import { pretty, eachDate, diffDays } from '../lib/dates.js';
 import { audit } from '../lib/audit.js';
 
 export default function leaveRoutes(ctx) {
@@ -232,8 +232,12 @@ export default function leaveRoutes(ctx) {
   /** Who is away or working from home in a date window (calendar view). */
   r.get('/calendar', async (req, res) => {
     const from = parse(date, req.query.from); const to = parse(date, req.query.to);
+    if (to < from) throw bad('The end date cannot be before the start date.');
+    if (diffDays(from, to) > 120) throw bad('Choose a period of 120 days or less.');
     const sc = scopeSql(req.user, 'x.employee_id');
-    const leave = await db.query(`SELECT x.employee_id, e.name, x.start_date, x.end_date, x.half_day, lt.name AS type FROM leave_requests x JOIN employees e ON e.id = x.employee_id JOIN leave_types lt ON lt.id = x.leave_type_id WHERE x.status = 'approved' AND x.start_date <= $2 AND x.end_date >= $1 AND ${sc}`, [from, to]);
+    // include_pending=1 adds leave that is still waiting for approval (the leave calendar shows it in a lighter colour).
+    const leaveStatus = req.query.include_pending === '1' ? "x.status IN ('approved','pending')" : "x.status = 'approved'";
+    const leave = await db.query(`SELECT x.id, x.employee_id, e.name, x.start_date, x.end_date, x.half_day, x.days, x.status, lt.name AS type FROM leave_requests x JOIN employees e ON e.id = x.employee_id JOIN leave_types lt ON lt.id = x.leave_type_id WHERE ${leaveStatus} AND x.start_date <= $2 AND x.end_date >= $1 AND ${sc}`, [from, to]);
     const wfh = await db.query(`SELECT x.employee_id, e.name, x.start_date, x.end_date FROM wfh_requests x JOIN employees e ON e.id = x.employee_id WHERE x.status = 'approved' AND x.start_date <= $2 AND x.end_date >= $1 AND ${sc}`, [from, to]);
     const weekend = await db.query(`SELECT x.employee_id, e.name, x.work_date FROM weekend_work x JOIN employees e ON e.id = x.employee_id WHERE x.status = 'approved' AND x.work_date BETWEEN $1 AND $2 AND ${sc}`, [from, to]);
     const c = await cal();
