@@ -10,7 +10,6 @@
     "init": "node server/db/init.js",
     "test": "node --test --test-concurrency=1 --test-reporter=spec \"test/*.test.js\"",
     "backup": "node scripts/backup.js",
-    "copy-staff": "node scripts/copy-staff.js",
     "vapid": "node scripts/vapid.js",
     "e2e": "node e2e/e2e.mjs"
   },
