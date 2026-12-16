@@ -27,7 +27,7 @@ export default function sessionRoutes(ctx) {
 
   r.get('/auth/config', async (_req, res) => {
     const out = { googleClientId: cfg.googleClientId || null, devLogin: cfg.devLogin && !cfg.production };
-    if (out.devLogin) out.devUsers = await db.query("SELECT id, name, email, role, org_wide, designation FROM employees WHERE active ORDER BY CASE role WHEN 'ceo' THEN 0 WHEN 'manager' THEN 1 ELSE 2 END, name");
+    if (out.devLogin) out.devUsers = await db.query("SELECT id, name, email, role, org_wide, designation FROM employees WHERE active ORDER BY CASE role WHEN 'admin' THEN 0 WHEN 'ceo' THEN 1 WHEN 'manager' THEN 2 ELSE 3 END, name");
     res.json(out);
   });
 

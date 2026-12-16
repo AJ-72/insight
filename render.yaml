@@ -17,6 +17,7 @@ services:
       - { key: APP_URL, sync: false }
       - { key: DATABASE_URL, sync: false }
       - { key: GOOGLE_CLIENT_ID, sync: false }
+      - { key: ADMIN_EMAIL, value: anandj82@gmail.com }
       - { key: CEO_EMAIL, sync: false }
       - { key: SMTP_HOST, sync: false }
       - { key: SMTP_PORT, value: "587" }

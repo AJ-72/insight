@@ -1,12 +1,13 @@
 import { loadConfig } from './config.js';
 import { createDb } from './db/index.js';
 import { createApp } from './app.js';
-import { ensureCeo } from './db/init.js';
+import { ensureCeo, ensureAdmin } from './db/init.js';
 import { runTick } from './services/reminders.js';
 
 const cfg = loadConfig();
 const db = await createDb({ url: cfg.databaseUrl, dataDir: cfg.dataDir });
 await ensureCeo(db, cfg);
+await ensureAdmin(db, cfg);
 const { app, ctx } = createApp({ db, cfg });
 
 if (cfg.googleClientId === '' && !cfg.devLogin) console.warn('[warn] GOOGLE_CLIENT_ID is not set. Nobody can sign in. Set it, or use DEV_LOGIN=true for local testing.');

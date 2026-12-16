@@ -40,7 +40,7 @@ export function createNotifier(ctx) {
 
   /** Notify every approver (CEO + designated managers) except `exceptId`. */
   async function notifyApprovers(args, exceptId = null) {
-    const rows = await db.query("SELECT id FROM employees WHERE active AND (role = 'ceo' OR org_wide) AND id <> COALESCE($1, -1)", [exceptId]);
+    const rows = await db.query("SELECT id FROM employees WHERE active AND (role IN ('ceo','admin') OR org_wide) AND id <> COALESCE($1, -1)", [exceptId]);
     let n = 0; for (const r of rows) if (await notify({ ...args, to: r.id, dedupe: args.dedupe })) n++;
     return n;
   }

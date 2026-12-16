@@ -155,7 +155,7 @@ export default function leaveRoutes(ctx) {
     if (w.work_date > ctx.today()) throw conflict('The work date has not come yet.');
     const b = parse(z.object({ actual_hours: z.coerce.number().min(0.5).max(24), deliverables: textReq(2000) }), req.body);
     await db.query('UPDATE weekend_work SET actual_hours = $2, deliverables = $3, completed_at = now() WHERE id = $1', [w.id, b.actual_hours, b.deliverables]);
-    for (const a of await db.query("SELECT id FROM employees WHERE active AND (role='ceo' OR org_wide) AND id <> $1", [req.user.id])) await ctx.notifier.notify({ to: a.id, kind: 'weekend_done', title: `Weekend work completed: ${req.user.name}`, body: `${pretty(w.work_date)}: ${b.actual_hours} h. ${b.deliverables}`, link: '#/wfh', channels: { email: false, whatsapp: false, inapp: true }, dedupe: `weekend-done:${w.id}` });
+    for (const a of await db.query("SELECT id FROM employees WHERE active AND (role IN ('ceo','admin') OR org_wide) AND id <> $1", [req.user.id])) await ctx.notifier.notify({ to: a.id, kind: 'weekend_done', title: `Weekend work completed: ${req.user.name}`, body: `${pretty(w.work_date)}: ${b.actual_hours} h. ${b.deliverables}`, link: '#/wfh', channels: { email: false, whatsapp: false, inapp: true }, dedupe: `weekend-done:${w.id}` });
     res.json({ ok: true });
   });
   /** Approver grants comp-off leave for completed weekend work. */
