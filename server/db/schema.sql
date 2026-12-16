@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS employees (
   designation text,
   department_id int REFERENCES departments(id) ON DELETE SET NULL,
   joining_date date,
-  role text NOT NULL DEFAULT 'employee' CHECK (role IN ('ceo','manager','employee')),
+  role text NOT NULL DEFAULT 'employee' CHECK (role IN ('ceo','admin','manager','employee')),
   org_wide boolean NOT NULL DEFAULT false,
   manager_id int REFERENCES employees(id) ON DELETE SET NULL,
   daily_reports boolean NOT NULL DEFAULT true,

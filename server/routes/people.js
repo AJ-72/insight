@@ -14,7 +14,7 @@ const empSchema = z.object({
   name: textReq(120), email: z.string().trim().toLowerCase().email().max(200),
   phone: textOpt(30), whatsapp: textOpt(30), emergency_contact: textOpt(200), address: textOpt(300),
   designation: textOpt(120), department_id: idOpt, joining_date: dateOpt,
-  role: z.enum(['ceo', 'manager', 'employee']), org_wide: bool, manager_id: idOpt, daily_reports: bool, active: bool,
+  role: z.enum(['ceo', 'admin', 'manager', 'employee']), org_wide: bool, manager_id: idOpt, daily_reports: bool, active: bool,
   notify_email: bool, notify_whatsapp: bool, notify_inapp: bool,
 });
 
@@ -38,8 +38,9 @@ export default function peopleRoutes(ctx) {
     while (cur) { if (cur === empId) throw bad('This would make a reporting loop. Choose a different manager.'); if (seen.has(cur)) break; seen.add(cur); cur = (await db.one('SELECT manager_id FROM employees WHERE id = $1', [cur]))?.manager_id; }
   }
   function assertRoleRights(user, b, existing) {
-    if ((b.role === 'ceo' || b.org_wide) && user.role !== 'ceo' && !(existing && existing.role === b.role && existing.org_wide === b.org_wide)) throw forbidden('Only the CEO can give the CEO role or organisation-wide access.');
-    if (existing?.role === 'ceo' && user.role !== 'ceo') throw forbidden('Only the CEO can change the CEO.');
+    const top = user.role === 'ceo' || user.role === 'admin';
+    if ((b.role === 'ceo' || b.role === 'admin' || b.org_wide) && !top && !(existing && existing.role === b.role && existing.org_wide === b.org_wide)) throw forbidden('Only the CEO or an administrator can give the CEO or admin role, or organisation-wide access.');
+    if ((existing?.role === 'ceo' || existing?.role === 'admin') && !top) throw forbidden('Only the CEO or an administrator can change the CEO or an administrator.');
   }
 
   r.post('/employees', requireAdmin, async (req, res) => {

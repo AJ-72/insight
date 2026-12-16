@@ -59,7 +59,7 @@ export async function runTick(ctx, { force = false } = {}) {
     for (const e of missing) count('missing_report', await notifier.notify({ to: e.id, kind: 'missing_report', title: "Today's report is not submitted", body: 'Your daily report for today is still missing. Please submit it now.', link: '#/daily', critical: false, channels: chans('missing_report'), dedupe: `missing:${date}` }));
     if (missing.length) {
       const byManager = new Map();
-      const approvers = (await db.query("SELECT id FROM employees WHERE active AND (role = 'ceo' OR org_wide)")).map((r) => r.id);
+      const approvers = (await db.query("SELECT id FROM employees WHERE active AND (role IN ('ceo','admin') OR org_wide)")).map((r) => r.id);
       for (const e of missing) {
         const chain = (await db.query(`WITH RECURSIVE up(id) AS (SELECT manager_id FROM employees WHERE id = $1 AND manager_id IS NOT NULL UNION SELECT x.manager_id FROM employees x JOIN up ON x.id = up.id WHERE x.manager_id IS NOT NULL) SELECT id FROM up`, [e.id])).map((r) => r.id);
         for (const m of new Set([...chain, ...approvers])) { if (m === e.id) continue; if (!byManager.has(m)) byManager.set(m, []); byManager.get(m).push(e.name); }
@@ -91,7 +91,7 @@ export async function runTick(ctx, { force = false } = {}) {
       count('overdue', await notifier.notify({ to: eid, kind: 'overdue', title: `${items.length} overdue task(s)`, body: list(items, (i) => `${i.title} — ${diffDays(i.deadline, date)} day(s) late`), link: '#/tasks?overdue=1', critical: isCrit, channels: chans('overdue'), dedupe: `overdue:${date}` }));
     }
     const managers = new Map();
-    const approvers = (await db.query("SELECT id FROM employees WHERE active AND (role = 'ceo' OR org_wide)")).map((r) => r.id);
+    const approvers = (await db.query("SELECT id FROM employees WHERE active AND (role IN ('ceo','admin') OR org_wide)")).map((r) => r.id);
     for (const [eid, items] of Map.groupBy(rows, (x) => x.employee_id)) {
       const chain = (await db.query(`WITH RECURSIVE up(id) AS (SELECT manager_id FROM employees WHERE id = $1 AND manager_id IS NOT NULL UNION SELECT x.manager_id FROM employees x JOIN up ON x.id = up.id WHERE x.manager_id IS NOT NULL) SELECT id FROM up`, [eid])).map((r) => r.id);
       for (const m of new Set([...chain, ...approvers])) { if (m === eid) continue; if (!managers.has(m)) managers.set(m, []); managers.get(m).push(`${items[0].employee}: ${items.length}`); }
@@ -104,7 +104,7 @@ export async function runTick(ctx, { force = false } = {}) {
     const crit = R.approvals_pending.critical_after_days ?? 2;
     const pending = await db.query("SELECT a.id, a.type, a.title, a.requester_id, a.created_at FROM approvals a WHERE a.status = 'pending' ORDER BY a.created_at");
     if (pending.length) {
-      for (const ap of await db.query("SELECT id FROM employees WHERE active AND (role = 'ceo' OR org_wide)")) {
+      for (const ap of await db.query("SELECT id FROM employees WHERE active AND (role IN ('ceo','admin') OR org_wide)")) {
         const mine = pending.filter((p) => p.requester_id !== ap.id);
         if (!mine.length) continue;
         const oldest = Math.max(...mine.map((p) => diffDays(String(p.created_at.toISOString ? p.created_at.toISOString() : p.created_at).slice(0, 10), date)));

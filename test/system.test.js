@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { startApp, USERS } from './helpers.js';
 import { loadConfig } from '../server/config.js';
 import { createDb } from '../server/db/index.js';
-import { ensureCeo } from '../server/db/init.js';
+import { ensureCeo, ensureAdmin } from '../server/db/init.js';
 
 describe('database rules (a second line of defence behind the API)', () => {
   let app; before(async () => { app = await startApp(); }); after(() => app.close());
@@ -60,6 +60,17 @@ describe('first-time setup and production safety', () => {
     const e = await db.one('SELECT role, email, daily_reports FROM employees'); assert.deepEqual({ ...e }, { role: 'ceo', email: 'boss@insight.org', daily_reports: false });
     const types = await db.query('SELECT name, annual_quota FROM leave_types ORDER BY id'); assert.deepEqual(types.map((t) => `${t.name}:${t.annual_quota}`), ['Casual Leave:12', 'Sick Leave:12', 'Earned Leave:15', 'Comp-off:0', 'Unpaid Leave:0']);
     assert.ok(await db.one("SELECT 1 AS ok FROM projects WHERE name = 'General / Administration'")); await db.close();
+  });
+  test('the admin email always gets an active admin account', async () => {
+    const db = await createDb({ dataDir: ':memory:' });
+    await ensureCeo(db, { ceoEmail: 'boss@insight.org' });
+    assert.equal(await ensureAdmin(db, { adminEmail: '' }), false);
+    assert.equal(await ensureAdmin(db, { adminEmail: 'Admin@Insight.org' }), true); assert.equal(await ensureAdmin(db, { adminEmail: 'admin@insight.org' }), false, 'only once');
+    assert.equal((await db.one("SELECT role FROM employees WHERE email = 'admin@insight.org'")).role, 'admin');
+    await db.query("UPDATE employees SET role='employee', active=false WHERE email='admin@insight.org'");
+    assert.equal(await ensureAdmin(db, { adminEmail: 'admin@insight.org' }), true);
+    const e = await db.one("SELECT role, active FROM employees WHERE email = 'admin@insight.org'"); assert.deepEqual({ ...e }, { role: 'admin', active: true });
+    assert.equal(await ensureAdmin(db, { adminEmail: 'boss@insight.org' }), false, 'the CEO keeps the CEO role'); await db.close();
   });
   test('production refuses unsafe configuration', () => {
     const base = { production: true, sessionSecret: 'x'.repeat(40), databaseUrl: 'postgres://u:p@h/db', devLogin: false };

@@ -29,7 +29,7 @@ export function authMiddleware(ctx) {
       const { payload } = await jwtVerify(token, new TextEncoder().encode(ctx.cfg.sessionSecret), { algorithms: ['HS256'] });
       const u = await ctx.db.one('SELECT id, name, email, role, org_wide, manager_id, designation, daily_reports, active FROM employees WHERE id = $1', [Number(payload.sub)]);
       if (!u || !u.active) return next();
-      u.isApprover = u.role === 'ceo' || u.org_wide;
+      u.isApprover = u.role === 'ceo' || u.role === 'admin' || u.org_wide;
       u.isAll = u.isApprover; // organisation-wide view
       const team = u.isAll ? [] : await teamIds(ctx.db, u.id);
       u.teamIds = team;
@@ -41,8 +41,8 @@ export function authMiddleware(ctx) {
 }
 
 export const requireAuth = (req, _res, next) => (req.user ? next() : next(new HttpError(401, 'Please sign in.')));
-export const requireAdmin = (req, _res, next) => (req.user?.role === 'ceo' || req.user?.org_wide ? next() : next(forbidden('Only the CEO or a designated manager can do this.')));
-export const requireCeo = (req, _res, next) => (req.user?.role === 'ceo' ? next() : next(forbidden('Only the CEO can do this.')));
+export const requireAdmin = (req, _res, next) => (req.user?.role === 'ceo' || req.user?.role === 'admin' || req.user?.org_wide ? next() : next(forbidden('Only the CEO or a designated manager can do this.')));
+export const requireCeo = (req, _res, next) => (req.user?.role === 'ceo' || req.user?.role === 'admin' ? next() : next(forbidden('Only the CEO or an administrator can do this.')));
 export const requireApprover = (req, _res, next) => (req.user?.isApprover ? next() : next(forbidden('Only the CEO or a designated manager can approve.')));
 
 // Scope helpers ------------------------------------------------------------

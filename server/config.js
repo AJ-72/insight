@@ -12,6 +12,7 @@ export function loadConfig(overrides = {}) {
     sessionSecret: env.SESSION_SECRET || '',
     googleClientId: env.GOOGLE_CLIENT_ID || '',
     devLogin: bool(env.DEV_LOGIN, false),
+    adminEmail: (env.ADMIN_EMAIL || '').toLowerCase(),
     ceoEmail: (env.CEO_EMAIL || '').toLowerCase(),
     cronSecret: env.CRON_SECRET || '',
     timezone: env.APP_TZ || 'Asia/Kolkata',

@@ -3,7 +3,7 @@ import { S, html, mount, $, $$, on, icon, toast, modal, confirmBox, field, formH
 
 export default async function render(el, ctx) { return ctx.params[0] ? profile(el, ctx, ctx.params[0] === 'me' ? S.me.id : Number(ctx.params[0])) : list(el, ctx); }
 
-function roleChip(e) { return e.role === 'ceo' ? html`<span class="chip primary">CEO</span>` : e.org_wide ? html`<span class="chip primary">Designated manager</span>` : e.role === 'manager' ? html`<span class="chip info">Manager</span>` : html`<span class="chip">Employee</span>`; }
+function roleChip(e) { return e.role === 'admin' ? html`<span class="chip primary">Admin</span>` : e.role === 'ceo' ? html`<span class="chip primary">CEO</span>` : e.org_wide ? html`<span class="chip primary">Designated manager</span>` : e.role === 'manager' ? html`<span class="chip info">Manager</span>` : html`<span class="chip">Employee</span>`; }
 
 async function list(el, ctx) {
   const f = { q: '', all: '' };
@@ -23,9 +23,9 @@ function employeeForm(e, ctx) {
     { name: 'joining_date', label: 'Joining date', type: 'date' }, { name: 'manager_id', label: 'Reports to', type: 'select', options: people.filter((p) => p.role !== 'employee').map((p) => ({ v: p.id, l: p.name })) },
     { name: 'phone', label: 'Phone', type: 'tel' }, { name: 'whatsapp', label: 'WhatsApp number', type: 'tel', help: 'With country code if not Indian, e.g. +91 98470 00000' },
     { name: 'emergency_contact', label: 'Emergency contact' }, { name: 'address', label: 'Address' },
-    { name: 'role', label: 'Access level', type: 'select', required: true, options: [{ v: 'employee', l: 'Employee – sees own work only' }, { v: 'manager', l: 'Manager – sees own team' }, ...(me.role === 'ceo' ? [{ v: 'ceo', l: 'CEO – sees and approves everything' }] : [])] },
+    { name: 'role', label: 'Access level', type: 'select', required: true, options: [{ v: 'employee', l: 'Employee – sees own work only' }, { v: 'manager', l: 'Manager – sees own team' }, ...(me.isApprover ? [{ v: 'ceo', l: 'CEO – sees and approves everything' }, { v: 'admin', l: 'Admin – full access, manages people and settings' }] : [])] },
     { name: 'daily_reports', label: 'Must submit daily plan and report', type: 'check' }, { name: 'active', label: 'Active (can sign in)', type: 'check' },
-    ...(me.role === 'ceo' ? [{ name: 'org_wide', label: 'Designated manager: sees the whole organisation and can approve requests', type: 'check', full: true }] : [])], e ? { ...e, department_id: e.department_id ?? '', manager_id: e.manager_id ?? '' } : { role: 'employee', daily_reports: true, active: true }, 2)}`,
+    ...(me.role === 'ceo' || me.role === 'admin' ? [{ name: 'org_wide', label: 'Designated manager: sees the whole organisation and can approve requests', type: 'check', full: true }] : [])], e ? { ...e, department_id: e.department_id ?? '', manager_id: e.manager_id ?? '' } : { role: 'employee', daily_reports: true, active: true }, 2)}`,
   onSubmit: async (d, _f, close) => { if (e) await api.patch(`/employees/${e.id}`, d); else await api.post('/employees', d); close(); toast('Saved', 'ok'); window.dispatchEvent(new Event('insight:refresh-boot')); ctx.refresh(); } });
 }
 
