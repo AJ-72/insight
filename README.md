@@ -69,6 +69,41 @@ Email and WhatsApp are only *recorded* there until you connect them (section 3).
 | 6 | Open the app, sign in as the CEO, add people under **People**, holidays under **Settings** | Ready for the team |
 | 7 | Connect email, WhatsApp and phone alerts (section 3.3–3.5) | Real reminders |
 
+### 2b. Optional: Cloudflare Containers (paid) instead of Render
+
+Use this only if you want Cloudflare hosting and accept the cost: Cloudflare Containers need the **Workers Paid** plan
+(at least 5 USD per month plus usage; check Cloudflare's current prices). The free path is Render (above).
+The same server runs in a **Cloudflare Container**; a small **Cloudflare Worker** sends every request to it and calls
+the reminder scheduler every 15 minutes (a Cron Trigger). The database stays on Supabase.
+Files: `Dockerfile` (the container image) and the `cloudflare/` folder (Worker and `wrangler.jsonc`).
+
+You need Docker running on the computer that deploys (wrangler builds the image with it), and Node.js 22.
+
+1. Do steps 1–3 of the table above (GitHub, Supabase, Google).
+2. `cd cloudflare`, then `npm ci`, then `npx wrangler login`.
+3. Set the secrets, one command each: `npx wrangler secret put NAME`.
+   Required: `DATABASE_URL`, `SESSION_SECRET`, `CRON_SECRET`, `GOOGLE_CLIENT_ID`, `CEO_EMAIL`
+   (make the two secrets with `openssl rand -hex 32`).
+   Optional, for the services you connect: `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`,
+   `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`.
+4. `npx wrangler deploy`. The first deploy builds and uploads the image (a few minutes).
+   The app is then at `https://insight-tracker.<your-subdomain>.workers.dev`.
+5. Put that address (or your own domain) in `APP_URL` under `"vars"` in `cloudflare/wrangler.jsonc`, deploy again,
+   and add the address to the Google *Authorised JavaScript origins*.
+6. In GitHub, set the `APP_URL`, `CRON_SECRET` (same value as in step 3) and `BACKUP_PASSPHRASE` secrets for the nightly backup.
+   **Disable the GitHub “Reminders” workflow** (Actions → Reminders → ⋯ → Disable workflow): the Cron Trigger replaces it.
+   (If both run, nothing is sent twice, but it is wasted work.)
+
+Good to know:
+* Settings that are not secret (`APP_URL`, `APP_TZ`, `SMTP_HOST`, `SMTP_PORT`, WhatsApp template and language) are under `"vars"`.
+  The Worker copies them and the secrets into the container when it starts (the list is in `cloudflare/src/worker.js`).
+  After you change a secret, run `npx wrangler deploy` again so the container restarts with it.
+* One container only (`max_instances: 1`). After 10 minutes without requests it stops; the next request starts it again in a few seconds
+  (`sleepAfter` in `cloudflare/src/worker.js`).
+* The container has no permanent disk. That is fine: all records and attached files are in the database.
+* Rate limits use the visitor's address from Cloudflare (`CLIENT_IP_HEADER=cf-connecting-ip`, set in `wrangler.jsonc`). Do not set it on Render.
+* Logs: `npx wrangler tail` (in `cloudflare/`), or the Cloudflare dashboard → Workers → `insight-tracker` → Logs.
+
 ## 3. External services you must connect
 
 The app runs without any of these 5 connections, but then data is not persistent (local file), nobody can sign in with
@@ -115,7 +150,7 @@ Every attempt, success or error (for example “template not approved”) is rec
   working days only (Mon–Sat by default, minus holidays), at the configured times, once per person per day, never to people on approved leave.
   GitHub may delay a run by several minutes; reminders still go out within a configurable window (default 4 hours after the set time).
 * `.github/workflows/backup.yml` downloads a full backup every night, encrypts it with `BACKUP_PASSPHRASE` and keeps it 30 days.
-* Alternative to GitHub: any web cron (for example cron-job.org) can call the same URL with the same header.
+* Alternative to GitHub: any web cron (for example cron-job.org) can call the same URL with the same header. On Cloudflare (section 2b) a Cron Trigger does it.
 
 ## 4. Who can see and do what
 
@@ -177,7 +212,8 @@ the critical-alert ringtone, hostile text, creating a task with dependency, and 
   The code paths are tested with mocks and the exact request format follows the providers’ documents. Do the “first live test” below after deploying.
 * “Attendance” is derived (working days − approved leave); there is no punch-in device or location check.
 * The free tier sleeps: the first page open after a quiet period can take about a minute. The 15-minute scheduler keeps it awake during the day only if you let it run all day; you can limit the cron hours in `reminders.yml`.
-* Dates and times use Indian time (`APP_TZ`). Public holidays must be entered once a year by the CEO.
+* Dates and times use Indian time (`APP_TZ`). Public holidays are added once a year by the CEO: **Settings → Work week & holidays → Pull Kerala & national holidays** shows the built-in list for a year (2026 and 2027 today), the CEO unticks any days the office stays open, then adds the rest. Dates marked *Moon date* can move by a day; correct them by hand if the government changes them. To add a new year, append it to `server/lib/publicHolidays.js` once the Kerala government publishes its list (usually in October).
+* **Leave → Calendar** shows a month view of holidays, approved leave and pending leave. Employees see their own leave, managers see their team, and the CEO and designated managers see everyone.
 * Leave balances are not pro-rated for part-year joiners; use **Leave → Team → Adjust balances**. Unused leave is not carried over automatically.
 
 ### First live test (15 minutes)

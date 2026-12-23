@@ -5,6 +5,7 @@ import rateLimit from 'express-rate-limit';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { authMiddleware, requireAuth } from './lib/auth.js';
+import { rateLimitKey } from './lib/clientIp.js';
 import { HttpError } from './lib/errors.js';
 import { todayIn, isDate } from './lib/dates.js';
 import { createChannels } from './services/channels.js';
@@ -36,10 +37,12 @@ export function createApp({ db, cfg, now = () => new Date(), log = console }) {
   app.use(helmet({
     contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], scriptSrc: ["'self'", 'https://accounts.google.com'], styleSrc: ["'self'", "'unsafe-inline'", 'https://accounts.google.com'], imgSrc: ["'self'", 'data:', 'blob:', 'https://*.googleusercontent.com'], connectSrc: ["'self'", 'https://accounts.google.com'], frameSrc: ['https://accounts.google.com'], objectSrc: ["'none'"], frameAncestors: ["'none'"], baseUri: ["'self'"], formAction: ["'self'"] } },
     crossOriginEmbedderPolicy: false,
+    // Google sign-in opens a popup that must post the result back to this page; 'same-origin' leaves that popup blank.
+    crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
   }));
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
-  if (!cfg.test) app.use('/api', rateLimit({ windowMs: 60 * 1000, limit: 300, standardHeaders: true, legacyHeaders: false }));
+  if (!cfg.test) app.use('/api', rateLimit({ windowMs: 60 * 1000, limit: 300, standardHeaders: true, legacyHeaders: false, keyGenerator: rateLimitKey(cfg) }));
   app.use('/api', authMiddleware(ctx));
 
   // CSRF defence: state-changing requests must carry a custom header (cross-site forms cannot send it) and the cookie is SameSite=Lax.

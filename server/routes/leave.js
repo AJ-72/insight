@@ -7,7 +7,7 @@ import { parse, textReq, textOpt, date, dateOpt, idOpt, id as idSchema } from '.
 import { getSettings, calendar } from '../lib/settings.js';
 import { leaveDays, assertNoOverlap, assertBalance, leaveBalances } from '../services/leaveRules.js';
 import { createApproval, announceApproval, decide, cancelRequest } from '../services/approvals.js';
-import { pretty, eachDate } from '../lib/dates.js';
+import { pretty, eachDate, diffDays } from '../lib/dates.js';
 import { audit } from '../lib/audit.js';
 
 export default function leaveRoutes(ctx) {
@@ -157,7 +157,7 @@ export default function leaveRoutes(ctx) {
     if (w.work_date > ctx.today()) throw conflict('The work date has not come yet.');
     const b = parse(z.object({ actual_hours: z.coerce.number().min(0.5).max(24), deliverables: textReq(2000) }), req.body);
     await db.query('UPDATE weekend_work SET actual_hours = $2, deliverables = $3, completed_at = now() WHERE id = $1', [w.id, b.actual_hours, b.deliverables]);
-    for (const a of await db.query("SELECT id FROM employees WHERE active AND (role='ceo' OR org_wide) AND id <> $1", [req.user.id])) await ctx.notifier.notify({ to: a.id, kind: 'weekend_done', title: `Weekend work completed: ${req.user.name}`, body: `${pretty(w.work_date)}: ${b.actual_hours} h. ${b.deliverables}`, link: '#/wfh', channels: { email: false, whatsapp: false, inapp: true }, dedupe: `weekend-done:${w.id}` });
+    for (const a of await db.query("SELECT id FROM employees WHERE active AND (role IN ('ceo','admin') OR org_wide) AND id <> $1", [req.user.id])) await ctx.notifier.notify({ to: a.id, kind: 'weekend_done', title: `Weekend work completed: ${req.user.name}`, body: `${pretty(w.work_date)}: ${b.actual_hours} h. ${b.deliverables}`, link: '#/wfh', channels: { email: false, whatsapp: false, inapp: true }, dedupe: `weekend-done:${w.id}` });
     res.json({ ok: true });
   });
   /** Approver grants comp-off leave for completed weekend work. */
@@ -241,8 +241,12 @@ export default function leaveRoutes(ctx) {
   /** Who is away or working from home in a date window (calendar view). */
   r.get('/calendar', async (req, res) => {
     const from = parse(date, req.query.from); const to = parse(date, req.query.to);
+    if (to < from) throw bad('The end date cannot be before the start date.');
+    if (diffDays(from, to) > 120) throw bad('Choose a period of 120 days or less.');
     const sc = scopeSql(req.user, 'x.employee_id');
-    const leave = await db.query(`SELECT x.employee_id, e.name, x.start_date, x.end_date, x.half_day, lt.name AS type FROM leave_requests x JOIN employees e ON e.id = x.employee_id JOIN leave_types lt ON lt.id = x.leave_type_id WHERE x.status = 'approved' AND x.start_date <= $2 AND x.end_date >= $1 AND ${sc}`, [from, to]);
+    // include_pending=1 adds leave that is still waiting for approval (the leave calendar shows it in a lighter colour).
+    const leaveStatus = req.query.include_pending === '1' ? "x.status IN ('approved','pending')" : "x.status = 'approved'";
+    const leave = await db.query(`SELECT x.id, x.employee_id, e.name, x.start_date, x.end_date, x.half_day, x.days, x.status, lt.name AS type FROM leave_requests x JOIN employees e ON e.id = x.employee_id JOIN leave_types lt ON lt.id = x.leave_type_id WHERE ${leaveStatus} AND x.start_date <= $2 AND x.end_date >= $1 AND ${sc}`, [from, to]);
     const wfh = await db.query(`SELECT x.employee_id, e.name, x.start_date, x.end_date FROM wfh_requests x JOIN employees e ON e.id = x.employee_id WHERE x.status = 'approved' AND x.start_date <= $2 AND x.end_date >= $1 AND ${sc}`, [from, to]);
     const weekend = await db.query(`SELECT x.employee_id, e.name, x.work_date FROM weekend_work x JOIN employees e ON e.id = x.employee_id WHERE x.status = 'approved' AND x.work_date BETWEEN $1 AND $2 AND ${sc}`, [from, to]);
     const c = await cal();

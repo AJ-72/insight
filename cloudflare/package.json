@@ -1,0 +1,17 @@
+{
+  "name": "insight-cloudflare",
+  "private": true,
+  "description": "Cloudflare Worker that runs the Insight app in a Cloudflare Container and calls the reminder scheduler.",
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "check": "wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "@cloudflare/containers": "^0.3.7"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules
+.git
+.github
+.env
+data
+backups
+cloudflare
+e2e
+test
+docs
+*.log

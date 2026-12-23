@@ -1,0 +1,44 @@
+// OPTIONAL, PAID (Workers Paid plan). The free deployment is Render (render.yaml). See README section 2b.
+// Cloudflare Worker + Container for the Insight app. Deploy from this folder: npm ci && npx wrangler deploy
+// Secrets (set once with `npx wrangler secret put NAME`): see SECRETS in src/worker.js and README section 2b.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "insight-tracker",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+
+  // The Node.js app runs in this container. The image is built from the Dockerfile in the repository root.
+  "containers": [
+    {
+      "class_name": "InsightContainer",
+      "image": "../Dockerfile",
+      // One instance only: sessions, the reminder scheduler and the database pool expect one server.
+      "max_instances": 1,
+      // 1 GiB memory: enough for Excel/PDF exports. "lite" (256 MiB) is too small.
+      "instance_type": "basic"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "INSIGHT", "class_name": "InsightContainer" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["InsightContainer"] }],
+
+  // The reminder scheduler: every 15 minutes (replaces .github/workflows/reminders.yml: disable that workflow in GitHub). The app decides what to send (working days, times, once per person per day).
+  "triggers": { "crons": ["*/15 * * * *"] },
+
+  // Settings that are not secret. Put APP_URL here after the first deploy (your workers.dev address or your own domain).
+  "vars": {
+    "NODE_ENV": "production",
+    "APP_URL": "https://insight-tracker.YOUR-SUBDOMAIN.workers.dev",
+    "APP_TZ": "Asia/Kolkata",
+    "SMTP_HOST": "smtp-relay.brevo.com",
+    "SMTP_PORT": "587",
+    "WHATSAPP_TEMPLATE": "insight_alert",
+    "WHATSAPP_LANG": "en",
+    "WHATSAPP_COUNTRY_CODE": "91",
+    // Cloudflare's edge sets this header to the visitor's address; the app uses it for rate limits.
+    "CLIENT_IP_HEADER": "cf-connecting-ip",
+    "BUILTIN_SCHEDULER": "false"
+  }
+}

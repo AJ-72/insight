@@ -19,12 +19,28 @@ export async function ensureBaseline(db) {
   for (const sql of MIGRATIONS) {
     try { await db.query(sql); } catch (e) { if (!e.message?.includes('already exists')) throw e; }
   }
+  // Older databases only allow three roles: widen the check so the 'admin' role can be stored (safe to repeat).
+  await db.query("ALTER TABLE employees DROP CONSTRAINT IF EXISTS employees_role_check");
+  await db.query("ALTER TABLE employees ADD CONSTRAINT employees_role_check CHECK (role IN ('ceo','admin','manager','employee'))");
   if (!(await db.val('SELECT COUNT(*) FROM leave_types'))) {
     for (const t of DEFAULT_LEAVE_TYPES) await db.query('INSERT INTO leave_types(name, annual_quota, paid, allow_half_day, check_balance, is_comp_off) VALUES ($1,$2,$3,$4,$5,$6)', [t.name, t.annual_quota, t.paid, t.allow_half_day, t.check_balance, t.is_comp_off]);
   }
   if (!(await db.one("SELECT 1 AS ok FROM projects WHERE name = 'General / Administration'"))) {
     await db.query("INSERT INTO projects(name, status, description) VALUES ('General / Administration', 'active', 'Office, admin and other work that does not belong to a programme project.')");
   }
+}
+
+/** Makes sure the configured admin email has an active admin account (creates or upgrades it). Safe to repeat. */
+export async function ensureAdmin(db, cfg) {
+  const email = (cfg.adminEmail || '').toLowerCase();
+  if (!email) return false;
+  const ex = await db.one('SELECT id, role, active FROM employees WHERE lower(email) = $1', [email]);
+  if (!ex) {
+    await db.query("INSERT INTO employees(name, email, designation, role, daily_reports, joining_date) VALUES ('Administrator',$1,'Administrator','admin', false, CURRENT_DATE)", [email]);
+    console.log(`[init] Created the admin account for ${email}.`); return true;
+  }
+  if (ex.role !== 'ceo' && (ex.role !== 'admin' || !ex.active)) { await db.query("UPDATE employees SET role = 'admin', active = true WHERE id = $1", [ex.id]); return true; }
+  return false;
 }
 
 export async function ensureCeo(db, cfg) {
