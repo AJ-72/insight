@@ -1,3 +1,4 @@
+try { (await import('dotenv')).config(); } catch {} // load .env file, silently skip if not found
 import { loadConfig } from './config.js';
 import { createDb } from './db/index.js';
 import { createApp } from './app.js';

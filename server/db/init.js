@@ -10,7 +10,15 @@ export const DEFAULT_LEAVE_TYPES = [
   { name: 'Unpaid Leave', annual_quota: 0, paid: false, allow_half_day: true, check_balance: false, is_comp_off: false },
 ];
 
+const MIGRATIONS = [
+  `ALTER TABLE subtasks ADD COLUMN IF NOT EXISTS due_date date`,
+  `ALTER TABLE daily_plan_items ADD COLUMN IF NOT EXISTS subtask_id int REFERENCES subtasks(id) ON DELETE SET NULL`,
+];
+
 export async function ensureBaseline(db) {
+  for (const sql of MIGRATIONS) {
+    try { await db.query(sql); } catch (e) { if (!e.message?.includes('already exists')) throw e; }
+  }
   if (!(await db.val('SELECT COUNT(*) FROM leave_types'))) {
     for (const t of DEFAULT_LEAVE_TYPES) await db.query('INSERT INTO leave_types(name, annual_quota, paid, allow_half_day, check_balance, is_comp_off) VALUES ($1,$2,$3,$4,$5,$6)', [t.name, t.annual_quota, t.paid, t.allow_half_day, t.check_balance, t.is_comp_off]);
   }

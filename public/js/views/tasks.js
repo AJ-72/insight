@@ -11,28 +11,39 @@ export default async function render(el, ctx) {
 // =============================================================== list
 async function list(el, ctx) {
   const me = S.me; const q = ctx.query;
-  const f = { view: q.get('view') || (me.isAll ? 'all' : me.isManager && me.teamIds.length ? 'team' : 'mine'), status: q.get('status') || (q.get('overdue') || q.get('verification') ? '' : 'open'), overdue: q.get('overdue') || '', verification: q.get('verification') || '', project: q.get('project') || '', assignee: q.get('assignee') || '', priority: '', q: '', tab: 'tasks' };
+  const f = { view: q.get('view') || (me.isAll ? 'all' : 'mine'), status: q.get('status') || (q.get('overdue') || q.get('verification') ? '' : 'open'), overdue: q.get('overdue') || '', verification: q.get('verification') || '', project: q.get('project') || '', assignee: q.get('assignee') || '', priority: '', q: '', tab: 'tasks' };
   const views = me.isAll ? ['mine', 'all'] : me.isManager && me.teamIds.length ? ['mine', 'team'] : ['mine'];
   if (!views.includes(f.view)) f.view = views[0];
 
   mount(el, html`<div class="page-head"><h1>Tasks</h1><button class="btn primary" id="newtask">${icon('plus')} New task</button></div>
-    <div class="toolbar"><input type="search" id="q" placeholder="Search by title or ID" aria-label="Search tasks">
-      ${views.length > 1 ? html`<div class="seg" id="seg">${views.map((v) => html`<button type="button" data-v="${v}" class="${f.view === v ? 'on' : ''}">${view[v]}</button>`)}</div>` : ''}
-      <select id="status" aria-label="Status"><option value="open" ${f.status === 'open' ? 'selected' : ''}>Open tasks</option><option value="" ${f.status === '' ? 'selected' : ''}>All statuses</option>${Object.entries(STATUS).map(([k, v]) => html`<option value="${k}" ${f.status === k ? 'selected' : ''}>${v[0]}</option>`)}</select>
-      <select id="project" aria-label="Project"><option value="">All projects</option>${projectOptions().map((p) => html`<option value="${p.v}" ${String(p.v) === f.project ? 'selected' : ''}>${p.l}</option>`)}</select>
-      ${me.isManager ? html`<select id="assignee" aria-label="Assigned to"><option value="">Anyone</option>${personOptions(me.isAll ? null : [me.id, ...me.teamIds]).map((p) => html`<option value="${p.v}" ${String(p.v) === f.assignee ? 'selected' : ''}>${p.l}</option>`)}</select>` : ''}
-      <select id="priority" aria-label="Priority"><option value="">Any priority</option>${Object.entries(PRIORITY).map(([k, v]) => html`<option value="${k}">${v}</option>`)}</select>
-      <select id="verif" aria-label="Verification"><option value="">Any verification</option><option value="pending" ${f.verification === 'pending' ? 'selected' : ''}>Waiting for verification</option><option value="verified">Verified</option><option value="returned">Returned</option></select>
-      <label class="check"><input type="checkbox" id="overdue" ${f.overdue ? 'checked' : ''}> Overdue only</label>
-      <button class="btn sm" id="series">${icon('repeat')} Recurring</button></div>
+    <div class="filter-bar"><input type="search" id="q" class="search" placeholder="Search by title or ID" aria-label="Search tasks">
+      <button class="filter-toggle" id="filterToggle">${icon('search')} Filters</button></div>
+    <div class="filter-overlay" id="filterOverlay"></div>
+    <div class="filter-panel" id="filterPanel" role="dialog" aria-label="Task filters">
+      <button class="close" id="filterClose" aria-label="Close filters">${icon('x')}</button>
+      <h3 style="margin:0 0 .3rem">Filters</h3>
+      ${views.length > 1 ? html`<div class="seg">${views.map((v) => html`<button type="button" data-v="${v}" class="${f.view === v ? 'on' : ''}">${view[v]}</button>`)}</div>` : ''}
+      <div class="fgroup"><label>Status</label><select id="status" aria-label="Status"><option value="open" ${f.status === 'open' ? 'selected' : ''}>Open tasks</option><option value="" ${f.status === '' ? 'selected' : ''}>All statuses</option>${Object.entries(STATUS).map(([k, v]) => html`<option value="${k}" ${f.status === k ? 'selected' : ''}>${v[0]}</option>`)}</select></div>
+      <div class="fgroup"><label>Project</label><select id="project" aria-label="Project"><option value="">All projects</option>${projectOptions().map((p) => html`<option value="${p.v}" ${String(p.v) === f.project ? 'selected' : ''}>${p.l}</option>`)}</select></div>
+      ${me.isManager ? html`<div class="fgroup"><label>Assigned to</label><select id="assignee" aria-label="Assigned to"><option value="">Anyone</option>${personOptions(me.isAll ? null : [me.id, ...me.teamIds]).map((p) => html`<option value="${p.v}" ${String(p.v) === f.assignee ? 'selected' : ''}>${p.l}</option>`)}</select></div>` : ''}
+      <div class="fgroup"><label>Priority</label><select id="priority" aria-label="Priority"><option value="">Any priority</option>${Object.entries(PRIORITY).map(([k, v]) => html`<option value="${k}">${v}</option>`)}</select></div>
+      <div class="fgroup"><label>Verification</label><select id="verif" aria-label="Verification"><option value="">Any verification</option><option value="pending" ${f.verification === 'pending' ? 'selected' : ''}>Waiting for verification</option><option value="verified">Verified</option><option value="returned">Returned</option></select></div>
+      <div class="fgroup"><label class="check"><input type="checkbox" id="overdue" ${f.overdue ? 'checked' : ''}> Overdue only</label></div>
+    </div>
     <div class="card flush" id="results"><div class="spinner"></div></div>`);
 
   const results = $('#results', el);
   async function load() {
-    const params = { view: f.view, status: f.status, overdue: f.overdue ? '1' : '', project: f.project, assignee: f.assignee, priority: f.priority, q: f.q, verification: f.verification };
+    const params = { view: f.view, status: f.status, overdue: f.overdue ? '1' : '', project: f.project, assignee: f.assignee, priority: f.priority, q: f.q, verification: f.verification, compact: '1' };
     try {
-      const rows = await api.get('/tasks' + qs(params));
-      mount(results, rows.length ? html`<div class="list">${rows.map(card)}</div><div class="small muted" style="padding:.6rem 1rem">${rows.length} task${rows.length === 1 ? '' : 's'}</div>` : empty('No tasks found', 'Change the filters or add a new task.'));
+      const rows = collapseRepeats(await api.get('/tasks' + qs(params)));
+      // Also fetch user's pending subtasks when viewing "mine"
+      let mySubtasks = [];
+      if (f.view === 'mine') {
+        try { mySubtasks = await api.get('/subtasks/mine').then((r) => Array.isArray(r) ? r : []); } catch (_) {}
+      }
+      const subtaskSection = mySubtasks.length ? html`<div style="margin-top:.6rem"><div class="small muted" style="padding:.3rem 1rem;font-weight:600">My pending sub-tasks</div><div class="list">${mySubtasks.map((s) => html`<div class="item" style="align-items:center"><span class="chip warn" style="flex:none">Sub-task</span><div class="grow"><div class="title"><a href="#/tasks/${s.task_id}">${s.task_code}: ${s.title}</a></div><div class="meta">${s.assignee_name ? html`<span>Assigned to ${s.assignee_name}</span>` : ''}${s.due_date ? html`<span>Due ${fmtShort(s.due_date)}</span>` : ''}</div></div><div class="side">${s.due_date ? dueText(s.due_date, 'pending') : ''}</div></div>`)}</div></div>` : '';
+      mount(results, rows.length || mySubtasks.length ? html`${rows.length ? html`<div class="list">${rows.map(card)}</div><div class="small muted" style="padding:.6rem 1rem">${rows.length} task${rows.length === 1 ? '' : 's'}</div>` : ''}${subtaskSection}` : empty('No tasks found', 'Change the filters or add a new task.'));
     } catch (e) { mount(results, html`<div class="empty">${e.message}</div>`); }
   }
   el.addEventListener('input', debounce((e) => { if (e.target.id === 'q') { f.q = e.target.value; load(); } }, 300));
@@ -40,35 +51,115 @@ async function list(el, ctx) {
     const m = { status: 'status', project: 'project', assignee: 'assignee', priority: 'priority', verif: 'verification' }[e.target.id];
     if (m) { f[m] = e.target.value; load(); } else if (e.target.id === 'overdue') { f.overdue = e.target.checked ? '1' : ''; if (f.overdue) { f.status = 'open'; $('#status', el).value = 'open'; } load(); }
   });
-  on(el, 'click', '#seg button', (_e, b) => { f.view = b.dataset.v; $$('#seg button', el).forEach((x) => x.classList.toggle('on', x === b)); load(); });
+  on(el, 'click', '.seg button', (_e, b) => { f.view = b.dataset.v; $$('.seg button', el).forEach((x) => x.classList.toggle('on', x === b)); load(); });
   $('#newtask', el).onclick = () => taskForm(null, ctx);
-  $('#series', el).onclick = () => seriesList(ctx);
+  function toggleFilters(open) {
+    const panel = $('#filterPanel', el); const overlay = $('#filterOverlay', el); const btn = $('#filterToggle', el);
+    panel.classList.toggle('open', open); overlay.classList.toggle('show', open); btn.classList.toggle('on', open);
+  }
+  $('#filterToggle', el).onclick = () => toggleFilters(!$('#filterPanel', el).classList.contains('open'));
+  $('#filterClose', el).onclick = () => toggleFilters(false);
+  $('#filterOverlay', el).onclick = () => toggleFilters(false);
+  document.addEventListener('keydown', function escFilter(e) { if (e.key === 'Escape') { toggleFilters(false); document.removeEventListener('keydown', escFilter); } });
   if (q.get('new')) taskForm(null, ctx);
+  // Inline progress update from the task card
+  on(el, 'click', '[data-update]', async (_e, btn) => {
+    const id = Number(btn.dataset.update);
+    try {
+      const t = await api.get(`/tasks/${id}?compact=1`);
+      const today = todayStr();
+      const late = t.status !== 'completed' && t.deadline && t.deadline < today;
+      modal({ title: `Update: ${t.title.slice(0, 40)}`, submit: 'Save update',
+        body: html`${formHtml([
+          { name: 'status', label: 'Status', type: 'select', required: true, options: Object.entries(STATUS).map(([v, l]) => ({ v, l: l[0] })) },
+          { name: 'progress', label: 'Progress (%)', type: 'number', min: 0, max: 100, step: 5, required: true },
+          { name: 'delay_reason', label: 'Delay or blocker reason', type: 'textarea', rows: 2, help: 'Required when the task is late, blocked or on hold.' }], t)}
+        `,
+        onSubmit: async (data, _f, close) => {
+          await api.patch(`/tasks/${id}`, { status: data.status, progress: Number(data.progress), delay_reason: data.delay_reason });
+          close(); toast('Task updated', 'ok'); load();
+        } });
+    } catch (e) { toast(e.message, 'bad'); }
+  });
+  // Inline verify/return from the task card
+  on(el, 'click', '[data-verify]', async (e, btn) => {
+    e.preventDefault();
+    const id = Number(btn.dataset.verify);
+    modal({ title: 'Verify or return',
+      body: html`<p>This task was completed by the assignee and is waiting for your review.</p>
+        <div class="row" style="gap:.6rem;margin-top:.8rem">
+          <button class="btn primary" id="vr-ok-${id}" style="flex:1">${icon('check')} Verify</button>
+          <button class="btn" style="flex:1" id="vr-ret-${id}">${icon('x')} Return</button>
+        </div>`,
+      onSubmit: null
+    });
+    // Verify action
+    const okBtn = $('#vr-ok-' + id);
+    okBtn.onclick = async () => {
+      const c = await confirmBox('Mark this task as verified?', { yes: 'Verify', comment: { label: 'Comment (optional)', required: false } });
+      if (c) { try { await api.post('/tasks/' + id + '/verify', { action: 'verify', comment: c === true ? '' : c }); toast('Verified ✓', 'ok'); load(); } catch (ex) { toast(ex.message, 'bad'); } }
+    };
+    // Return action
+    const retBtn = $('#vr-ret-' + id);
+    retBtn.onclick = async () => {
+      const c = await confirmBox('Send this task back?', { yes: 'Return', danger: true, comment: { label: 'What must be corrected?', required: true } });
+      if (c) { try { await api.post('/tasks/' + id + '/verify', { action: 'return', comment: c === true ? '' : c }); toast('Returned', 'ok'); load(); } catch (ex) { toast(ex.message, 'bad'); } }
+    };
+  });
   load();
 }
 
-const card = (t) => html`<a class="item" href="#/tasks/${t.id}"><span class="prio ${t.priority}" title="${PRIORITY[t.priority]} priority"></span>
-  <div class="grow"><div class="title">${t.title}${t.recur_parent_id ? html` <span class="muted" title="Recurring">${icon('repeat')}</span>` : ''}</div>
-  <div class="meta"><span>${t.code}</span><span>${t.project_name}${t.project_location ? ' · ' + t.project_location : ''}</span><span>${t.assignees.map((a) => a.name).join(', ')}</span>${t.open_dependencies > 0 ? html`<span class="chip warn">Waiting on ${t.open_dependencies} task${t.open_dependencies > 1 ? 's' : ''}</span>` : ''}${t.verification_status === 'pending' ? html`<span class="chip info">Verify</span>` : ''}</div>
-  <div style="margin-top:.4rem;max-width:340px">${progressBar(t.progress, t.overdue ? 'bad' : t.status === 'completed' ? 'ok' : '')}</div></div>
-  <div class="side">${dueText(t.deadline, t.status)}<div style="margin-top:.25rem">${statusChip(t.status)}</div></div></a>`;
+/** A recurring series creates one task per occurrence. Show one occurrence per series
+ * (the earliest still open, or else the latest one) and say how many more there are. */
+function collapseRepeats(rows) {
+  const first = new Map();
+  const better = (a, b) => {
+    const ao = a.status !== 'completed', bo = b.status !== 'completed';
+    if (ao !== bo) return ao;
+    return ao ? (a.start_date || '') < (b.start_date || '') : (a.start_date || '') > (b.start_date || '');
+  };
+  for (const t of rows) {
+    if (!t.recur_parent_id) continue;
+    const cur = first.get(t.recur_parent_id);
+    if (!cur || better(t, cur)) first.set(t.recur_parent_id, t);
+  }
+  const counts = new Map();
+  for (const t of rows) if (t.recur_parent_id) counts.set(t.recur_parent_id, (counts.get(t.recur_parent_id) || 0) + 1);
+  return rows.filter((t) => !t.recur_parent_id || first.get(t.recur_parent_id) === t).map((t) => (t.recur_parent_id ? { ...t, more_repeats: counts.get(t.recur_parent_id) - 1 } : t));
+}
 
-async function seriesList() {
-  const rows = await api.get('/tasks/series');
-  modal({ title: 'Recurring task series', body: rows.length ? html`<div class="list">${rows.map((t) => html`<a class="item" href="#/tasks/${t.id}" data-close><div class="grow"><div class="title">${t.title}</div><div class="meta"><span>Every ${t.recur_interval > 1 ? t.recur_interval + ' ' : ''}${t.recurrence === 'daily' ? 'day' : t.recurrence === 'weekly' ? 'week' : 'month'}${t.recur_interval > 1 ? 's' : ''}</span><span>${t.assignees.map((a) => a.name).join(', ')}</span><span>${t.project_name}</span>${t.recur_until ? html`<span>until ${fmtDate(t.recur_until)}</span>` : ''}</div></div></a>`)}</div>` : empty('No recurring tasks', 'Create a task and choose “Repeats”.') });
+const card = (t) => html`<a class="item" href="#/tasks/${t.id}"><span class="prio ${t.priority}" title="${PRIORITY[t.priority]} priority"></span>
+  <div class="grow"><div class="title">${t.title}${t.recur_parent_id ? html` <span class="muted" title="Recurring">${icon('repeat')}</span>${t.more_repeats ? html` <span class="chip" title="Later repeats of this task are hidden">+${t.more_repeats} more</span>` : ''}` : ''}</div>
+  <div class="meta"><span>${t.code}</span><span>${t.project_name}${t.project_location ? ' · ' + t.project_location : ''}</span><span>${t.assignees.map((a) => a.name).join(', ')}</span>${t.subtask_count > 0 ? html`<span class="chip ${t.open_subtasks === 0 ? 'ok' : ''}">${t.open_subtasks === 0 ? '✓ ' : ''}${t.subtask_count} subtask${t.subtask_count > 1 ? 's' : ''}${t.open_subtasks > 0 ? ` (${t.open_subtasks} open)` : ''}</span>` : ''}${t.verification_status === 'pending' ? html`<button class="chip info" data-verify="${t.id}" style="cursor:pointer;border:0;padding:.15rem .5rem;font:inherit" title="Verify or return this task">Verify</button>` : ''}</div>
+  <div style="margin-top:.4rem;max-width:340px">${progressBar(t.progress, t.overdue ? 'bad' : t.status === 'completed' ? 'ok' : '')}</div></div>
+  <div class="side">${dueText(t.deadline, t.status)}<div style="margin-top:.25rem;display:flex;gap:.25rem;align-items:center">${statusChip(t.status)}<button class="btn sm" data-update="${t.id}" title="Quick update" style="min-height:30px;padding:0 .35rem;font-size:.78rem;border:0;background:transparent" aria-label="Quick update progress">${icon('tasks')}</button></div></div></a>`;
+
+// =============================================================== quick form
+async function quickTaskForm(ctx) {
+  const me = S.me;
+  modal({ title: 'Quick task', submit: 'Create', body: html`<p class="muted small" style="margin-top:0">Just a title and project. Everything else gets sensible defaults.</p>${formHtml([
+    { name: 'title', label: 'Task title', required: true, full: true, placeholder: 'e.g. Fix the chair at Beypore centre' },
+    { name: 'project_id', label: 'Project', type: 'select', required: true, options: projectOptions() },
+  ], { assignee_ids: [me.id] })}
+  <div class="small muted" style="margin-top:.5rem">Assigned to <b>${me.name}</b> · Medium priority · No deadline</div>`,
+    onSubmit: async (data, _f, close) => {
+      if (!data.title?.trim()) { toast('Please enter a title.', 'bad'); return; }
+      data.assignee_ids = [me.id];
+      data.priority = 'medium';
+      try {
+        const res = await api.post('/tasks', data);
+        close(); toast('Task created', 'ok');
+        location.hash = `#/tasks/${res.id}`;
+      } catch (ex) { toast(ex.message, 'bad'); }
+    } });
 }
 
 // =============================================================== form
 export async function taskForm(task, ctx, preset = {}) {
   const me = S.me; const isEdit = !!task;
   const assignable = personOptions(S.boot.assignable);
-  const open = (await api.get('/tasks?status=open&view=all')).filter((t) => !task || t.id !== task.id);
-  const depOpts = open.map((t) => ({ v: t.id, l: `${t.code} · ${t.title}` }));
-  const owners = personOptions();
   const fullEdit = !isEdit || task.can_edit_all;
   const values = task ? { ...task, assignee_ids: task.assignees.map((a) => a.id), project_id: task.project_id } : { priority: 'medium', assignee_ids: [me.id], recurrence: 'none', recur_interval: 1, ...preset };
-  const depRow = (d = {}) => html`<div class="dep-owner row" data-dep style="align-items:stretch"><select data-dep-task aria-label="Depends on task" style="flex:2 1 220px"><option value="">Depends on task…</option>${depOpts.map((o) => html`<option value="${o.v}" ${String(o.v) === String(d.depends_on_id) ? 'selected' : ''}>${o.l}</option>`)}</select>
-    <select data-dep-owner aria-label="Who clears the dependency" style="flex:1 1 150px"><option value="">Responsible person…</option>${owners.map((o) => html`<option value="${o.v}" ${String(o.v) === String(d.owner_id) ? 'selected' : ''}>${o.l}</option>`)}</select><button type="button" class="btn sm danger" data-dep-del aria-label="Remove">✕</button></div>`;
 
   const body = html`${formHtml([
     { name: 'title', label: 'Task title', required: true, full: true, placeholder: 'e.g. Visit Beypore centre and update register' },
@@ -79,19 +170,13 @@ export async function taskForm(task, ctx, preset = {}) {
     { name: 'start_date', label: 'Start date', type: 'date' },
     { name: 'deadline', label: 'Deadline', type: 'date' },
   ], values, 2)}
-  ${!isEdit || task.is_template ? html`<div class="form-grid two">${field({ name: 'recurrence', label: 'Repeats', type: 'select', options: [{ v: 'none', l: 'Does not repeat' }, { v: 'daily', l: 'Every working day' }, { v: 'weekly', l: 'Weekly' }, { v: 'monthly', l: 'Monthly' }] }, values.recurrence)}${field({ name: 'recur_until', label: 'Repeat until (optional)', type: 'date' }, values.recur_until)}${field({ name: 'recur_interval', label: 'Every … (1 = every time)', type: 'number', min: 1, max: 52 }, values.recur_interval)}</div><div class="help small muted" style="margin:-.4rem 0 .8rem">A repeating task needs a start date. New copies are created automatically.</div>` : ''}
-  ${fullEdit ? html`<div class="label">Dependencies <span class="muted small">(this task cannot be completed until these are done)</span></div><div id="deps">${(task?.dependencies || []).map(depRow)}</div><button type="button" class="btn sm" id="adddep">${icon('plus')} Add dependency</button>` : ''}`;
+  ${!isEdit || task.is_template ? html`<div class="form-grid two">${field({ name: 'recurrence', label: 'Repeats', type: 'select', options: [{ v: 'none', l: 'Does not repeat' }, { v: 'daily', l: 'Every working day' }, { v: 'weekly', l: 'Weekly' }, { v: 'monthly', l: 'Monthly' }] }, values.recurrence)}${field({ name: 'recur_until', label: 'Repeat until (optional)', type: 'date' }, values.recur_until)}${field({ name: 'recur_interval', label: 'Every … (1 = every time)', type: 'number', min: 1, max: 52 }, values.recur_interval)}</div><div class="help small muted" style="margin:-.4rem 0 .8rem">A repeating task needs a start date. New copies are created automatically.</div>` : ''}`;
 
-  const m = modal({ title: isEdit ? `Edit ${task.code}` : 'New task', body, wide: true, submit: isEdit ? 'Save changes' : 'Create task', onOpen: (ov) => {
-    $('#adddep', ov)?.addEventListener('click', () => { $('#deps', ov).insertAdjacentHTML('beforeend', depRow().s); });
-    ov.addEventListener('click', (e) => { if (e.target.closest('[data-dep-del]')) e.target.closest('[data-dep]').remove(); });
-  }, onSubmit: async (data, form, close) => {
-    const deps = $$('[data-dep]', form).map((r) => ({ depends_on_id: $('[data-dep-task]', r).value, owner_id: $('[data-dep-owner]', r).value })).filter((d) => d.depends_on_id);
-    const payload = { ...data, dependencies: deps };
-    if (!data.assignee_ids?.length) payload.assignee_ids = [me.id];
+  const m = modal({ title: isEdit ? `Edit ${task.code}` : 'New task', body, wide: true, submit: isEdit ? 'Save changes' : 'Create task', onSubmit: async (data, _f, close) => {
+    if (!data.assignee_ids?.length) data.assignee_ids = [me.id];
     let res;
-    if (isEdit) res = await api.patch(`/tasks/${task.id}`, fullEdit ? payload : { status: data.status });
-    else res = await api.post('/tasks', payload);
+    if (isEdit) res = await api.patch(`/tasks/${task.id}`, data);
+    else res = await api.post('/tasks', data);
     close(); toast(isEdit ? 'Task saved' : 'Task created', 'ok');
     if (!isEdit && !res.is_template) location.hash = `#/tasks/${res.id}`; else ctx?.refresh?.();
   } });
@@ -109,7 +194,6 @@ async function detail(el, ctx, id) {
       ${t.can_update && t.status !== 'completed' && !t.is_template ? html`<button class="btn" id="extend">Ask for more time</button>` : ''}${t.can_edit_all ? html`<button class="btn" id="edit">Edit</button>` : ''}${t.can_edit_all ? html`<button class="btn danger" id="delete">Delete</button>` : ''}</div></div>
 
   ${t.pending_extension ? html`<div class="banner warn" style="margin-bottom:.8rem">An extension to ${fmtDate(t.pending_extension.payload.new_deadline)} is waiting for approval.</div>` : ''}
-  ${t.open_dependencies > 0 ? html`<div class="banner warn" style="margin-bottom:.8rem">This task is waiting for ${t.open_dependencies} other task${t.open_dependencies > 1 ? 's' : ''} to be completed.</div>` : ''}
   ${t.verification_status === 'returned' && t.verification_comment ? html`<div class="banner bad" style="margin-bottom:.8rem"><b>Returned by ${t.verifier_name}:</b> ${t.verification_comment}</div>` : ''}
 
   <div class="grid g2" style="align-items:start">
@@ -125,9 +209,14 @@ async function detail(el, ctx, id) {
         ${t.recurrence !== 'none' ? html`<dt>Repeats</dt><dd>${cap(t.recurrence)}${t.recur_until ? ' until ' + fmtDate(t.recur_until) : ''}</dd>` : ''}
         ${t.verification_status === 'verified' ? html`<dt>Verified by</dt><dd>${t.verifier_name || ''} on ${fmtDate(t.verified_at)}${t.verification_comment ? ' – ' + t.verification_comment : ''}</dd>` : ''}</dl></div>
 
-    <div class="card"><h2>Dependencies</h2>
-      ${t.dependencies.length ? html`<div class="list" style="margin:0 -1rem">${t.dependencies.map((d) => html`<a class="item" href="#/tasks/${d.id}"><div class="grow"><div class="title">${d.code} · ${d.title}</div><div class="meta"><span>Worked on by ${d.assignee_names || '—'}</span><span>Due ${fmtShort(d.deadline)}</span>${d.owner_name ? html`<span><b>Responsible to clear it:</b> ${d.owner_name}</span>` : ''}</div>${d.note ? html`<div class="small">${d.note}</div>` : ''}</div><div class="side">${statusChip(d.status)}</div></a>`)}</div>` : html`<p class="muted" style="margin:0">This task does not depend on other tasks.</p>`}
-      ${t.dependents.length ? html`<hr><div class="small muted">Tasks waiting for this one</div>${t.dependents.map((d) => html`<div class="row between small" style="margin-top:.3rem"><a href="#/tasks/${d.id}">${d.code} · ${d.title}</a>${statusChip(d.status)}</div>`)}` : ''}</div>
+    <div class="card"><div class="card-head"><h2>Sub-tasks</h2><button class="btn sm" id="addsub">${icon('plus')} Add</button></div>
+      ${t.subtasks?.length ? html`<div class="list" style="margin:0 -1rem">${t.subtasks.map((s) => html`<div class="item" style="align-items:flex-start">
+        <span class="chip ${s.status === 'done' ? 'ok' : 'warn'}" style="margin-top:.1rem;flex:none">${s.status === 'done' ? '✓ Done' : 'Pending'}</span>
+        <div class="grow"><div class="title">${s.title}</div>
+          ${s.description ? html`<div class="small">${s.description}</div>` : ''}
+          <div class="meta">${s.assignee_name ? html`<span>Assigned to <b>${s.assignee_name}</b></span>` : ''}${s.due_date ? html`<span>Due <b>${fmtDate(s.due_date)}</b></span>` : ''}${s.completed_by_name ? html`<span>Completed by ${s.completed_by_name} ${s.completed_at ? '· ' + fmtDateTime(s.completed_at) : ''}</span>` : ''}</div>
+          ${s.comments?.length ? s.comments.map((c) => html`<div class="small muted" style="margin-top:.3rem"><b>${c.author_name}</b>: ${c.body}</div>`) : ''}</div>
+        <div class="side">${s.status === 'pending' ? html`<button class="btn sm" data-subedit="${s.id}" title="Edit" style="padding:.1rem .3rem">${icon('edit')}</button><button class="btn sm primary" data-subdone="${s.id}">Done</button>` : html`<button class="btn sm danger" data-subdel="${s.id}" title="Delete">✕</button>`}</div></div>`)}</div>` : html`<p class="muted" style="margin:0">No sub-tasks yet. Break this task into smaller pieces.</p>`}</div>
 
     ${t.deadline_changes.length ? html`<div class="card"><h2>Deadline history</h2><div class="timeline">${t.deadline_changes.map((c) => html`<div><b>${fmtDate(c.old_deadline)} → ${fmtDate(c.new_deadline)}</b><div class="small muted">${fmtDateTime(c.created_at)} · approved by ${c.changed_by || '—'}</div><div class="small">${c.reason || ''}</div></div>`)}</div></div>` : ''}
    </div>
@@ -157,9 +246,63 @@ async function detail(el, ctx, id) {
       { name: 'status', label: 'Status', type: 'select', required: true, options: Object.entries(STATUS).map(([v, l]) => ({ v, l: l[0] })) },
       { name: 'progress', label: 'Progress (%)', type: 'number', min: 0, max: 100, step: 5, required: true },
       { name: 'delay_reason', label: 'Delay or blocker reason', type: 'textarea', rows: 3, help: 'Required when the task is late, blocked or on hold.' }], t)}
-      ${t.open_dependencies > 0 ? html`<div class="banner warn">This task cannot be completed until its dependencies are done.</div>` : ''}`,
+      `,
     onSubmit: async (data, _f, close) => { await api.patch(`/tasks/${id}`, { status: data.status, progress: data.progress, delay_reason: data.delay_reason }); close(); toast('Task updated', 'ok'); refresh(); } }));
 
   $('#extend', el)?.addEventListener('click', () => modal({ title: 'Ask for a deadline extension', submit: 'Send for approval', body: html`<p class="muted small" style="margin-top:0">The CEO or a designated manager will approve or reject. Current deadline: <b>${fmtDate(t.deadline)}</b>.</p>${formHtml([{ name: 'new_deadline', label: 'New deadline', type: 'date', required: true, min: t.deadline || today }, { name: 'reason', label: 'Why do you need more time?', type: 'textarea', required: true }])}`,
     onSubmit: async (data, _f, close) => { await api.post(`/tasks/${id}/extension`, data); close(); toast('Request sent for approval', 'ok'); refresh(); } }));
+
+  // Sub-task: mark done
+  on(el, 'click', '[data-subdone]', async (_e, btn) => {
+    const sid = Number(btn.dataset.subdone);
+    const c = await confirmBox('Mark this sub-task as done?', { yes: 'Done', comment: { label: 'Completion note (required)', required: true } });
+    if (!c) return;
+    try {
+      await api.post(`/subtasks/${sid}/done`, { comment: c === true ? 'Completed' : c });
+      toast('Sub-task completed', 'ok'); refresh();
+    } catch (ex) { toast(ex.message, 'bad'); }
+  });
+  // Sub-task: delete
+  on(el, 'click', '[data-subdel]', async (_e, btn) => {
+    const sid = Number(btn.dataset.subdel);
+    if (await confirmBox('Delete this sub-task?', { yes: 'Delete', danger: true })) {
+      try { await api.del(`/subtasks/${sid}`); toast('Sub-task deleted', 'ok'); refresh(); } catch (ex) { toast(ex.message, 'bad'); }
+    }
+  });
+  // Sub-task: add from detail view
+  $('#addsub', el)?.addEventListener('click', () => {
+    modal({ title: 'Add sub-task', submit: 'Create', body: html`${formHtml([
+      { name: 'title', label: 'Title', required: true, full: true, placeholder: 'What needs to be done?' },
+      { name: 'description', label: 'Description', type: 'textarea', rows: 3, full: true },
+      { name: 'assignee_id', label: 'Assign to', type: 'select', options: personOptions() },
+      { name: 'due_date', label: 'Due date', type: 'date' },
+    ])}`,
+    onSubmit: async (data, _f, close) => {
+      if (!data.title?.trim()) { toast('Please enter a title.', 'bad'); return; }
+      try {
+        await api.post(`/subtasks/${id}`, { title: data.title, description: data.description, assignee_id: data.assignee_id || null, due_date: data.due_date || null });
+        close(); toast('Sub-task created', 'ok'); refresh();
+      } catch (ex) { toast(ex.message, 'bad'); }
+    } });
+  });
+
+  // Sub-task: edit
+  on(el, 'click', '[data-subedit]', async (_e, btn) => {
+    const sid = Number(btn.dataset.subedit);
+    const sub = t.subtasks.find((s) => s.id === sid);
+    if (!sub) return;
+    modal({ title: 'Edit sub-task', submit: 'Save', body: html`${formHtml([
+      { name: 'title', label: 'Title', required: true, full: true },
+      { name: 'description', label: 'Description', type: 'textarea', rows: 3, full: true },
+      { name: 'assignee_id', label: 'Assign to', type: 'select', options: personOptions() },
+      { name: 'due_date', label: 'Due date', type: 'date' },
+    ], sub)}`,
+    onSubmit: async (data, _f, close) => {
+      if (!data.title?.trim()) { toast('Please enter a title.', 'bad'); return; }
+      try {
+        await api.patch(`/subtasks/${sid}`, { title: data.title, description: data.description, assignee_id: data.assignee_id || null, due_date: data.due_date || null });
+        close(); toast('Sub-task updated', 'ok'); refresh();
+      } catch (ex) { toast(ex.message, 'bad'); }
+    } });
+  });
 }

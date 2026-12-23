@@ -13,7 +13,7 @@ export default async function render(el, ctx) {
     <div class="toolbar" id="filters"><select id="type" aria-label="Type"><option value="">All types</option>${Object.entries(TYPES).map(([k, v]) => html`<option value="${k}">${v}</option>`)}</select>
       <select id="status" aria-label="Status"><option value="">Any status</option>${['pending', 'approved', 'rejected', 'cancelled'].map((s) => html`<option value="${s}">${cap(s)}</option>`)}</select>
       ${me.isManager ? html`<select id="employee" aria-label="Employee"><option value="">Everyone</option>${personOptions(me.isAll ? null : [me.id, ...me.teamIds]).map((p) => html`<option value="${p.v}">${p.l}</option>`)}</select>` : ''}
-      <input type="date" id="from" aria-label="From date"><input type="date" id="to" aria-label="To date"></div>
+      <label class="small muted" title="Shows requests whose dates start on or after From and end on or before To. Leave, WFH and weekend work use the dates requested; other requests use the day they were made.">From <input type="date" id="from" aria-label="From date"></label><label class="small muted">To <input type="date" id="to" aria-label="To date"></label><button type="button" class="btn sm" id="clearf">Clear</button></div>
     <div id="res"><div class="spinner"></div></div>`);
   const res = $('#res', el);
   const syncFilters = () => $('#status', el).classList.toggle('hide', tab === 'queue');
@@ -27,6 +27,7 @@ export default async function render(el, ctx) {
   }
   on(el, 'click', '[data-tab]', (_e, b) => { tab = b.dataset.tab; $$('[data-tab]', el).forEach((x) => x.classList.toggle('on', x === b)); load(); });
   $('#filters', el).onchange = (e) => { if (e.target.id in f) { f[e.target.id] = e.target.value; load(); } };
+  $('#clearf', el).onclick = () => { for (const k of Object.keys(f)) f[k] = ''; $$('#filters select, #filters input', el).forEach((x) => { x.value = ''; }); load(); };
   $('#other', el).onclick = () => modal({ title: 'New request', submit: 'Send for approval', body: html`<p class="muted small" style="margin-top:0">Use this for anything that needs approval and is not leave, WFH, weekend work or a deadline extension. Example: a purchase, travel, training.</p>${formHtml([{ name: 'title', label: 'Request title', required: true, full: true }, { name: 'details', label: 'Details', type: 'textarea', rows: 4, required: true, full: true }])}`, onSubmit: async (d, _f, close) => { await api.post('/approvals', d); close(); toast('Request sent', 'ok'); ctx.refresh(); } });
   on(res, 'click', '[data-decide]', (_e, b) => decide(Number(b.dataset.id), b.dataset.decide, ctx));
   on(res, 'click', '[data-open]', (_e, b) => openDetail(Number(b.dataset.open), ctx));

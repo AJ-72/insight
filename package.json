@@ -7,9 +7,12 @@
     "start": "node server/index.js",
     "dev": "DEV_LOGIN=true node --watch server/index.js",
     "seed": "node server/db/seed.js",
+    "reset": "node -e \"require('fs').rmSync('./data',{recursive:true,force:true})\" && npm run seed",
     "init": "node server/db/init.js",
     "test": "node --test --test-concurrency=1 --test-reporter=spec \"test/*.test.js\"",
     "backup": "node scripts/backup.js",
+    "snapshot": "node scripts/backup.js",
+    "restore": "node scripts/restore.js",
     "vapid": "node scripts/vapid.js",
     "e2e": "node e2e/e2e.mjs"
   },
@@ -25,6 +28,7 @@
   "dependencies": {
     "@electric-sql/pglite": "^0.5.16",
     "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
     "exceljs": "^4.4.0",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.4",

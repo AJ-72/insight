@@ -88,13 +88,11 @@ export async function seedDemo(db, today = todayIn('Asia/Kolkata')) {
   await task('gen6', 'Collect monthly utility bills', 'gen', ['lakshmi'], 'low', -2, -1, 'completed', 100, 'rahul', { doneOff: -1, verified: false });
   await task('gen7', 'Staff training calendar for next quarter', 'gen', ['rahul'], 'medium', 0, 15, 'not_started', 0, 'meera');
 
-  // dependencies (with dependency allocation: who must clear it)
-  const dep = (a, b, owner, note) => db.query('INSERT INTO task_dependencies(task_id, depends_on_id, owner_id, note) VALUES ($1,$2,$3,$4)', [T[a], T[b], E[owner], note]);
-  await dep('way4', 'way2', 'divya', 'Worksheets must be finished before printing');
-  await dep('koz7', 'koz3', 'suresh', 'Attendance numbers needed for the update');
-  await dep('thr4', 'thr2', 'lakshmi', 'Machines must arrive before the launch');
-  await dep('mal4', 'mal1', 'anitha', 'Camp must take place first');
-  await db.query("UPDATE tasks SET status = 'blocked', delay_reason = 'Waiting for the sewing machine purchase (see dependency).' WHERE id = $1", [T.thr4]);
+  // sub-tasks
+  const st = (task, title, assignee, description, dd) => db.query(`INSERT INTO subtasks(task_id, title, description, assignee_id, status, created_by, due_date) VALUES ($1,$2,$3,$4,'pending',$5,$6)`, [T[task], title, description || '', E[assignee] || null, E.meera, dd || null]);
+  await st('koz1', 'Prepare door-to-door survey forms', 'suresh', 'Design and print survey forms for 40 households.', d(7));
+  await st('koz1', 'Conduct parent meetings at 3 centres', 'fathima', 'Schedule and conduct meetings to explain enrolment benefits.', d(10));
+  await st('koz1', 'Compile enrolment data in spreadsheet', 'joseph', 'Enter all collected data in the master spreadsheet.');
 
   // recurring series + two generated instances
   const tpl = await db.one(`INSERT INTO tasks(title, description, project_id, priority, start_date, deadline, original_deadline, status, progress, recurrence, recur_interval, is_template, created_by)
@@ -139,8 +137,9 @@ export async function seedDemo(db, today = todayIn('Asia/Kolkata')) {
   // ---------- leave, WFH, weekend work, approvals ----------
   const lt = Object.fromEntries((await db.query('SELECT id, name FROM leave_types')).map((t) => [t.name.split(' ')[0], t.id]));
   const approval = async (type, ref, who, title, summary, status, by, comment, daysAgo) => {
-    const a = await db.one('INSERT INTO approvals(type, ref_id, requester_id, title, summary, status, decided_by, decided_at, decision_comment, created_at, payload) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9, now() - ($10 || \' days\')::interval, $11) RETURNING id',
-      [type, ref, E[who], title, summary, status, by ? E[by] : null, by ? new Date().toISOString() : null, comment || null, String(daysAgo), JSON.stringify(type === 'extension' ? { task_id: ref, new_deadline: d(5), reason: summary } : {})]);
+    const a = await db.one('INSERT INTO approvals(type, ref_id, requester_id, title, summary, status, decided_by, decided_at, decision_comment, created_at, payload) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9, ($12::date + time \'10:00\') - ($10 || \' days\')::interval, $11) RETURNING id',
+      // created_at counts back from the seed's own "today" (not the database clock), so a seed with a fixed date stays consistent.
+      [type, ref, E[who], title, summary, status, by ? E[by] : null, by ? new Date().toISOString() : null, comment || null, String(daysAgo), JSON.stringify(type === 'extension' ? { task_id: ref, new_deadline: d(5), reason: summary } : {}), today]);
     await db.query("INSERT INTO approval_history(approval_id, actor_id, action, comment) VALUES ($1,$2,'submitted',$3)", [a.id, E[who], summary]);
     if (by) await db.query('INSERT INTO approval_history(approval_id, actor_id, action, comment) VALUES ($1,$2,$3,$4)', [a.id, E[by], status, comment || null]);
     return a;
@@ -207,6 +206,20 @@ export async function seedDemo(db, today = todayIn('Asia/Kolkata')) {
   await story(d(-5), 'koz', m2, 'suresh', 'parent', 'Shabana', 'Beypore', 'A mother asks for evening classes', 'Shabana works as a fish vendor and returns home at 6 pm. Her daughter was missing the afternoon sessions. She asked whether classes could be held in the evening so both of them could be present.', 'My daughter should read better than I can.', 'Evening classes approved for three days a week.', 'Share the timetable with Shabana.', true);
   await story(d(-9), 'way', null, 'fathima', 'beneficiary', 'Bindu (name changed)', 'Thirunelli hamlet', 'Back to school after one year', 'Bindu, 13, left school to look after her younger brother. After three home visits and a talk with her grandmother she returned to class this month.', 'I missed my friends and my books.', 'Re-enrolled in Grade 7.', 'Monitor attendance for the first three months.', false);
   await story(d(-2), 'mal', null, 'anitha', 'volunteer', 'Dr. Salim', 'Tirur', 'A doctor gives his Sundays', 'Dr. Salim, a retired eye surgeon, offered to run the screening table at every camp for free.', 'Seeing a child read the board clearly for the first time is my salary.', 'Doctor available for all four camps.', 'Send a thank-you letter and ask for photos with consent.', true);
+
+  // ---------- attendance ----------
+  const attToday = (who, time) => db.query('INSERT INTO attendance(employee_id, date, check_in, check_out, status) VALUES ($1,$2,$3,$4,$5)', [E[who], today, time, time, 'present']);
+  await attToday('meera', '09:15:00');
+  await attToday('rahul', '09:00:00');
+  await attToday('anitha', '08:45:00');
+  await attToday('vivek', '09:30:00');
+  await attToday('suresh', '08:30:00');
+  await attToday('fathima', '08:50:00');
+  await attToday('divya', '09:10:00');
+  await attToday('lakshmi', '09:05:00');
+  await attToday('nikhil', '10:00:00');
+  await db.query('INSERT INTO attendance(employee_id, date, status) VALUES ($1,$2,$3)', [E.joseph, today, 'absent']);
+  await db.query('INSERT INTO attendance(employee_id, date, status) VALUES ($1,$2,$3)', [E.arjun, today, 'half_day']);
 
   return { today, employees: Object.keys(E).length, tasks: Object.keys(T).length };
 }

@@ -42,7 +42,9 @@ describe('reminders', () => {
   });
   test('evening update goes to people without a report; the missing-report nudge and manager digest follow', async () => {
     const a = await fresh('2026-11-12T12:00:00Z');
-    const sur = await a.as(USERS.suresh); await sur.put('/api/daily/report', { date: a.today, completed: 'Done' });
+    const sur = await a.as(USERS.suresh);
+    const st = await a.db.one("SELECT t.id FROM tasks t JOIN task_assignees ta ON ta.task_id = t.id JOIN employees e ON e.id = ta.employee_id WHERE e.name = 'Suresh Babu' AND NOT t.is_template AND t.status <> 'completed' ORDER BY t.id LIMIT 1");
+    assert.equal((await sur.put('/api/daily/report', { date: a.today, completed: 'Done', tasks: [{ task_id: st.id }] })).status, 200);
     const r = await runTick(a.ctx); assert.equal(r.time, '17:30'); assert.equal(r.sent.evening_update, 8, '9 eligible minus Suresh');
     const ev = await notes(a, 'evening_update'); assert.ok(!ev.some((x) => x.name === 'Suresh Babu')); assert.match(ev[0].body, /What did you complete today\?/); assert.match(ev[0].body, /Do you need any support\?/); assert.match(ev[0].body, /carried forward/);
     a.clock.now = new Date('2026-11-12T13:00:00Z'); const r2 = await runTick(a.ctx);

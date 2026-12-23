@@ -69,7 +69,7 @@ export default function sessionRoutes(ctx) {
     res.json({
       me: { ...me, isApprover: u.isApprover, isAll: u.isAll, isManager: u.isAll || u.role === 'manager', teamIds: u.teamIds },
       people, departments, programmes, projects, leaveTypes, holidays, assignable, unread, pendingApprovals,
-      settings: { org: settings.org, work: settings.work },
+      settings: { org: settings.org, work: settings.work, features: settings.features, attendance: settings.attendance },
       channels: { email: ctx.channels.emailConfigured, whatsapp: ctx.channels.whatsappConfigured, push: ctx.channels.pushConfigured, vapidKey: cfg.vapid.publicKey || null },
       today: ctx.today(),
     });

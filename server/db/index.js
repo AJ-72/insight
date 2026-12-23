@@ -53,10 +53,11 @@ export async function createDb({ url, dataDir } = {}) {
     db.kind = 'pglite';
     db.exec = (sql) => lite.exec(sql);
     // PGlite is single-connection; serialise transactions with a simple queue.
+    // Errors are logged but NOT swallowed — they propagate to the caller.
     let chain = Promise.resolve();
     db.tx = (fn) => {
       const p = chain.then(() => lite.transaction(async (t) => fn(wrap(mk(t)))));
-      chain = p.catch(() => {});
+      chain = p.catch((e) => { console.error('[pglite-tx]', e?.stack || e); return undefined; });
       return p;
     };
     db.close = () => lite.close();

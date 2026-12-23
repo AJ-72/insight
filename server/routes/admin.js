@@ -12,7 +12,7 @@ import { runTick } from '../services/reminders.js';
 import { audit } from '../lib/audit.js';
 import { pretty } from '../lib/dates.js';
 
-export const BACKUP_TABLES = ['settings', 'holidays', 'departments', 'employees', 'programmes', 'projects', 'tasks', 'task_assignees', 'task_dependencies', 'task_comments', 'deadline_changes', 'daily_plans', 'daily_plan_items', 'daily_reports', 'daily_report_tasks', 'leave_types', 'leave_balances', 'leave_requests', 'wfh_requests', 'weekend_work', 'approvals', 'approval_history', 'meetings', 'meeting_participants', 'meeting_actions', 'stories', 'notifications', 'push_subscriptions', 'audit_log'];
+export const BACKUP_TABLES = ['settings', 'holidays', 'departments', 'employees', 'programmes', 'projects', 'tasks', 'task_assignees', 'subtasks', 'subtask_comments', 'task_comments', 'deadline_changes', 'daily_plans', 'daily_plan_items', 'daily_reports', 'daily_report_tasks', 'leave_types', 'leave_balances', 'leave_requests', 'wfh_requests', 'weekend_work', 'approvals', 'approval_history', 'meetings', 'meeting_participants', 'meeting_actions', 'stories', 'notifications', 'push_subscriptions', 'audit_log', 'attendance'];
 
 export async function buildBackup(db, { files = false } = {}) {
   const out = { app: 'insight-staff-tracker', version: 1, created_at: new Date().toISOString(), tables: {} };
@@ -92,6 +92,20 @@ export default function adminRoutes(ctx) {
   r.put('/settings/org', requireCeo, async (req, res) => {
     const b = parse(z.object({ name: textReq(120) }), req.body);
     await saveSettings(db, 'org', b); res.json(b);
+  });
+  r.put('/settings/features', requireAdmin, async (req, res) => {
+    const b = parse(z.object({ stories: z.boolean(), projects: z.boolean(), meetings: z.boolean(), wfh: z.boolean(), attendance: z.boolean().optional() }), req.body);
+    await saveSettings(db, 'features', b);
+    await audit(db, 'settings', null, 'features', req.user.id, b);
+    res.json(b);
+  });
+  r.put('/settings/attendance', requireAdmin, async (req, res) => {
+    const b = parse(z.object({ check_in_time: z.string().regex(/^\d{2}:\d{2}$/), require_report_before_checkout: z.boolean().optional() }).partial(), req.body);
+    const cur = (await getSettings(db)).attendance || {};
+    const next = { ...cur, ...b };
+    await saveSettings(db, 'attendance', next);
+    await audit(db, 'settings', null, 'attendance', req.user.id, b);
+    res.json(next);
   });
 
   r.get('/holidays', async (_req, res) => res.json(await db.query('SELECT * FROM holidays ORDER BY date')));

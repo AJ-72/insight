@@ -3,6 +3,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { requireAuth, scopeSql, isManagerial } from '../lib/auth.js';
 import { bad, forbidden } from '../lib/errors.js';
+import { audit } from '../lib/audit.js';
 import { parse, textReq, textOpt, dateOpt, idOpt, bool, date } from '../lib/validate.js';
 import { taskVisible } from '../lib/access.js';
 import { createTask, updateTask } from '../services/tasks.js';
@@ -12,11 +13,11 @@ import { addDays, pretty } from '../lib/dates.js';
 const newTask = z.object({ title: textReq(200), project_id: z.coerce.number().int().positive(), deadline: dateOpt, priority: z.enum(['low', 'medium', 'high', 'critical']).optional() });
 const planSchema = z.object({
   date, notes: textOpt(2000),
-  items: z.array(z.object({ task_id: idOpt, text: textOpt(300) })).max(30).default([]),
+  items: z.array(z.object({ task_id: idOpt, text: textOpt(300), subtask_id: idOpt })).max(30).default([]),
   new_tasks: z.array(newTask).max(10).default([]),
 });
 const reportSchema = z.object({
-  date, completed: textOpt(3000), worked_on: textOpt(3000), pending: textOpt(3000), pending_reason: textOpt(2000), carry_forward: textOpt(2000),
+  date, completed: textOpt(3000), worked_on: textOpt(3000), other_work: textOpt(3000), pending: textOpt(3000), pending_reason: textOpt(2000), carry_forward: textOpt(2000),
   support_needed: bool.default(false), support_details: textOpt(2000),
   tasks: z.array(z.object({ task_id: z.coerce.number().int().positive(), progress: z.coerce.number().int().min(0).max(100).nullish(), note: textOpt(500) })).max(30).default([]),
   new_tasks: z.array(newTask).max(10).default([]),
@@ -35,22 +36,26 @@ export default function dailyRoutes(ctx) {
   async function assertTasksVisible(user, ids) {
     for (const id of ids) if (!(await db.one(`SELECT 1 AS ok FROM tasks t WHERE t.id = $1 AND ${taskVisible(user)}`, [id]))) throw bad(`Task ${id} was not found.`);
   }
+  const planItemTable = 'daily_plan_items';
 
   r.get('/daily/today', async (req, res) => {
     const u = req.user; const today = ctx.today();
     const d = req.query.date || today;
     const cal = await calendar(db, await getSettings(db));
     const plan = await db.one('SELECT * FROM daily_plans WHERE employee_id = $1 AND plan_date = $2', [u.id, d]);
-    if (plan) plan.items = await db.query('SELECT i.id, i.task_id, i.text, t.code, t.title, t.status, t.progress FROM daily_plan_items i LEFT JOIN tasks t ON t.id = i.task_id WHERE i.plan_id = $1 ORDER BY i.id', [plan.id]);
+    if (plan) plan.items = await db.query(`SELECT i.id, i.task_id, i.subtask_id, i.text, t.code, t.title, t.status, t.progress, s.title AS subtask_title FROM daily_plan_items i LEFT JOIN tasks t ON t.id = i.task_id LEFT JOIN subtasks s ON s.id = i.subtask_id WHERE i.plan_id = $1 ORDER BY i.id`, [plan.id]);
     const report = await db.one('SELECT * FROM daily_reports WHERE employee_id = $1 AND report_date = $2', [u.id, d]);
     if (report) report.tasks = await db.query('SELECT rt.task_id, rt.progress_after AS progress, rt.note, t.code, t.title FROM daily_report_tasks rt JOIN tasks t ON t.id = rt.task_id WHERE rt.report_id = $1', [report.id]);
     const prev = await db.one('SELECT report_date, carry_forward, pending FROM daily_reports WHERE employee_id = $1 AND report_date < $2 ORDER BY report_date DESC LIMIT 1', [u.id, d]);
     const myTasks = await db.query(`SELECT t.id, t.code, t.title, t.status, t.progress, t.deadline, t.priority, p.name AS project_name, (t.status <> 'completed' AND t.deadline < $2) AS overdue
       FROM tasks t JOIN task_assignees ta ON ta.task_id = t.id AND ta.employee_id = $1 JOIN projects p ON p.id = t.project_id
       WHERE NOT t.is_template AND (t.status <> 'completed' OR t.completion_date = $2) AND (t.start_date IS NULL OR t.start_date <= $2) ORDER BY t.deadline NULLS LAST`, [u.id, d]);
+    const mySubtasks = await db.query(`SELECT s.id, s.title, s.description, s.status, s.due_date, t.id AS task_id, t.code AS task_code, t.title AS task_title, p.name AS project_name
+      FROM subtasks s JOIN tasks t ON t.id = s.task_id JOIN projects p ON p.id = t.project_id
+      WHERE s.assignee_id = $1 AND s.status = 'pending' ORDER BY s.due_date NULLS LAST, s.created_at`, [u.id]);
     const leave = await db.one("SELECT id, half_day FROM leave_requests WHERE employee_id = $1 AND status = 'approved' AND $2 BETWEEN start_date AND end_date", [u.id, d]);
     const wfh = await db.one("SELECT id FROM wfh_requests WHERE employee_id = $1 AND status = 'approved' AND $2 BETWEEN start_date AND end_date", [u.id, d]);
-    res.json({ date: d, today, plan, report, previous: prev, myTasks, onLeave: leave, wfh: !!wfh, offDay: cal.offReason(d) });
+    res.json({ date: d, today, plan, report, previous: prev, myTasks, mySubtasks, onLeave: leave, wfh: !!wfh, offDay: cal.offReason(d) });
   });
 
   r.put('/daily/plan', async (req, res) => {
@@ -58,23 +63,34 @@ export default function dailyRoutes(ctx) {
     await checkDate(b.date, 'plan');
     const created = [];
     for (const nt of b.new_tasks) created.push(await createTask(ctx, u, { ...nt, assignee_ids: [u.id], start_date: b.date }));
-    const items = [...b.items.filter((i) => i.task_id || i.text), ...created.map((id) => ({ task_id: id, text: null }))];
+    const items = [...b.items.filter((i) => i.task_id || i.text || i.subtask_id), ...created.map((id) => ({ task_id: id, text: null }))];
     if (!items.length && !(b.notes || '').trim()) throw bad('Please add at least one planned task or a note.');
     await assertTasksVisible(u, items.map((i) => i.task_id).filter(Boolean));
+    const wasUpdate = !!(await db.one('SELECT 1 AS ok FROM daily_plans WHERE employee_id = $1 AND plan_date = $2', [u.id, b.date]));
     const planId = await db.tx(async (t) => {
       const p = await t.one('INSERT INTO daily_plans(employee_id, plan_date, notes, submitted_at) VALUES ($1,$2,$3,now()) ON CONFLICT (employee_id, plan_date) DO UPDATE SET notes = EXCLUDED.notes, submitted_at = now() RETURNING id', [u.id, b.date, b.notes]);
       await t.query('DELETE FROM daily_plan_items WHERE plan_id = $1', [p.id]);
-      for (const i of items) await t.query('INSERT INTO daily_plan_items(plan_id, task_id, text) VALUES ($1,$2,$3)', [p.id, i.task_id || null, i.text || null]);
+      for (const i of items) await t.query('INSERT INTO daily_plan_items(plan_id, task_id, subtask_id, text) VALUES ($1,$2,$3,$4)', [p.id, i.task_id || null, i.subtask_id || null, i.text || null]);
       return p.id;
     });
+    // Notify managers/CEO about the plan submission (informational, not for approval)
+    if (!wasUpdate) {
+      const taskNames = items.filter((i) => i.task_id).length;
+      const args = { kind: 'plan_submitted', title: `${u.name} submitted today's plan`, body: `${u.name} has submitted their morning plan with ${taskNames ? taskNames + ' task(s)' : 'other work'}${b.notes ? '. Note: ' + b.notes : ''}`, link: '#/daily', critical: false, dedupe: `plan:${u.id}:${b.date}` };
+      const managers = await db.query(`WITH RECURSIVE up(id) AS (SELECT manager_id FROM employees WHERE id = $1 AND manager_id IS NOT NULL UNION SELECT e.manager_id FROM employees e JOIN up ON e.id = up.id WHERE e.manager_id IS NOT NULL) SELECT id FROM up`, [u.id]);
+      if (managers.length) for (const m of managers) await ctx.notifier.notify({ ...args, to: m.id });
+      await ctx.notifier.notifyApprovers(args, u.id);
+    }
+    await audit(db, 'daily_plan', planId, 'submitted', u.id);
     res.json({ ok: true, id: planId, new_task_ids: created });
   });
 
   r.put('/daily/report', async (req, res) => {
     const u = req.user; const b = parse(reportSchema, req.body);
     await checkDate(b.date, 'report');
-    const has = [b.completed, b.worked_on, b.pending].some((x) => (x || '').trim()) || b.tasks.length || b.new_tasks.length;
-    if (!has) throw bad('Please write what you completed, worked on or what is pending.');
+    const has = b.tasks.length || b.new_tasks.length;
+    if (!has) throw bad('Please tick at least one task or add a new one.');
+    // Only apply when these optional fields are sent (the current screen does not send them).
     if ((b.pending || '').trim() && !(b.pending_reason || '').trim()) throw bad('Please tell us why these items are pending.');
     if (b.support_needed && !(b.support_details || '').trim()) throw bad('Please describe what support you need.');
     await assertTasksVisible(u, b.tasks.map((t) => t.task_id));

@@ -148,6 +148,15 @@ export default function peopleRoutes(ctx) {
     await audit(db, 'project', pid, 'updated', req.user.id, b);
     res.json({ ok: true });
   });
+  r.delete('/projects/:id', async (req, res) => {
+    const pid = parse(idSchema, req.params.id);
+    if (!(await canEditProject(req.user, pid))) throw forbidden('Only the CEO, a designated manager or the project lead can delete this project.');
+    const count = await db.val('SELECT COUNT(*) FROM tasks WHERE project_id = $1', [pid]);
+    if (count > 0) throw conflict(`Cannot delete this project: it has ${count} task(s). Move or delete them first.`);
+    await db.query('DELETE FROM projects WHERE id = $1', [pid]);
+    await audit(db, 'project', pid, 'deleted', req.user.id);
+    res.json({ ok: true });
+  });
 
   /** Task numbers per project use only tasks the user may see; employees see only projects they work on. */
   r.get('/projects', async (req, res) => {

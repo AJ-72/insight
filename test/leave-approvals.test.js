@@ -40,6 +40,19 @@ describe('leave rules', () => {
     const ceo = await app.as(USERS.ceo); const q = (await ceo.get('/api/approvals?tab=queue')).data; assert.ok(q.some((x) => x.id === ap.id));
     assert.ok(await app.db.one("SELECT 1 AS ok FROM notifications WHERE kind = 'approval_new' AND link = '#/approvals' AND employee_id = $1 AND title LIKE '%Lakshmi%'", [(await app.emp('Meera')).id]));
   });
+  test('the approval date filter uses the leave dates: start on or after From, end on or before To', async () => {
+    const ceo = await app.as(USERS.ceo);
+    // Leave 23–28 Nov 2026, requested on 12 Nov.
+    const ap = await app.db.one("SELECT a.id FROM approvals a JOIN leave_requests l ON a.type = 'leave' AND l.id = a.ref_id WHERE l.start_date = '2026-11-23' AND l.end_date = '2026-11-28'");
+    const has = async (qs) => (await ceo.get('/api/approvals?tab=queue&type=leave&' + qs)).data.some((x) => x.id === ap.id);
+    assert.ok(await has('from=2026-11-23'), 'From equal to the start date includes it');
+    assert.ok(await has('from=2026-11-01'), 'From before the start includes it');
+    assert.ok(!(await has('from=2026-11-24')), 'From after the start excludes it');
+    assert.ok(await has('to=2026-11-28'), 'To equal to the end date includes it');
+    assert.ok(!(await has('to=2026-11-27')), 'To before the end excludes it');
+    assert.ok(await has('from=2026-11-23&to=2026-11-28'), 'exact range includes it');
+    assert.ok(!(await has('from=2026-11-12&to=2026-11-12')), 'the request day alone does not');
+  });
   test('overlapping applications are refused', async () => {
     const same = await lak.post('/api/leave', { leave_type_id: type.Sick, start_date: '2026-11-25', end_date: '2026-11-25', reason: 'x' });
     assert.equal(same.status, 409); assert.match(same.data.error, /overlaps/i);

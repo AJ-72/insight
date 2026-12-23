@@ -5,6 +5,8 @@ const ch = (email = true, whatsapp = true, inapp = true) => ({ email, whatsapp, 
 export const DEFAULTS = {
   org: { name: 'Insight for Innovation' },
   work: { days: [1, 2, 3, 4, 5, 6], start: '09:30', end: '17:30', backfill_days: 3, window_hours: 4 },
+  features: { stories: true, projects: true, meetings: true, wfh: true, attendance: true },
+  attendance: { check_in_time: '09:30', require_report_before_checkout: true },
   reminders: {
     morning_plan:     { label: 'Morning task planning', enabled: true, time: '09:30', channels: ch() },
     evening_update:   { label: 'Evening work update', enabled: true, time: '17:30', channels: ch() },
@@ -30,6 +32,8 @@ export async function getSettings(db) {
   return {
     org: merge(DEFAULTS.org, stored.org),
     work: merge(DEFAULTS.work, stored.work),
+    features: merge(DEFAULTS.features, stored.features),
+    attendance: merge(DEFAULTS.attendance, stored.attendance),
     reminders: merge(DEFAULTS.reminders, stored.reminders),
   };
 }
