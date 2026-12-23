@@ -18,6 +18,8 @@ import leaveRoutes from './routes/leave.js';
 import meetingRoutes from './routes/meetings.js';
 import fileRoutes from './routes/files.js';
 import adminRoutes from './routes/admin.js';
+import attendanceRoutes from './routes/attendance.js';
+import subtaskRoutes from './routes/subtasks.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 // Paths that work without a session (sign-in, scheduler with its own secret, health check).
@@ -61,10 +63,13 @@ export function createApp({ db, cfg, now = () => new Date(), log = console }) {
   });
   app.use('/api', (req, res, next) => { res.set('Cache-Control', 'no-store'); return PUBLIC.test(req.path) ? next() : requireAuth(req, res, next); });
 
-  for (const make of [sessionRoutes, peopleRoutes, taskRoutes, dailyRoutes, leaveRoutes, meetingRoutes, fileRoutes, adminRoutes]) app.use('/api', make(ctx));
+  for (const make of [sessionRoutes, peopleRoutes, taskRoutes, subtaskRoutes, dailyRoutes, leaveRoutes, meetingRoutes, fileRoutes, adminRoutes, attendanceRoutes]) app.use('/api', make(ctx));
   app.use('/api', (_req, _res, next) => next(new HttpError(404, 'Not found.')));
 
-  app.use(express.static(path.join(here, '..', 'public'), { maxAge: cfg.production ? '1h' : 0, setHeaders: (res, p) => { if (p.endsWith('sw.js')) res.set('Cache-Control', 'no-cache'); } }));
+  app.use(express.static(path.join(here, '..', 'public'), { maxAge: cfg.production ? '365d' : 0, setHeaders: (res, p) => {
+    if (p.endsWith('sw.js')) res.set('Cache-Control', 'no-cache');
+    else if (cfg.production && (/\.[mc]?js$/.test(p) || /\.css$/.test(p))) res.set('Cache-Control', 'public, max-age=31536000');
+  } }));
   app.get(/^\/(?!api).*/, (_req, res) => res.sendFile(path.join(here, '..', 'public', 'index.html')));
 
   // eslint-disable-next-line no-unused-vars
@@ -76,7 +81,10 @@ export function createApp({ db, cfg, now = () => new Date(), log = console }) {
     if (err?.type === 'entity.too.large') return res.status(413).json({ error: 'The request is too large.' });
     if (err?.type === 'entity.parse.failed') return res.status(400).json({ error: 'The request could not be read.' });
     if (err?.name === 'MulterError') return res.status(400).json({ error: err.message });
-    log.error(`[error] ${req.method} ${req.originalUrl}`, err);
+    // Log the full error to both stderr and the configured logger
+    const errMsg = `[error] ${req.method} ${req.originalUrl} ${err?.stack || err?.message || err}`;
+    process.stderr.write(errMsg + '\n');
+    log.error(errMsg);
     res.status(500).json({ error: 'Something went wrong on the server. Please try again.' });
   });
   return { app, ctx };

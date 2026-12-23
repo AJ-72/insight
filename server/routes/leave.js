@@ -82,7 +82,7 @@ export default function leaveRoutes(ctx) {
   });
 
   // ---------------- work from home ----------------
-  const wfhSchema = z.object({ start_date: date, end_date: date, reason: textReq(1000), planned_activities: textReq(2000) });
+  const wfhSchema = z.object({ start_date: date, end_date: date, reason: textReq(1000), planned_activities: textOpt(2000).default('') });
   r.post('/wfh', async (req, res) => {
     const u = req.user; const b = parse(wfhSchema, req.body);
     if (b.end_date < b.start_date) throw bad('The end date cannot be before the start date.');
@@ -92,9 +92,9 @@ export default function leaveRoutes(ctx) {
     if (!days) throw bad('The selected dates have no working days.');
     const out = await db.tx(async (t) => {
       await assertNoOverlap(t, u.id, b.start_date, b.end_date, { kind: 'wfh' });
-      const w = await t.one('INSERT INTO wfh_requests(employee_id, start_date, end_date, days, reason, planned_activities) VALUES ($1,$2,$3,$4,$5,$6) RETURNING *', [u.id, b.start_date, b.end_date, days, b.reason, b.planned_activities]);
+      const w = await t.one('INSERT INTO wfh_requests(employee_id, start_date, end_date, days, reason, planned_activities) VALUES ($1,$2,$3,$4,$5,$6) RETURNING *', [u.id, b.start_date, b.end_date, days, b.reason, b.planned_activities || '']);
       const range = b.start_date === b.end_date ? pretty(b.start_date) : `${pretty(b.start_date)} to ${pretty(b.end_date)}`;
-      const a = await createApproval(ctx, t, { type: 'wfh', refId: w.id, requesterId: u.id, title: `Work from home: ${u.name}`, summary: `${range} (${days} working day${days === 1 ? '' : 's'}). Reason: ${b.reason}. Plan: ${b.planned_activities}`, payload: { wfh_id: w.id } });
+      const a = await createApproval(ctx, t, { type: 'wfh', refId: w.id, requesterId: u.id, title: `Work from home: ${u.name}`, summary: `${range} (${days} working day${days === 1 ? '' : 's'}). Reason: ${b.reason}${b.planned_activities ? '. Plan: ' + b.planned_activities : ''}`, payload: { wfh_id: w.id } });
       return { w, a };
     });
     await announceApproval(ctx, out.a);
@@ -121,7 +121,7 @@ export default function leaveRoutes(ctx) {
   });
 
   // ---------------- weekend work ----------------
-  const weSchema = z.object({ work_date: date, project_id: idSchema, planned_hours: z.coerce.number().min(0.5).max(24), planned_work: textReq(2000) });
+  const weSchema = z.object({ work_date: date, project_id: idSchema, planned_hours: z.coerce.number().min(0.5).max(24).optional().default(4), planned_work: textOpt(2000).default(''), reason: textOpt(1000).default('') });
   r.post('/weekend', async (req, res) => {
     const u = req.user; const b = parse(weSchema, req.body);
     const c = await cal();
@@ -130,9 +130,11 @@ export default function leaveRoutes(ctx) {
     if (!(await db.one('SELECT 1 AS ok FROM projects WHERE id = $1', [b.project_id]))) throw bad('Project not found.');
     const out = await db.tx(async (t) => {
       if (await t.one("SELECT 1 AS ok FROM weekend_work WHERE employee_id = $1 AND work_date = $2 AND status IN ('pending','approved')", [u.id, b.work_date])) throw conflict('You already have a weekend work request for this date.');
-      const w = await t.one('INSERT INTO weekend_work(employee_id, work_date, project_id, planned_hours, planned_work) VALUES ($1,$2,$3,$4,$5) RETURNING *', [u.id, b.work_date, b.project_id, b.planned_hours, b.planned_work]);
+      const planWork = b.planned_work || b.reason || '';
+      const w = await t.one('INSERT INTO weekend_work(employee_id, work_date, project_id, planned_hours, planned_work) VALUES ($1,$2,$3,$4,$5) RETURNING *', [u.id, b.work_date, b.project_id, b.planned_hours || 4, planWork]);
       const proj = await t.one('SELECT name FROM projects WHERE id = $1', [b.project_id]);
-      const a = await createApproval(ctx, t, { type: 'weekend', refId: w.id, requesterId: u.id, title: `Weekend work: ${u.name}`, summary: `${pretty(b.work_date)}, ${b.planned_hours} h, project ${proj.name}. Plan: ${b.planned_work}`, payload: { weekend_id: w.id } });
+      const summary = `${pretty(b.work_date)}, project ${proj.name}` + (planWork ? `. Work: ${planWork}` : '');
+      const a = await createApproval(ctx, t, { type: 'weekend', refId: w.id, requesterId: u.id, title: `Weekend work: ${u.name}`, summary, payload: { weekend_id: w.id } });
       return { w, a };
     });
     await announceApproval(ctx, out.a);
@@ -192,9 +194,16 @@ export default function leaveRoutes(ctx) {
     if (q.type) where.push(`a.type = ${p(String(q.type))}`);
     if (q.status && tab !== 'queue') where.push(`a.status = ${p(String(q.status))}`);
     if (q.employee) where.push(`a.requester_id = ${p(Number(q.employee))}`);
-    if (q.from) where.push(`a.created_at >= ${p(String(q.from))}`);
-    if (q.to) where.push(`a.created_at < (${p(String(q.to))}::date + 1)`);
+    // Leave, WFH and weekend work are filtered by the dates they cover: start on or after From, end on or before To (inclusive);
+    // other requests by the day they were made.
+    const covStart = 'COALESCE(flr.start_date, fwr.start_date, fww.work_date, a.created_at::date)';
+    const covEnd = 'COALESCE(flr.end_date, fwr.end_date, fww.work_date, a.created_at::date)';
+    if (q.from) where.push(`${covStart} >= ${p(String(q.from))}::date`);
+    if (q.to) where.push(`${covEnd} <= ${p(String(q.to))}::date`);
     res.json(await db.query(`SELECT a.*, e.name AS requester_name, dec.name AS decided_by_name FROM approvals a JOIN employees e ON e.id = a.requester_id LEFT JOIN employees dec ON dec.id = a.decided_by
+      LEFT JOIN leave_requests flr ON a.type = 'leave' AND flr.id = a.ref_id
+      LEFT JOIN wfh_requests fwr ON a.type = 'wfh' AND fwr.id = a.ref_id
+      LEFT JOIN weekend_work fww ON a.type = 'weekend' AND fww.id = a.ref_id
       WHERE ${where.join(' AND ')} ORDER BY (a.status = 'pending') DESC, a.created_at DESC LIMIT 300`, params));
   });
 

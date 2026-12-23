@@ -20,7 +20,16 @@ if (process.env.APP_URL && process.env.CRON_SECRET) {
   const db = await createDb({ url: process.env.DATABASE_URL });
   fs.writeFileSync(file, JSON.stringify(await buildBackup(db, { files: true })));
   await db.close();
-} else { console.error('Set APP_URL and CRON_SECRET (HTTP backup) or DATABASE_URL (direct backup).'); process.exit(1); }
+} else {
+  // Local PGlite mode: use the data directory (DEV_LOGIN, no cloud services)
+  const { loadConfig } = await import('../server/config.js');
+  const { createDb } = await import('../server/db/index.js');
+  const { buildBackup } = await import('../server/routes/admin.js');
+  const cfg = loadConfig();
+  const db = await createDb({ dataDir: cfg.dataDir });
+  fs.writeFileSync(file, JSON.stringify(await buildBackup(db, { files: true })));
+  await db.close();
+}
 
 const body = JSON.parse(fs.readFileSync(file, 'utf8'));
 const rows = Object.values(body.tables).reduce((s, t) => s + t.length, 0);

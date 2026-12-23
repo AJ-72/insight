@@ -6,6 +6,7 @@ const NAV = [
   { id: '', label: 'Home', icon: 'home', bottom: true },
   { id: 'tasks', label: 'Tasks', icon: 'tasks', bottom: true },
   { id: 'daily', label: 'Daily report', icon: 'daily', bottom: true },
+  { id: 'attendance', label: 'Attendance', icon: 'check', bottom: true },
   { id: 'approvals', label: 'Approvals', icon: 'approvals', bottom: true, badge: 'approvals' },
   { id: 'leave', label: 'Leave', icon: 'leave' },
   { id: 'wfh', label: 'WFH & weekend', icon: 'wfh' },
@@ -16,7 +17,7 @@ const NAV = [
   { id: 'reports', label: 'Reports', icon: 'reports' },
   { id: 'settings', label: 'Settings', icon: 'settings', admin: true },
 ];
-const VIEWS = { '': 'dashboard', tasks: 'tasks', daily: 'daily', leave: 'leave', wfh: 'wfh', approvals: 'approvals', meetings: 'meetings', stories: 'stories', projects: 'projects', people: 'people', reports: 'reports', settings: 'settings', profile: 'profile' };
+const VIEWS = { '': 'dashboard', tasks: 'tasks', daily: 'daily', leave: 'leave', wfh: 'wfh', approvals: 'approvals', meetings: 'meetings', stories: 'stories', projects: 'projects', people: 'people', reports: 'reports', settings: 'settings', profile: 'profile', attendance: 'attendance' };
 const root = document.getElementById('app');
 // Scrollable tables must be reachable by keyboard (accessibility).
 new MutationObserver(() => $$('.table-wrap:not([tabindex])').forEach((t) => { t.tabIndex = 0; t.setAttribute('role', 'region'); t.setAttribute('aria-label', 'Table. Scroll sideways to see more columns.'); })).observe(document.body, { childList: true, subtree: true });
@@ -31,7 +32,7 @@ async function start() {
     if (e.status === 401) return showLogin();
     return mount(root, html`<div class="login"><div class="card"><h1>Cannot load</h1><p>${e.message}</p><button class="btn primary" onclick="location.reload()">Try again</button></div></div>`);
   }
-  shell(); route();
+  shell(); refreshNav(); route();
   startPolling();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 }
@@ -40,7 +41,7 @@ async function start() {
 async function showLogin(msg) {
   const cfg = await api.get('/auth/config');
   mount(root, html`<div class="login"><div class="card stack">
-    <div class="logo" aria-hidden="true">i</div>
+    <img class="logo" src="/icons/logo.png" alt="" aria-hidden="true">
     <div><h1>Insight for Innovation</h1><p class="muted" style="margin:0">Staff task and work tracker</p></div>
     ${msg ? html`<div class="banner bad" role="alert">${msg}</div>` : ''}
     ${cfg.googleClientId ? html`<div id="gbtn" style="min-height:44px"></div><p class="small muted">Use the Google account the CEO registered for you.</p>` : ''}
@@ -64,6 +65,8 @@ window.addEventListener('insight:signed-out', () => { stopPolling(); showLogin('
 // ---------------------------------------------------------------- shell
 function navItems() {
   const m = S.me;
+  // Role-based filtering only. Feature flags are applied dynamically by refreshNav() so toggling
+  // features in Settings updates the nav without a full page reload.
   return NAV.filter((n) => (!n.managerial || m.isManager) && (!n.admin || m.isApprover));
 }
 function navLink(n, cls = '') {
@@ -73,7 +76,7 @@ function shell() {
   root.onclick = null;
   const items = navItems(); const bottom = items.filter((n) => n.bottom);
   mount(root, html`<a class="skip" href="#main">Skip to content</a>
-  <header class="topbar"><div class="brand"><div class="logo" aria-hidden="true">i</div><span>${S.boot.settings.org.name}</span></div><div class="grow"></div>
+  <header class="topbar"><div class="brand"><img class="logo" src="/icons/logo.png" alt="" aria-hidden="true"><span>${S.boot.settings.org.name}</span></div><div class="grow"></div>
     <button class="iconbtn" id="bell" aria-label="Notifications">${icon('bell')}<b class="badge-dot hide" id="bellcount"></b></button>
     <button class="iconbtn" id="me" aria-label="My account"><span class="avatar" style="background:#fff">${initials(S.me.name)}</span></button></header>
   <nav class="sidebar" aria-label="Main">${items.map((n) => navLink(n))}</nav>
@@ -109,6 +112,12 @@ async function route() {
   $$('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === r.id));
   const name = VIEWS[r.id];
   if (name === undefined) { mount(el, html`<div class="card empty"><b>Page not found</b><a href="#/">Go to the home page</a></div>`); return; }
+  // Check feature flags
+  const features = S.boot.settings?.features || {};
+  const disabled = { stories: 'stories', projects: 'projects', meetings: 'meetings', wfh: 'wfh', attendance: 'attendance' };
+  if (disabled[r.id] && !features[disabled[r.id]]) {
+    mount(el, html`<div class="card empty"><b>This feature is turned off</b><p class="muted">An administrator can turn it back on in Settings → Features.</p><a href="#/" class="btn">Go to home page</a></div>`); return;
+  }
   mount(el, raw('<div class="spinner" role="status" aria-label="Loading"></div>'));
   try {
     const mod = await import(`./views/${name}.js`);
@@ -122,8 +131,25 @@ async function route() {
 }
 window.addEventListener('hashchange', route);
 
+/** Refresh nav visibility after bootstrap changes (e.g. feature flags). */
+function refreshNav() {
+  const features = S.boot.settings?.features || {};
+  const hidden = [];
+  if (!features.stories) hidden.push('stories');
+  if (!features.projects) hidden.push('projects');
+  if (!features.meetings) hidden.push('meetings');
+  if (!features.wfh) hidden.push('wfh');
+  if (!features.attendance) hidden.push('attendance');
+  $$('[data-nav]').forEach((a) => {
+    const show = !hidden.includes(a.dataset.nav);
+    a.style.display = show ? '' : 'none';
+  });
+  // If current view is now disabled, go home
+  if (current && hidden.includes(current.id)) location.hash = '#/';
+}
+
 /** Views call this after changes so the badges and lookups stay current. */
-export async function refreshBoot() { S.boot = await api.get('/bootstrap'); S.me = S.boot.me; updateBadges({ unread: S.boot.unread, pendingApprovals: S.boot.pendingApprovals }); }
+export async function refreshBoot() { S.boot = await api.get('/bootstrap'); S.me = S.boot.me; updateBadges({ unread: S.boot.unread, pendingApprovals: S.boot.pendingApprovals }); refreshNav(); }
 window.addEventListener('insight:refresh-boot', () => refreshBoot().catch(() => {}));
 
 // ---------------------------------------------------------------- notifications

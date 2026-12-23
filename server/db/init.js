@@ -10,7 +10,15 @@ export const DEFAULT_LEAVE_TYPES = [
   { name: 'Unpaid Leave', annual_quota: 0, paid: false, allow_half_day: true, check_balance: false, is_comp_off: false },
 ];
 
+const MIGRATIONS = [
+  `ALTER TABLE subtasks ADD COLUMN IF NOT EXISTS due_date date`,
+  `ALTER TABLE daily_plan_items ADD COLUMN IF NOT EXISTS subtask_id int REFERENCES subtasks(id) ON DELETE SET NULL`,
+];
+
 export async function ensureBaseline(db) {
+  for (const sql of MIGRATIONS) {
+    try { await db.query(sql); } catch (e) { if (!e.message?.includes('already exists')) throw e; }
+  }
   // Older databases only allow three roles: widen the check so the 'admin' role can be stored (safe to repeat).
   await db.query("ALTER TABLE employees DROP CONSTRAINT IF EXISTS employees_role_check");
   await db.query("ALTER TABLE employees ADD CONSTRAINT employees_role_check CHECK (role IN ('ceo','admin','manager','employee'))");

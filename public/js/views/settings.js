@@ -3,14 +3,14 @@ import { S, html, mount, $, $$, on, icon, toast, modal, confirmBox, field, formH
 import { ring, unlockAudio } from '../alerts.js';
 
 const DAYS = [[1, 'Mon'], [2, 'Tue'], [3, 'Wed'], [4, 'Thu'], [5, 'Fri'], [6, 'Sat'], [0, 'Sun']];
-const TABS = [['work', 'Work week & holidays'], ['reminders', 'Reminders'], ['leave', 'Leave types'], ['org', 'Departments'], ['log', 'Delivery log'], ['backup', 'Backup & audit']];
+const TABS = [['work', 'Work week & holidays'], ['features', 'Features'], ['attendance', 'Attendance'], ['reminders', 'Reminders'], ['leave', 'Leave types'], ['org', 'Departments'], ['log', 'Delivery log'], ['backup', 'Backup & audit']];
 
 export default async function render(el, ctx) {
   if (!S.me.isApprover) return mount(el, empty('Only the CEO or a designated manager can open Settings.'));
   let tab = ctx.query.get('tab') || 'work';
   mount(el, html`<div class="page-head"><h1>Settings</h1></div><div class="tabs" role="tablist">${TABS.map(([k, l]) => html`<button role="tab" data-tab="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`)}</div><div id="tb"></div>`);
   let body = $('#tb', el);
-  const show = () => { const f = body.cloneNode(false); body.replaceWith(f); body = f; return ({ work, reminders, leave, org, log, backup }[tab])(body, ctx).catch((e) => mount(body, html`<div class="card empty">${e.message}</div>`)); };
+  const show = () => { const f = body.cloneNode(false); body.replaceWith(f); body = f; return ({ work, features, attendance, reminders, leave, org, log, backup }[tab])(body, ctx).catch((e) => mount(body, html`<div class="card empty">${e.message}</div>`)); };
   on(el, 'click', '[data-tab]', (_e, b) => { tab = b.dataset.tab; $$('[data-tab]', el).forEach((x) => x.classList.toggle('on', x === b)); show(); });
   show();
 }
@@ -35,6 +35,43 @@ async function work(body, ctx) {
   $('#hy', body).onchange = (e) => { ctx.go(`#/settings?tab=work&year=${e.target.value}`); };
   $('#pull', body).onclick = () => pullHolidays(ctx, Number(hyear));
   on(body, 'click', '[data-del]', async (_e, b) => { await api.del(`/holidays/${b.dataset.del}`); window.dispatchEvent(new Event('insight:refresh-boot')); ctx.refresh(); });
+}
+
+// ---------------------------------------------------------------- features
+async function features(body, ctx) {
+  const s = await api.get('/settings'); const f = s.features || {};
+  const FEATURES = [
+    { key: 'stories', label: 'Field stories', desc: 'Capture and report on field activities with photos and consent tracking.' },
+    { key: 'projects', label: 'Projects', desc: 'Group tasks under programmes and projects. Turning this off hides the Projects page and the project progress card on the dashboard.' },
+    { key: 'meetings', label: 'Meetings', desc: 'Schedule meetings with agenda, minutes, participants and action points that become tasks.' },
+    { key: 'wfh', label: 'Work from home & weekend work', desc: 'Request and track work-from-home days and weekend work with comp-off.' },
+    { key: 'attendance', label: 'Attendance', desc: 'Daily check-in / check-out tracking and staff attendance view.' },
+  ];
+  mount(body, html`<form id="ff" class="stack"><p class="muted small" style="margin-top:0">Turn features on or off. When a feature is off, its navigation link and page are hidden from everyone. Settings and data are preserved.</p>
+    ${FEATURES.map((fe) => html`<div class="card"><div class="row between"><h3 style="margin:0">${fe.label}</h3><label class="check"><input type="checkbox" name="${fe.key}" ${f[fe.key] !== false ? 'checked' : ''}> On</label></div><p class="muted small" style="margin:.4rem 0 0">${fe.desc}</p></div>`)}
+    <div id="ferr" class="banner bad hide"></div><button class="btn primary" type="submit">Save feature settings</button></form>`);
+  $('#ff', body).onsubmit = async (e) => {
+    e.preventDefault();
+    const payload = Object.fromEntries(FEATURES.map((fe) => [fe.key, $(`[name="${fe.key}"]`, body).checked]));
+    try { await api.put('/settings/features', payload); toast('Feature settings saved', 'ok'); window.dispatchEvent(new Event('insight:refresh-boot')); } catch (ex) { const b = $('#ferr', body); b.textContent = ex.message; b.classList.remove('hide'); }
+  };
+}
+
+// ---------------------------------------------------------------- attendance settings
+async function attendance(body, ctx) {
+  const s = await api.get('/settings'); const a = s.attendance || {};
+  mount(body, html`<form id="af" class="card stack"><h2>Attendance configuration</h2>
+    <div class="form-grid two">${field({ name: 'check_in_time', label: 'Check-in time (late after this)', type: 'time' }, a.check_in_time || '09:30')}
+    <label class="check" style="border-radius:10px;padding:.7rem"><input type="checkbox" name="require_report_before_checkout" data-single="1" ${a.require_report_before_checkout !== false ? 'checked' : ''}> Require evening report before checkout</label></div>
+    <div class="small muted">Check-ins after this time will be marked as <span class="chip warn">Late</span>.</div>
+    <div id="aerr" class="banner bad hide"></div>
+    <button class="btn primary" type="submit">Save attendance settings</button></form>`);
+  $('#af', body).onsubmit = async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target));
+    const payload = { check_in_time: d.check_in_time, require_report_before_checkout: d.require_report_before_checkout === 'on' };
+    try { await api.put('/settings/attendance', payload); toast('Saved', 'ok'); window.dispatchEvent(new Event('insight:refresh-boot')); } catch (ex) { const b = $('#aerr', body); b.textContent = ex.message; b.classList.remove('hide'); }
+  };
 }
 
 /** Review the built-in Kerala state and national holiday list for one year, then add the ticked days. */

@@ -99,15 +99,31 @@ CREATE TABLE IF NOT EXISTS task_assignees (
 );
 CREATE INDEX IF NOT EXISTS task_assignees_emp_idx ON task_assignees(employee_id);
 
--- Dependency allocation: owner_id is the person responsible for clearing the dependency.
-CREATE TABLE IF NOT EXISTS task_dependencies (
+-- Sub-tasks: one level deep under a parent task
+CREATE TABLE IF NOT EXISTS subtasks (
+  id serial PRIMARY KEY,
   task_id int NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
-  depends_on_id int NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
-  owner_id int REFERENCES employees(id) ON DELETE SET NULL,
-  note text,
-  PRIMARY KEY (task_id, depends_on_id),
-  CHECK (task_id <> depends_on_id)
+  title text NOT NULL,
+  description text DEFAULT '',
+  assignee_id int REFERENCES employees(id) ON DELETE SET NULL,
+  status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','done')),
+  completed_by int REFERENCES employees(id) ON DELETE SET NULL,
+  completed_at timestamptz,
+  created_by int NOT NULL REFERENCES employees(id) ON DELETE CASCADE,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  due_date date
 );
+CREATE INDEX IF NOT EXISTS idx_subtasks_task_id ON subtasks(task_id);
+CREATE INDEX IF NOT EXISTS idx_subtasks_assignee ON subtasks(assignee_id);
+
+CREATE TABLE IF NOT EXISTS subtask_comments (
+  id serial PRIMARY KEY,
+  subtask_id int NOT NULL REFERENCES subtasks(id) ON DELETE CASCADE,
+  employee_id int NOT NULL REFERENCES employees(id) ON DELETE CASCADE,
+  body text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_subtask_comments_subtask_id ON subtask_comments(subtask_id);
 
 CREATE TABLE IF NOT EXISTS task_comments (
   id serial PRIMARY KEY,
@@ -130,7 +146,7 @@ CREATE TABLE IF NOT EXISTS deadline_changes (
 
 CREATE TABLE IF NOT EXISTS attachments (
   id serial PRIMARY KEY,
-  entity_type text NOT NULL CHECK (entity_type IN ('task','story','meeting','wfh','weekend','leave')),
+  entity_type text NOT NULL CHECK (entity_type IN ('task','story','meeting','wfh','weekend','leave','subtask')),
   entity_id int NOT NULL,
   filename text NOT NULL,
   mime text NOT NULL,
@@ -153,7 +169,19 @@ CREATE TABLE IF NOT EXISTS daily_plan_items (
   id serial PRIMARY KEY,
   plan_id int NOT NULL REFERENCES daily_plans(id) ON DELETE CASCADE,
   task_id int REFERENCES tasks(id) ON DELETE SET NULL,
+  subtask_id int REFERENCES subtasks(id) ON DELETE SET NULL,
   text text
+);
+
+CREATE TABLE IF NOT EXISTS attendance (
+  id serial PRIMARY KEY,
+  employee_id int NOT NULL REFERENCES employees(id) ON DELETE CASCADE,
+  date date NOT NULL,
+  check_in time,
+  check_out time,
+  status text NOT NULL DEFAULT 'present' CHECK (status IN ('present', 'absent', 'half_day')),
+  note text,
+  UNIQUE(employee_id, date)
 );
 
 CREATE TABLE IF NOT EXISTS daily_reports (
@@ -372,3 +400,6 @@ CREATE TABLE IF NOT EXISTS audit_log (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS audit_entity_idx ON audit_log(entity, entity_id);
+
+-- Migrations for existing databases (safe to re-run)
+ALTER TABLE daily_plan_items ADD COLUMN IF NOT EXISTS subtask_id int REFERENCES subtasks(id) ON DELETE SET NULL;

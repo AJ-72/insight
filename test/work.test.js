@@ -18,7 +18,21 @@ describe('tasks', () => {
     assert.ok((await fathima.get('/api/tasks?status=open')).data.some((x) => x.id === t.id), 'second assignee sees it too');
     assert.ok(await app.db.one("SELECT 1 AS ok FROM notifications WHERE kind='task_assigned' AND employee_id=$1", [ids.f]), 'assignees are notified');
   });
-  test('validation: missing title, bad dates, deadline before start, unknown project', async () => {
+  test('compact list omits description and recurrence fields', async () => {
+    await mk(mgr, { title: 'Has description', description: 'This is a long description that should not appear in compact mode', deadline: '2026-12-30' });
+    const full = (await ceo.get('/api/tasks?status=open&view=all')).data;
+    const compact = (await ceo.get('/api/tasks?status=open&view=all&compact=1')).data;
+    assert.ok(compact.length > 0);
+    assert.equal(compact.length, full.length, 'same number of tasks');
+    assert.ok(full.some((t) => t.description && t.description.length > 0), 'full mode has description');
+    assert.equal(compact.some((t) => 'description' in t), false, 'compact mode omits description');
+    assert.equal(compact.some((t) => 'recurrence' in t), false, 'compact mode omits recurrence');
+    assert.equal(compact.some((t) => 'created_at' in t), false, 'compact mode omits created_at');
+    assert.equal(compact.some((t) => 'assignees' in t), true, 'compact mode still has assignees');
+    assert.equal(compact.some((t) => 'code' in t), true, 'compact mode has code');
+    assert.equal(compact.some((t) => 'project_name' in t), true, 'compact mode has project_name');
+  });
+  test('validation: missing title, bad dates, deadline before start, unknown project', async () => { 
     assert.equal((await mgr.post('/api/tasks', { project_id: proj })).status, 400);
     assert.equal((await mgr.post('/api/tasks', { title: 'x', project_id: proj, start_date: '2026-11-20', deadline: '2026-11-10' })).status, 400);
     assert.equal((await mgr.post('/api/tasks', { title: 'x', project_id: proj, deadline: 'tomorrow' })).status, 400);
@@ -42,17 +56,28 @@ describe('tasks', () => {
     assert.equal((await suresh.patch(`/api/tasks/${u.id}`, { status: 'blocked', delay_reason: 'Waiting for permission' })).data.status, 'blocked');
     assert.equal((await suresh.patch(`/api/tasks/${u.id}`, { status: 'on_hold', delay_reason: 'Funds' })).data.status, 'on_hold');
   });
-  test('dependencies: allocation, blocking completion, unblock notice, no cycles', async () => {
-    const a = await mk(fathima, { title: 'Dep A: collect data' });
-    const b = await mk(mgr, { title: 'Dep B: write report', assignee_ids: [ids.s], dependencies: [{ depends_on_id: a.id, owner_id: ids.f, note: 'Need Fathima’s numbers' }] });
-    const d = (await suresh.get(`/api/tasks/${b.id}`)).data;
-    assert.equal(d.dependencies.length, 1); assert.equal(d.dependencies[0].owner_name, 'Fathima Rasheed'); assert.equal(d.open_dependencies, 1);
-    const blocked = await suresh.patch(`/api/tasks/${b.id}`, { status: 'completed' }); assert.equal(blocked.status, 409); assert.match(blocked.data.error, /depends on other tasks/);
-    const cyc = await mgr.patch(`/api/tasks/${a.id}`, { dependencies: [{ depends_on_id: b.id }] }); assert.equal(cyc.status, 409); assert.match(cyc.data.error, /circle/);
-    assert.equal((await mgr.patch(`/api/tasks/${b.id}`, { dependencies: [{ depends_on_id: b.id }] })).status, 400, 'self dependency');
-    await fathima.patch(`/api/tasks/${a.id}`, { status: 'completed' });
-    assert.ok(await app.db.one("SELECT 1 AS ok FROM notifications WHERE kind='task_unblocked' AND employee_id=$1", [ids.s]), 'dependents are told');
-    assert.equal((await suresh.patch(`/api/tasks/${b.id}`, { status: 'completed' })).status, 200);
+  test('sub-tasks: creation, block completion, mark done with comment then complete', async () => {
+    const task = await mk(mgr, { title: 'Parent task with sub-tasks', assignee_ids: [ids.s, ids.f] });
+    const s1 = await suresh.post(`/api/subtasks/${task.id}`, { title: 'Sub A: collect data', assignee_id: ids.f, description: 'Field survey' });
+    assert.equal(s1.status, 201); assert.equal(s1.data.title, 'Sub A: collect data');
+    const s2 = await suresh.post(`/api/subtasks/${task.id}`, { title: 'Sub B: write summary', assignee_id: ids.s });
+    assert.equal(s2.status, 201);
+    const list = await suresh.get(`/api/subtasks/${task.id}`);
+    assert.equal(list.data.length, 2);
+    const blocked = await suresh.patch(`/api/tasks/${task.id}`, { status: 'completed' });
+    assert.equal(blocked.status, 409); assert.match(blocked.data.error, /sub-task/);
+    const done1 = await suresh.post(`/api/subtasks/${s1.data.id}/done`, { comment: 'Completed survey.' });
+    assert.equal(done1.status, 200);
+    const done2 = await fathima.post(`/api/subtasks/${s2.data.id}/done`, { comment: 'Summary written.' });
+    assert.equal(done2.status, 200);
+    assert.equal((await suresh.post(`/api/subtasks/${s1.data.id}/done`, { comment: 'Again' })).status, 409);
+    const complete = await suresh.patch(`/api/tasks/${task.id}`, { status: 'completed' });
+    assert.equal(complete.status, 200);
+    const list2 = await suresh.get(`/api/subtasks/${task.id}`);
+    const a = list2.data.find((s) => s.id === s1.data.id);
+    assert.equal(a.status, 'done');
+    assert.equal(a.completed_by, ids.s);
+    assert.ok(a.completed_at);
   });
   test('manager verification: pending after employee completion, verify, or return with comment', async () => {
     const t = await mk(mgr, { title: 'Verify me', assignee_ids: [ids.s] });
@@ -123,6 +148,8 @@ describe('tasks', () => {
 describe('daily reporting', () => {
   let app, suresh, mgr, ceo; before(async () => { app = await startApp(); suresh = await app.as(USERS.suresh); mgr = await app.as(USERS.manager); ceo = await app.as(USERS.ceo); }); after(() => app.close());
   const t = (title) => app.db.one('SELECT id FROM tasks WHERE title LIKE $1', [title + '%']);
+  // A report must tick at least one task: the first open task assigned to this person.
+  const own = async (name) => [{ task_id: (await app.db.one("SELECT t.id FROM tasks t JOIN task_assignees ta ON ta.task_id = t.id JOIN employees e ON e.id = ta.employee_id WHERE e.name LIKE $1 AND NOT t.is_template AND t.status <> 'completed' ORDER BY t.id LIMIT 1", [name + '%'])).id }];
 
   test('morning plan links existing tasks, free text and new tasks; can be updated', async () => {
     const t1 = await t('Enrol 40 new'); const proj = (await app.db.one("SELECT id FROM projects WHERE name LIKE 'Kozhikode%'")).id;
@@ -136,12 +163,25 @@ describe('daily reporting', () => {
     assert.equal((await suresh.put('/api/daily/plan', { date: '2026-11-20', items: [{ text: 'x' }] })).status, 400, 'too far ahead');
     assert.equal((await suresh.put('/api/daily/plan', { date: app.today, items: [{ task_id: (await t('Develop bilingual')).id }] })).status, 400, 'cannot link a task you cannot see');
   });
-  test('evening report: six questions, validation, task links update progress', async () => {
+  test('daily/today returns plan items for report pre-fill', async () => {
+    const t1 = await t('Enrol 40 new');
+    await suresh.put('/api/daily/plan', { date: app.today, items: [{ task_id: t1.id }, { text: 'Call two parents' }] });
+    const d = (await suresh.get('/api/daily/today')).data;
+    assert.ok(d.plan, 'plan is present');
+    assert.equal(d.plan.items.length, 2, 'plan has 2 items');
+    assert.ok(d.plan.items.some((i) => i.task_id === t1.id), 'plan includes the task link');
+    assert.ok(d.plan.items.some((i) => i.text === 'Call two parents'), 'plan includes the free text');
+    assert.equal(d.report, null, 'no report yet');
+    assert.ok(d.myTasks.some((t) => t.id === t1.id), 'myTasks includes the task');
+  });
+  test('evening report: six questions, validation, task links update progress', async () => { 
     const t1 = await t('Enrol 40 new');
     const base = { date: app.today, completed: 'Visited 12 homes', worked_on: 'Enrolment', pending: 'Two forms', pending_reason: 'Parents away', carry_forward: 'Collect forms', support_needed: false };
     assert.equal((await suresh.put('/api/daily/report', { date: app.today })).status, 400, 'nothing written');
-    assert.equal((await suresh.put('/api/daily/report', { ...base, pending_reason: '' })).status, 400, 'why pending is required');
-    assert.equal((await suresh.put('/api/daily/report', { ...base, support_needed: true })).status, 400, 'support details required');
+    assert.match((await suresh.put('/api/daily/report', { ...base })).data.error, /tick at least one task/i, 'text alone is not enough');
+    const withTask = { ...base, tasks: [{ task_id: t1.id }] };
+    assert.match((await suresh.put('/api/daily/report', { ...withTask, pending_reason: '' })).data.error, /why/i, 'why pending is required');
+    assert.match((await suresh.put('/api/daily/report', { ...withTask, support_needed: true })).data.error, /support/i, 'support details required');
     const r = await suresh.put('/api/daily/report', { ...base, tasks: [{ task_id: t1.id, progress: 85, note: 'More forms in' }] });
     assert.equal(r.status, 200, JSON.stringify(r.data)); assert.deepEqual(r.data.warnings, []);
     assert.equal((await app.db.one('SELECT progress, status FROM tasks WHERE id=$1', [t1.id])).progress, 85);
@@ -149,25 +189,29 @@ describe('daily reporting', () => {
     assert.equal((await app.db.val('SELECT COUNT(*) FROM audit_log WHERE entity=$1 AND entity_id=$2 AND action=$3', ['task', t1.id, 'updated'])) >= 1, true, 'progress change is in the task history');
   });
   test('a report can add new tasks and a problem with one task does not lose the report', async () => {
-    const blockedDep = await t('Prepare Kozhikode quarterly');
-    await app.db.query("UPDATE task_assignees SET employee_id = employee_id WHERE task_id = $1", [blockedDep.id]);
-    const proj = (await app.db.one("SELECT id FROM projects LIMIT 1")).id;
+    const proj = (await app.db.one('SELECT id FROM projects LIMIT 1')).id;
     const nikhil = await app.as(USERS.nikhil);
-    const r = await nikhil.put('/api/daily/report', { date: app.today, completed: 'Edited video', tasks: [{ task_id: blockedDep.id, progress: 100 }], new_tasks: [{ title: 'Design poster', project_id: proj }] });
-    assert.equal(r.status, 200); assert.equal(r.data.warnings.length, 1, 'completing a task with open dependencies is refused but reported'); assert.match(r.data.warnings[0], /depends on other tasks/);
-    assert.equal(r.data.new_task_ids.length, 1); assert.ok((await nikhil.get('/api/daily/today')).data.report);
+    const t = await nikhil.post('/api/tasks', { title: 'Regular task', project_id: proj });
+    assert.equal(t.status, 201);
+    const r = await nikhil.put('/api/daily/report', { date: app.today, completed: 'Edited video', tasks: [{ task_id: t.data.id, progress: 100 }], new_tasks: [{ title: 'Design poster', project_id: proj }] });
+    assert.equal(r.status, 200);
+    assert.equal(r.data.new_task_ids.length, 1);
+    assert.ok((await nikhil.get('/api/daily/today')).data.report);
   });
   test('support request alerts the managers as a critical notification', async () => {
     const fathima = await app.as(USERS.fathima);
-    await fathima.put('/api/daily/report', { date: app.today, worked_on: 'Home visits', support_needed: true, support_details: 'Need a vehicle pass for the hamlet road' });
+    const sent = await fathima.put('/api/daily/report', { date: app.today, worked_on: 'Home visits', support_needed: true, support_details: 'Need a vehicle pass for the hamlet road', tasks: await own('Fathima') });
+    assert.equal(sent.status, 200, JSON.stringify(sent.data));
     const n = await app.db.one("SELECT * FROM notifications WHERE kind='support_needed' AND employee_id=$1", [(await app.emp('Anitha')).id]); assert.ok(n); assert.equal(n.critical, true); assert.match(n.body, /vehicle pass/);
     const poll = (await mgr.get('/api/poll?since=0')).data; assert.ok(poll.critical.some((c) => /Fathima/.test(c.title)), 'the app polls critical alerts to ring');
     assert.equal((await mgr.get('/api/poll?since=' + poll.critical.at(-1).id)).data.critical.length, 0, 'not repeated');
   });
   test('late reports are limited to the allowed number of days', async () => {
-    assert.equal((await suresh.put('/api/daily/report', { date: '2026-11-11', completed: 'Yesterday' })).status, 200);
-    assert.equal((await suresh.put('/api/daily/report', { date: '2026-11-01', completed: 'Too old' })).status, 400);
-    assert.equal((await suresh.put('/api/daily/report', { date: '2026-11-13', completed: 'Future' })).status, 400);
+    const tasks = await own('Suresh');
+    const y = await suresh.put('/api/daily/report', { date: '2026-11-11', completed: 'Yesterday', tasks });
+    assert.equal(y.status, 200, JSON.stringify(y.data));
+    assert.match((await suresh.put('/api/daily/report', { date: '2026-11-01', completed: 'Too old', tasks })).data.error, /days|late|old/i);
+    assert.match((await suresh.put('/api/daily/report', { date: '2026-11-13', completed: 'Future', tasks })).data.error, /future|advance|today/i);
   });
   test('compliance shows who has and has not submitted', async () => {
     const c = (await mgr.get(`/api/daily/compliance?date=${app.today}`)).data; const by = Object.fromEntries(c.rows.map((r) => [r.name, r.status]));

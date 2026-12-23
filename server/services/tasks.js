@@ -8,9 +8,19 @@ import { getSettings, calendar } from '../lib/settings.js';
 export const TASK_SELECT = (today) => `
   SELECT t.*, p.name AS project_name, p.location AS project_location, pr.name AS programme_name,
     COALESCE((SELECT jsonb_agg(jsonb_build_object('id', e.id, 'name', e.name) ORDER BY e.name) FROM task_assignees ta JOIN employees e ON e.id = ta.employee_id WHERE ta.task_id = t.id), '[]'::jsonb) AS assignees,
-    (t.status <> 'completed' AND t.deadline IS NOT NULL AND t.deadline < '${today}') AS overdue,
-    (SELECT COUNT(*) FROM task_dependencies d JOIN tasks dt ON dt.id = d.depends_on_id WHERE d.task_id = t.id AND dt.status <> 'completed') AS open_dependencies
+    (t.status <> 'completed' AND t.deadline IS NOT NULL AND t.deadline < '${today}') AS overdue
   FROM tasks t JOIN projects p ON p.id = t.project_id LEFT JOIN programmes pr ON pr.id = p.programme_id`;
+
+/** Lighter version for list views — omits description, recurrence, audit fields. */
+export const TASK_SELECT_COMPACT = (today) => `
+  SELECT t.id, t.code, t.title, t.project_id, t.priority, t.start_date, t.deadline, t.status, t.progress,
+    t.completion_date, t.recur_parent_id, t.created_by, t.verification_status, t.original_deadline,
+    p.name AS project_name, p.location AS project_location,
+    COALESCE((SELECT jsonb_agg(jsonb_build_object('id', e.id, 'name', e.name) ORDER BY e.name) FROM task_assignees ta JOIN employees e ON e.id = ta.employee_id WHERE ta.task_id = t.id), '[]'::jsonb) AS assignees,
+    (t.status <> 'completed' AND t.deadline IS NOT NULL AND t.deadline < '${today}') AS overdue,
+    (SELECT COUNT(*) FROM subtasks s WHERE s.task_id = t.id AND s.status = 'pending') AS open_subtasks,
+    (SELECT COUNT(*) FROM subtasks s WHERE s.task_id = t.id) AS subtask_count
+  FROM tasks t JOIN projects p ON p.id = t.project_id`;
 
 export async function loadTask(ctx, user, id, { full = false } = {}) {
   const today = ctx.today();
@@ -20,10 +30,7 @@ export async function loadTask(ctx, user, id, { full = false } = {}) {
   t.can_update = t.can_edit_all || t.assignees.some((a) => a.id === user.id);
   t.can_verify = canVerify(user, t);
   if (full) {
-    t.dependencies = await ctx.db.query(`SELECT d.depends_on_id AS id, dt.code, dt.title, dt.status, dt.progress, dt.deadline, d.owner_id, oe.name AS owner_name, d.note,
-        COALESCE((SELECT string_agg(e.name, ', ') FROM task_assignees ta JOIN employees e ON e.id = ta.employee_id WHERE ta.task_id = dt.id), '') AS assignee_names
-      FROM task_dependencies d JOIN tasks dt ON dt.id = d.depends_on_id LEFT JOIN employees oe ON oe.id = d.owner_id WHERE d.task_id = $1 ORDER BY dt.deadline NULLS LAST`, [id]);
-    t.dependents = await ctx.db.query('SELECT dt.id, dt.code, dt.title, dt.status FROM task_dependencies d JOIN tasks dt ON dt.id = d.task_id WHERE d.depends_on_id = $1', [id]);
+    t.subtasks = await ctx.db.query('SELECT s.*, e.name AS assignee_name FROM subtasks s LEFT JOIN employees e ON e.id=s.assignee_id WHERE s.task_id=$1 ORDER BY s.created_at', [id]);
     t.comments = await ctx.db.query('SELECT c.id, c.body, c.created_at, e.name AS author FROM task_comments c LEFT JOIN employees e ON e.id = c.author_id WHERE c.task_id = $1 ORDER BY c.created_at', [id]);
     t.attachments = await ctx.db.query("SELECT id, filename, mime, size, created_at FROM attachments WHERE entity_type = 'task' AND entity_id = $1 ORDER BY id", [id]);
     t.deadline_changes = await ctx.db.query('SELECT c.old_deadline, c.new_deadline, c.reason, c.created_at, e.name AS changed_by FROM deadline_changes c LEFT JOIN employees e ON e.id = c.changed_by WHERE c.task_id = $1 ORDER BY c.id', [id]);
@@ -47,22 +54,6 @@ export function assertAssignable(user, ids) {
   }
 }
 
-async function hasPath(db, fromId, targetId) {
-  // does `fromId` (transitively) depend on `targetId`?
-  const r = await db.val(`WITH RECURSIVE r(id) AS (SELECT depends_on_id FROM task_dependencies WHERE task_id = $1 UNION SELECT d.depends_on_id FROM task_dependencies d JOIN r ON d.task_id = r.id) SELECT COUNT(*) FROM r WHERE id = $2`, [fromId, targetId]);
-  return r > 0;
-}
-
-async function setDependencies(ctx, t, taskId, deps, user) {
-  await t.query('DELETE FROM task_dependencies WHERE task_id = $1', [taskId]);
-  for (const d of deps) {
-    if (d.depends_on_id === taskId) throw bad('A task cannot depend on itself.');
-    if (!(await t.one(`SELECT 1 AS ok FROM tasks t WHERE t.id = $1 AND ${taskVisible(user)}`, [d.depends_on_id]))) throw bad(`Dependency task ${d.depends_on_id} was not found.`);
-    if (await hasPath(t, d.depends_on_id, taskId)) throw conflict('This dependency would create a circle (the other task already depends on this one).');
-    await t.query('INSERT INTO task_dependencies(task_id, depends_on_id, owner_id, note) VALUES ($1,$2,$3,$4) ON CONFLICT DO NOTHING', [taskId, d.depends_on_id, d.owner_id || null, d.note || null]);
-  }
-}
-
 export async function createTask(ctx, user, input, { skipRecurrence = false } = {}) {
   const assignees = [...new Set(input.assignee_ids?.length ? input.assignee_ids : [user.id])];
   assertAssignable(user, assignees);
@@ -78,7 +69,6 @@ export async function createTask(ctx, user, input, { skipRecurrence = false } = 
       VALUES ($1,$2,$3,$4,$5,$6,$6,'not_started',0,$7,$8,$9,$10,$11,$12) RETURNING id`,
       [input.title, input.description || null, input.project_id, input.priority || 'medium', input.start_date || null, input.deadline || null, recurring ? input.recurrence : 'none', input.recur_interval || 1, recurring ? input.recur_until || null : null, !!recurring, input.meeting_action_id || null, user.id]);
     for (const a of assignees) await t.query('INSERT INTO task_assignees(task_id, employee_id) VALUES ($1,$2)', [row.id, a]);
-    if (input.dependencies?.length) await setDependencies(ctx, t, row.id, input.dependencies, user);
     await audit(t, 'task', row.id, 'created', user.id, { title: input.title });
     return row.id;
   });
@@ -154,7 +144,9 @@ export async function updateTask(ctx, user, id, patch) {
   const reason = ('delay_reason' in set ? set.delay_reason : t.delay_reason) || '';
   let verification = {};
   if (status === 'completed' && t.status !== 'completed') {
-    if (t.open_dependencies > 0) throw conflict('This task depends on other tasks that are not completed yet.');
+    // Check all sub-tasks are done before allowing completion
+    const open = await ctx.db.val('SELECT COUNT(*) FROM subtasks WHERE task_id=$1 AND status=$2', [id, 'pending']);
+    if (open > 0) throw conflict(`This task has ${open} pending sub-task${open > 1 ? 's' : ''}. Complete all sub-tasks first.`);
     if (t.deadline && today > t.deadline && !reason.trim()) throw bad('This task is late. Please write the delay reason before you complete it.');
     set.completion_date = today;
     const selfVerify = canVerify(user, t) || (user.isAll && !isAssignee(user, t));
@@ -179,10 +171,9 @@ export async function updateTask(ctx, user, id, patch) {
       for (const a of ids) await tx.query('INSERT INTO task_assignees(task_id, employee_id) VALUES ($1,$2)', [id, a]);
       patch._added = ids.filter((x) => !t.assignees.some((a) => a.id === x));
     }
-    if (all && patch.dependencies) await setDependencies(ctx, tx, id, patch.dependencies, user);
     const changes = {};
     for (const k of keys) if (['status', 'progress', 'deadline', 'priority', 'title', 'project_id', 'delay_reason'].includes(k) && String(cols[k] ?? '') !== String(t[k] ?? '')) changes[k] = { from: t[k], to: cols[k] };
-    if (Object.keys(changes).length || patch.assignee_ids || patch.dependencies) await audit(tx, 'task', id, 'updated', user.id, changes);
+    if (Object.keys(changes).length || patch.assignee_ids) await audit(tx, 'task', id, 'updated', user.id, changes);
   });
 
   if (patch._added?.length) await notifyAssigned(ctx, user, id, patch._added);
@@ -198,13 +189,6 @@ async function onCompleted(ctx, user, id, needsVerify) {
     if (t.created_by && t.created_by !== user.id && !who.includes(t.created_by)) targets.add(t.created_by);
     for (const a of who) for (const m of (await ctx.db.query('SELECT manager_id FROM employees WHERE id = $1 AND manager_id IS NOT NULL', [a])).map((r) => r.manager_id)) if (!who.includes(m)) targets.add(m);
     for (const m of targets) await ctx.notifier.notify({ to: m, kind: 'task_verify', title: `Verify task: ${t.title}`, body: `${user.name} marked this task completed. Please verify it.`, link: `#/tasks/${id}`, channels: { email: false, whatsapp: false, inapp: true }, dedupe: `task-verify:${id}:${ctx.today()}` });
-  }
-  // Tell people waiting on this task.
-  const waiting = await ctx.db.query(`SELECT d.task_id, wt.title, wt.status FROM task_dependencies d JOIN tasks wt ON wt.id = d.task_id WHERE d.depends_on_id = $1`, [id]);
-  for (const w of waiting) {
-    const open = await ctx.db.val("SELECT COUNT(*) FROM task_dependencies d JOIN tasks dt ON dt.id = d.depends_on_id WHERE d.task_id = $1 AND dt.status <> 'completed'", [w.task_id]);
-    if (open > 0 || w.status === 'completed') continue;
-    for (const a of await ctx.db.query('SELECT employee_id FROM task_assignees WHERE task_id = $1', [w.task_id])) await ctx.notifier.notify({ to: a.employee_id, kind: 'task_unblocked', title: `Ready to start: ${w.title}`, body: `All tasks this one depended on are now completed (${t.title}).`, link: `#/tasks/${w.task_id}`, dedupe: `task-unblocked:${w.task_id}` });
   }
 }
 

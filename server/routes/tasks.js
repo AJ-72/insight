@@ -5,19 +5,18 @@ import { requireAuth, canManage } from '../lib/auth.js';
 import { bad, conflict, forbidden, notFound } from '../lib/errors.js';
 import { parse, textReq, textOpt, dateOpt, idOpt, idList, id as idSchema, date } from '../lib/validate.js';
 import { taskVisible } from '../lib/access.js';
-import { TASK_SELECT, loadTask, createTask, updateTask, verifyTask, canEditAll } from '../services/tasks.js';
+import { TASK_SELECT, TASK_SELECT_COMPACT, loadTask, createTask, updateTask, verifyTask, canEditAll } from '../services/tasks.js';
 import { createApproval, announceApproval } from '../services/approvals.js';
 import { audit } from '../lib/audit.js';
 import { pretty } from '../lib/dates.js';
 
-const dep = z.object({ depends_on_id: z.coerce.number().int().positive(), owner_id: idOpt, note: textOpt(300) });
 const base = {
   title: textReq(200), description: textOpt(5000), project_id: idSchema, priority: z.enum(['low', 'medium', 'high', 'critical']),
-  start_date: dateOpt, deadline: dateOpt, assignee_ids: idList, dependencies: z.array(dep).max(20),
+  start_date: dateOpt, deadline: dateOpt, assignee_ids: idList,
   recurrence: z.enum(['none', 'daily', 'weekly', 'monthly']), recur_interval: z.coerce.number().int().min(1).max(52), recur_until: dateOpt,
   delay_reason: textOpt(1000),
 };
-const createSchema = z.object(base).partial({ priority: true, assignee_ids: true, dependencies: true, recurrence: true, recur_interval: true, recur_until: true, delay_reason: true });
+const createSchema = z.object(base).partial({ priority: true, assignee_ids: true, recurrence: true, recur_interval: true, recur_until: true, delay_reason: true });
 const updateSchema = z.object({ ...base, status: z.enum(['not_started', 'in_progress', 'completed', 'on_hold', 'blocked']), progress: z.coerce.number().int().min(0).max(100) }).partial();
 
 export default function taskRoutes(ctx) {
@@ -41,7 +40,11 @@ export default function taskRoutes(ctx) {
     if (q.from) where.push(`t.deadline >= ${p(String(q.from))}`);
     if (q.to) where.push(`t.deadline <= ${p(String(q.to))}`);
     if (q.q) where.push(`(t.title ILIKE ${p('%' + String(q.q).trim() + '%')} OR t.code ILIKE $${params.length} OR t.description ILIKE $${params.length})`);
-    const rows = await db.query(`${TASK_SELECT(today)} WHERE ${where.join(' AND ')} ORDER BY (t.status = 'completed'), t.deadline NULLS LAST, CASE t.priority WHEN 'critical' THEN 0 WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END LIMIT 500`, params);
+    const select = q.compact === '1' ? TASK_SELECT_COMPACT(today) : TASK_SELECT(today);
+    const order = q.compact === '1' ?
+      `ORDER BY CASE t.priority WHEN 'critical' THEN 0 WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END, t.deadline NULLS LAST` :
+      `ORDER BY (t.status = 'completed'), t.deadline NULLS LAST, CASE t.priority WHEN 'critical' THEN 0 WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END`;
+    const rows = await db.query(`${select} WHERE ${where.join(' AND ')} ${order} LIMIT 500`, params);
     res.json(rows);
   });
 
@@ -51,7 +54,7 @@ export default function taskRoutes(ctx) {
     res.json(rows);
   });
 
-  r.get('/tasks/:id', async (req, res) => res.json(await loadTask(ctx, req.user, parse(idSchema, req.params.id), { full: true })));
+  r.get('/tasks/:id', async (req, res) => res.json(await loadTask(ctx, req.user, parse(idSchema, req.params.id), { full: req.query.compact !== '1' })));
 
   r.post('/tasks', async (req, res) => {
     const b = parse(createSchema, req.body);

@@ -19,7 +19,7 @@ describe('database rules (a second line of defence behind the API)', () => {
     await bad("INSERT INTO leave_requests(employee_id, leave_type_id, start_date, end_date, days, reason) VALUES (1, 1, '2026-12-01', '2026-12-01', 0, 'x')");
     await bad("INSERT INTO employees(name, email, role) VALUES ('x', 'a@b.org', 'superuser')");
     await bad("INSERT INTO employees(name, email) VALUES ('dup', 'suresh.babu@example.org')");
-    await bad("INSERT INTO task_dependencies(task_id, depends_on_id) VALUES (1, 1)");
+    await bad("INSERT INTO subtask_comments(subtask_id, employee_id, body) VALUES (1, 2, 'test')", /employees/i);
     await bad("INSERT INTO weekend_work(employee_id, work_date, project_id, planned_hours, planned_work) VALUES (1, '2026-12-06', $1, 30, 'x')", [proj]);
     await bad("INSERT INTO task_assignees(task_id, employee_id) VALUES (1, 99999)");
     await bad("INSERT INTO approvals(type, requester_id, title) VALUES ('gift', 1, 'x')");

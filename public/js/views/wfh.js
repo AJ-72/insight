@@ -22,7 +22,7 @@ async function wfhList(body, ctx, mineOnly) {
   const rows = await api.get('/wfh' + qs({ mine: mineOnly ? 1 : '' }));
   const today = todayStr();
   mount(body, rows.length ? html`<div class="card flush"><div class="list">${rows.map((w) => html`<div class="item"><div class="grow"><div class="title">${mineOnly ? '' : w.employee_name + ' · '}${fmtRange(w.start_date, w.end_date)} <span class="muted small">(${w.days} working day${w.days === 1 ? '' : 's'})</span></div>
-      <div class="meta"><span><b>Reason:</b> ${w.reason}</span></div><div class="meta"><span><b>Planned:</b> ${w.planned_activities}</span></div>
+      <div class="meta"><span><b>Reason:</b> ${w.reason}</span></div>
       ${w.decision_comment ? html`<div class="small muted">Comment: ${w.decision_comment}</div>` : ''}
       ${w.actual_work ? html`<div class="banner ok" style="margin-top:.5rem"><b>Work completed:</b> ${w.actual_work}</div>` : w.status === 'approved' && w.start_date <= today && w.employee_id === S.me.id ? html`<div style="margin-top:.5rem"><button class="btn sm primary" data-actual="${w.id}">Record work completed</button></div>` : w.status === 'approved' && w.end_date < today ? html`<div class="banner warn" style="margin-top:.5rem">Actual work not recorded yet.</div>` : ''}</div>
       <div class="side">${approvalChip(w.status)}${mineOnly && w.approval_id && (w.status === 'pending' || (w.status === 'approved' && w.start_date > today)) ? html`<div style="margin-top:.4rem"><button class="btn sm danger" data-cancel="${w.approval_id}">Cancel</button></div>` : ''}</div></div>`)}</div></div>` : empty('No work-from-home requests'));
@@ -33,7 +33,7 @@ async function wfhList(body, ctx, mineOnly) {
 function wfhForm(ctx) {
   modal({ title: 'Request work from home', submit: 'Send for approval', body: html`${formHtml([
     { name: 'start_date', label: 'From', type: 'date', required: true, min: todayStr() }, { name: 'end_date', label: 'To', type: 'date', required: true, min: todayStr() },
-    { name: 'reason', label: 'Reason', type: 'textarea', required: true, rows: 2, full: true }, { name: 'planned_activities', label: 'What work will you do at home?', type: 'textarea', required: true, rows: 3, full: true }], {}, 2)}<div class="banner">WFH must be requested before the day. Sundays and holidays are not counted.</div>`,
+    { name: 'reason', label: 'Reason', type: 'textarea', required: true, rows: 2, full: true }], {}, 2)}<div class="banner">WFH must be requested before the day. Sundays and holidays are not counted.</div>`,
   onOpen: (_ov, f) => f.start_date.addEventListener('change', () => { if (!f.end_date.value || f.end_date.value < f.start_date.value) f.end_date.value = f.start_date.value; }),
   onSubmit: async (d, _f, close) => { await api.post('/wfh', d); close(); toast('WFH request sent for approval', 'ok'); ctx.refresh(); } });
 }
@@ -43,7 +43,7 @@ async function weekendList(body, ctx, mineOnly) {
   const rows = await api.get('/weekend' + qs({ mine: mineOnly ? 1 : '' }));
   const today = todayStr(); const me = S.me;
   mount(body, rows.length ? html`<div class="card flush"><div class="list">${rows.map((w) => html`<div class="item"><div class="grow"><div class="title">${mineOnly ? '' : w.employee_name + ' · '}${fmtDate(w.work_date)} · ${w.project_name}</div>
-      <div class="meta"><span><b>${w.completed_at ? w.actual_hours : w.planned_hours}</b> hours ${w.completed_at ? 'worked' : 'planned'}</span><span>${w.planned_work}</span></div>
+      <div class="meta">${w.completed_at ? html`<span><b>${w.actual_hours}</b> hours worked</span><span>${w.deliverables}</span>` : ''}</div>
       ${w.completed_at ? html`<div class="banner ok" style="margin-top:.5rem"><b>Deliverables:</b> ${w.deliverables}</div>` : w.status === 'approved' && w.work_date <= today && w.employee_id === me.id ? html`<div style="margin-top:.5rem"><button class="btn sm primary" data-actual="${w.id}">Record hours and deliverables</button></div>` : ''}
       ${w.comp_off_granted ? html`<div class="chip ok" style="margin-top:.4rem">Comp-off granted</div>` : w.completed_at && me.isApprover && w.employee_id !== me.id && w.status === 'approved' ? html`<div style="margin-top:.5rem"><button class="btn sm" data-comp="${w.id}">Grant comp-off</button></div>` : ''}</div>
       <div class="side">${approvalChip(w.status)}${mineOnly && w.approval_id && (w.status === 'pending' || (w.status === 'approved' && w.work_date > today)) ? html`<div style="margin-top:.4rem"><button class="btn sm danger" data-cancel="${w.approval_id}">Cancel</button></div>` : ''}</div></div>`)}</div></div>` : empty('No weekend work requests'));
@@ -55,6 +55,6 @@ async function weekendList(body, ctx, mineOnly) {
 function weekendForm(ctx) {
   modal({ title: 'Request weekend work', submit: 'Send for approval', body: html`${formHtml([
     { name: 'work_date', label: 'Date (Sunday or holiday)', type: 'date', required: true, min: todayStr() }, { name: 'project_id', label: 'Project', type: 'select', required: true, options: projectOptions() },
-    { name: 'planned_hours', label: 'Planned hours', type: 'number', step: '0.5', min: 0.5, max: 24, required: true }, { name: 'planned_work', label: 'What will you do?', type: 'textarea', rows: 3, required: true, full: true }], {}, 2)}<div class="banner">Weekend work needs approval <b>before</b> the day. After the day, record your hours and deliverables.</div>`,
+    { name: 'reason', label: 'Reason', type: 'textarea', rows: 3, required: true, full: true }], {}, 2)}<div class="banner">Weekend work needs approval <b>before</b> the day. After the day, record your hours and deliverables.</div>`,
   onSubmit: async (d, _f, close) => { await api.post('/weekend', d); close(); toast('Request sent for approval', 'ok'); ctx.refresh(); } });
 }

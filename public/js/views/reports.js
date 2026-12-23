@@ -4,10 +4,30 @@ import { S, html, mount, $, $$, on, icon, toast, fmtDate, empty, personOptions, 
 export default async function render(el, ctx) {
   const key = ctx.params[0];
   const list = await api.get('/reports');
-  if (!key) return menu(el, list);
-  return run(el, ctx, list.find((r) => r.key === key));
+  const features = S.boot.settings?.features || {};
+  const HIDDEN_REPORTS = [];
+  if (!features.stories) HIDDEN_REPORTS.push('stories');
+  if (!features.meetings) HIDDEN_REPORTS.push('meeting_actions');
+  if (!features.wfh) HIDDEN_REPORTS.push('wfh_weekend');
+  if (!features.projects) { HIDDEN_REPORTS.push('project_progress', 'project_employee'); }
+  const filtered = list.filter((r) => !HIDDEN_REPORTS.includes(r.key));
+  if (!key) return menu(el, filtered);
+  const def = filtered.find((r) => r.key === key);
+  if (!def && list.find((r) => r.key === key)) {
+    // Report exists but is hidden by a feature flag
+    return mount(el, html`<div class="card empty"><b>This report is not available</b><p class="muted">The related feature is turned off. Turn it back on in Settings → Features to view this report.</p><a href="#/reports" class="btn">All reports</a></div>`);
+  }
+  return run(el, ctx, def || list.find((r) => r.key === key));
 }
 
+// Reports opened from another screen (?back=meetings) link back to that screen instead of the report list.
+const BACK_LABELS = { home: ['#/', 'Home'], meetings: ['#/meetings', 'Meetings'], leave: ['#/leave?tab=team', 'Leave'], projects: ['#/projects', 'Projects'], stories: ['#/stories', 'Stories'] };
+function backLink(back) {
+  if (BACK_LABELS[back]) return { href: BACK_LABELS[back][0], label: BACK_LABELS[back][1] };
+  const m = /^people\/(\d+)$/.exec(back || '') || /^projects\/(\d+)$/.exec(back || '');
+  if (m) return { href: '#/' + back, label: back.startsWith('people') ? 'Profile' : 'Project' };
+  return { href: '#/reports', label: 'All reports' };
+}
 const ICON_FOR = { period_summary: 'daily', employee_tasks: 'people', project_progress: 'projects', project_employee: 'projects', pending_overdue: 'tasks', daily_compliance: 'daily', leave_attendance: 'leave', leave_history: 'leave', wfh_weekend: 'wfh', meeting_actions: 'meetings', stories: 'stories', approvals: 'approvals' };
 function menu(el, list) {
   mount(el, html`<div class="page-head"><div><h1>Reports</h1><div class="muted small">Every report is calculated from the saved records. Download as Excel or PDF.</div></div></div>
@@ -20,7 +40,8 @@ async function run(el, ctx, def) {
   const f = { period: def.filters.includes('period') ? (q.get('period') || 'month') : '', date: q.get('date') || todayStr(), from: q.get('from') || '', to: q.get('to') || '', employee: q.get('employee') || '', project: q.get('project') || '', status: q.get('status') || '' };
   const has = (k) => def.filters.includes(k);
   const statusOpts = def.key === 'approvals' || def.key === 'leave_history' || def.key === 'wfh_weekend' ? ['pending', 'approved', 'rejected', 'cancelled'] : def.key === 'meeting_actions' ? ['open', 'in_progress', 'done'] : Object.keys(STATUS);
-  mount(el, html`<div class="page-head"><div><a href="#/reports" class="small">← All reports</a><h1 style="margin-top:.3rem">${def.title}</h1><div class="muted small">${def.description}</div></div>
+  const back = backLink(q.get('back'));
+  mount(el, html`<div class="page-head"><div><a href="${back.href}" class="small">← ${back.label}</a><h1 style="margin-top:.3rem">${def.title}</h1><div class="muted small">${def.description}</div></div>
     <div class="row"><button class="btn" id="xlsx">${icon('download')} Excel</button><button class="btn" id="pdf">${icon('download')} PDF</button></div></div>
     <div class="toolbar" id="filters">
       ${has('period') ? html`<div class="seg" id="period">${[['day', 'Daily'], ['week', 'Weekly'], ['month', 'Monthly']].map(([v, l]) => html`<button type="button" data-p="${v}" class="${f.period === v && !f.from && !f.to ? 'on' : ''}">${l}</button>`)}</div><input type="date" id="date" value="${f.date}" aria-label="Reference date">` : ''}
@@ -42,7 +63,7 @@ async function run(el, ctx, def) {
   }
   $('#filters', el).addEventListener('change', (e) => { if (e.target.id in f) { f[e.target.id] = e.target.value; load(); } });
   on(el, 'click', '#period button', (_e, b) => { f.period = b.dataset.p; f.from = f.to = ''; $$('#period button', el).forEach((x) => x.classList.toggle('on', x === b)); const fr = $('#from', el), to = $('#to', el); if (fr) fr.value = ''; if (to) to.value = ''; load(); });
-  $('#clear', el).onclick = () => { location.hash = `#/reports/${def.key}`; ctx.refresh(); };
+  $('#clear', el).onclick = () => { location.hash = `#/reports/${def.key}` + (q.get('back') ? '?back=' + encodeURIComponent(q.get('back')) : ''); ctx.refresh(); };
   const exp = (fmtName) => downloadUrl(`/api/reports/${def.key}/export` + qs({ ...params(), format: fmtName }));
   $('#xlsx', el).onclick = () => exp('xlsx'); $('#pdf', el).onclick = () => exp('pdf');
   load();
